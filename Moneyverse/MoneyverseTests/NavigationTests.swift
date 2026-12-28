@@ -1,5 +1,5 @@
 import XCTest
-@testable import Moneyverse
+@testable import moneyverse
 
 @MainActor
 final class NavigationTests: XCTestCase {
