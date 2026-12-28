@@ -50,11 +50,14 @@
 		226D877B4701E32C256B9159 /* AnimationTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E20398D0D4165174D41B82B /* AnimationTokens.swift */; };
 		7FB31D11442BC705D1D2944B /* AppAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C148451BA691FCDD7C2F76 /* AppAnimations.swift */; };
 		4BCD923A80F83A7B37325602 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A4063FAA58D611E864A081 /* MotionManager.swift */; };
+		E4861D8D96F79DC1CAB0EA3F /* MotionModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749C3D6E562C3AEBEC1674B1 /* MotionModifiers.swift */; };
 		AD355F1776811F360235BA0A /* RippleAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C9F066EF332BB43978672A0 /* RippleAnimation.swift */; };
 		4F5400E42F6E94F5020E56EE /* AdaptiveBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA37B6AA1A7BE6B7468510D8 /* AdaptiveBackground.swift */; };
 		37F27B497AB6761FD12D6CBC /* AppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A527B0575D0A6989A65D30 /* AppearanceManager.swift */; };
 		0217FBFBECCDF64163AA80B9 /* ThemeEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 064AA7322C949423814DDE5C /* ThemeEnvironment.swift */; };
 		AF05FBC82CAAFC82254977EC /* ThemeMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70FC6A8380FAC53B3836C4E /* ThemeMode.swift */; };
+		A73A062731AC6BCB365EAAC7 /* SoundEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8011C228167F18890FCA3A41 /* SoundEffect.swift */; };
+		86B4424B79DCCBB97D94D034 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F05F36CF05CBB952F9D6E5 /* SoundManager.swift */; };
 		EFB1B02E4D5CAEC5534B8CD1 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012EBC05271811C7DD7B8B8 /* AppColors.swift */; };
 		28C8B34A0AC158E7C48E109B /* BrandColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A73C3033F84AEC37CC2A35 /* BrandColors.swift */; };
 		6BA22553073E71C1E58C3995 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F3BF0A0B0D8AB2A4F7C807 /* Color+Hex.swift */; };
@@ -292,11 +295,14 @@
 		6E20398D0D4165174D41B82B /* AnimationTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnimationTokens.swift"; path = "Moneyverse/DesignSystem/Animations/AnimationTokens.swift"; sourceTree = "<group>"; };
 		35C148451BA691FCDD7C2F76 /* AppAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppAnimations.swift"; path = "Moneyverse/DesignSystem/Animations/AppAnimations.swift"; sourceTree = "<group>"; };
 		F5A4063FAA58D611E864A081 /* MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MotionManager.swift"; path = "Moneyverse/DesignSystem/Animations/MotionManager.swift"; sourceTree = "<group>"; };
+		749C3D6E562C3AEBEC1674B1 /* MotionModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MotionModifiers.swift"; path = "Moneyverse/DesignSystem/Animations/MotionModifiers.swift"; sourceTree = "<group>"; };
 		5C9F066EF332BB43978672A0 /* RippleAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleAnimation.swift"; path = "Moneyverse/DesignSystem/Animations/RippleAnimation.swift"; sourceTree = "<group>"; };
 		EA37B6AA1A7BE6B7468510D8 /* AdaptiveBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AdaptiveBackground.swift"; path = "Moneyverse/DesignSystem/Appearance/AdaptiveBackground.swift"; sourceTree = "<group>"; };
 		45A527B0575D0A6989A65D30 /* AppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppearanceManager.swift"; path = "Moneyverse/DesignSystem/Appearance/AppearanceManager.swift"; sourceTree = "<group>"; };
 		064AA7322C949423814DDE5C /* ThemeEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeEnvironment.swift"; path = "Moneyverse/DesignSystem/Appearance/ThemeEnvironment.swift"; sourceTree = "<group>"; };
 		A70FC6A8380FAC53B3836C4E /* ThemeMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeMode.swift"; path = "Moneyverse/DesignSystem/Appearance/ThemeMode.swift"; sourceTree = "<group>"; };
+		8011C228167F18890FCA3A41 /* SoundEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SoundEffect.swift"; path = "Moneyverse/DesignSystem/Audio/SoundEffect.swift"; sourceTree = "<group>"; };
+		17F05F36CF05CBB952F9D6E5 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SoundManager.swift"; path = "Moneyverse/DesignSystem/Audio/SoundManager.swift"; sourceTree = "<group>"; };
 		F012EBC05271811C7DD7B8B8 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppColors.swift"; path = "Moneyverse/DesignSystem/Colors/AppColors.swift"; sourceTree = "<group>"; };
 		D8A73C3033F84AEC37CC2A35 /* BrandColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BrandColors.swift"; path = "Moneyverse/DesignSystem/Colors/BrandColors.swift"; sourceTree = "<group>"; };
 		D9F3BF0A0B0D8AB2A4F7C807 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Color+Hex.swift"; path = "Moneyverse/DesignSystem/Colors/Color+Hex.swift"; sourceTree = "<group>"; };
@@ -663,6 +669,7 @@
 				9EA2F338F3FAB8BC4B38DC3B /* Accessibility */,
 				24BFFE905D64677471AD4B48 /* Animations */,
 				25994C2A1F93A71F526238E1 /* Appearance */,
+				CCC368DC2C55BABFA7B483E1 /* Audio */,
 				60B4FE5DD478CA75FDBC4697 /* Colors */,
 				C539C1AA55CF0F45A24A4891 /* Components */,
 				A873869A26034F29E846A467 /* Typography */,
@@ -687,6 +694,7 @@
 				6E20398D0D4165174D41B82B /* AnimationTokens.swift */,
 				35C148451BA691FCDD7C2F76 /* AppAnimations.swift */,
 				F5A4063FAA58D611E864A081 /* MotionManager.swift */,
+				749C3D6E562C3AEBEC1674B1 /* MotionModifiers.swift */,
 				5C9F066EF332BB43978672A0 /* RippleAnimation.swift */,
 			);
 			name = "Animations";
@@ -701,6 +709,15 @@
 				A70FC6A8380FAC53B3836C4E /* ThemeMode.swift */,
 			);
 			name = "Appearance";
+			sourceTree = "<group>";
+		};
+		CCC368DC2C55BABFA7B483E1 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				8011C228167F18890FCA3A41 /* SoundEffect.swift */,
+				17F05F36CF05CBB952F9D6E5 /* SoundManager.swift */,
+			);
+			name = "Audio";
 			sourceTree = "<group>";
 		};
 		60B4FE5DD478CA75FDBC4697 /* Colors */ = {
@@ -1351,11 +1368,14 @@
 				226D877B4701E32C256B9159 /* AnimationTokens.swift in Sources */,
 				7FB31D11442BC705D1D2944B /* AppAnimations.swift in Sources */,
 				4BCD923A80F83A7B37325602 /* MotionManager.swift in Sources */,
+				E4861D8D96F79DC1CAB0EA3F /* MotionModifiers.swift in Sources */,
 				AD355F1776811F360235BA0A /* RippleAnimation.swift in Sources */,
 				4F5400E42F6E94F5020E56EE /* AdaptiveBackground.swift in Sources */,
 				37F27B497AB6761FD12D6CBC /* AppearanceManager.swift in Sources */,
 				0217FBFBECCDF64163AA80B9 /* ThemeEnvironment.swift in Sources */,
 				AF05FBC82CAAFC82254977EC /* ThemeMode.swift in Sources */,
+				A73A062731AC6BCB365EAAC7 /* SoundEffect.swift in Sources */,
+				86B4424B79DCCBB97D94D034 /* SoundManager.swift in Sources */,
 				EFB1B02E4D5CAEC5534B8CD1 /* AppColors.swift in Sources */,
 				28C8B34A0AC158E7C48E109B /* BrandColors.swift in Sources */,
 				6BA22553073E71C1E58C3995 /* Color+Hex.swift in Sources */,

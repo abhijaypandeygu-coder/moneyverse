@@ -2,9 +2,11 @@ import SwiftUI
 
 /// Main MONEYVERSE Financial Command Centre dashboard.
 ///
-/// Driven entirely by `DashboardViewModel` and the shared `FinancialSimulationStore`.
+/// Organized into clear editorial bands with staggered entrance animations,
+/// numeric transitions, Light/Dark quick toggle, and subtle sound/haptic feedback.
 public struct DashboardView: View {
     @State private var viewModel: DashboardViewModel
+    private let soundManager: SoundManager
     @Environment(\.colorScheme) private var colorScheme
 
     public init(coordinator: AppCoordinator) {
@@ -13,55 +15,90 @@ public struct DashboardView: View {
             coordinator: coordinator
         )
         self._viewModel = State(initialValue: vm)
+        self.soundManager = coordinator.dependencies.soundManager
     }
 
     public var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 26) {
                 if let errorMessage = viewModel.persistenceErrorMessage {
                     errorBanner(message: errorMessage)
                 }
 
                 DashboardHeaderView(
                     profile: viewModel.profile,
-                    onOpenProfile: viewModel.openProfile,
-                    onOpenSettings: viewModel.openSettings
+                    onOpenProfile: {
+                        soundManager.play(.tap)
+                        viewModel.openProfile()
+                    },
+                    onOpenSettings: {
+                        soundManager.play(.tap)
+                        viewModel.openSettings()
+                    }
                 )
+                .moneyverseAppear(delay: 0.00)
 
-                CashBalanceCard(summary: viewModel.summary)
-
-                NetWorthCard(summary: viewModel.summary)
-
-                SavingsDebtOverview(summary: viewModel.summary)
-
-                StabilityOverviewCard(stability: viewModel.stability) {
-                    viewModel.isShowingStabilityExplanation = true
+                // Band 1: Financial Position
+                VStack(alignment: .leading, spacing: 14) {
+                    CashBalanceCard(summary: viewModel.summary)
+                    NetWorthCard(summary: viewModel.summary)
+                    SavingsDebtOverview(summary: viewModel.summary)
                 }
+                .moneyverseAppear(delay: 0.06)
 
-                JourneyProgressView(progress: viewModel.journeyProgress)
+                // Band 2: Stability & Journey Progress
+                VStack(alignment: .leading, spacing: 14) {
+                    StabilityOverviewCard(stability: viewModel.stability) {
+                        soundManager.play(.tap)
+                        viewModel.isShowingStabilityExplanation = true
+                    }
+                    JourneyProgressView(progress: viewModel.journeyProgress)
+                }
+                .moneyverseAppear(delay: 0.12)
 
-                GoalsOverviewView(
-                    goals: viewModel.topGoals,
-                    completedMilestonesCount: viewModel.completedMilestonesCount,
-                    totalMilestonesCount: viewModel.profile.milestones.count,
-                    onSelectGoal: viewModel.openGoalDetail,
-                    onViewAll: viewModel.openGoals
-                )
-
+                // Band 3: Worlds (Primary Navigation)
                 WorldNavigationSection(
                     worldProgress: viewModel.profile.worldProgress,
-                    onSelectWorld: viewModel.openWorld
+                    onSelectWorld: { world in
+                        soundManager.play(.confirm)
+                        viewModel.openWorld(world)
+                    }
                 )
+                .moneyverseAppear(delay: 0.18)
 
-                DecisionOfTheDayCard(
-                    decision: viewModel.dailyDecision,
-                    onExplore: viewModel.openDailyDecisionWorld
-                )
+                // Band 4: Daily Prompt, Goals & Insights
+                VStack(alignment: .leading, spacing: 20) {
+                    DecisionOfTheDayCard(
+                        decision: viewModel.dailyDecision,
+                        onExplore: {
+                            soundManager.play(.ripple)
+                            viewModel.openDailyDecisionWorld()
+                        }
+                    )
 
-                InsightsEntryView(
-                    insights: viewModel.recentInsights,
-                    onOpenInsights: viewModel.openInsights
-                )
+                    GoalsOverviewView(
+                        goals: viewModel.topGoals,
+                        completedMilestonesCount: viewModel.completedMilestonesCount,
+                        totalMilestonesCount: viewModel.profile.milestones.count,
+                        onSelectGoal: { goal in
+                            soundManager.play(.tap)
+                            viewModel.openGoalDetail(goal)
+                        },
+                        onViewAll: {
+                            soundManager.play(.tap)
+                            viewModel.openGoals()
+                        }
+                    )
+
+                    InsightsEntryView(
+                        insights: viewModel.recentInsights,
+                        onOpenInsights: {
+                            soundManager.play(.tap)
+                            viewModel.openInsights()
+                        }
+                    )
+                }
+                .moneyverseAppear(delay: 0.24)
             }
             .padding(20)
             .frame(maxWidth: 960)
@@ -78,6 +115,7 @@ public struct DashboardView: View {
                     colorScheme == .dark ? "Light" : "Dark",
                     systemImage: colorScheme == .dark ? "sun.max.fill" : "moon.fill"
                 ) {
+                    soundManager.play(.tap)
                     viewModel.toggleAppearance(currentColorScheme: colorScheme)
                 }
             }
@@ -96,6 +134,7 @@ public struct DashboardView: View {
                     .foregroundStyle(SemanticColors.textPrimary)
                 Spacer()
                 TertiaryButton("Dismiss") {
+                    soundManager.play(.tap)
                     viewModel.dismissError()
                 }
             }

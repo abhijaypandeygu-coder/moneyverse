@@ -15,6 +15,7 @@ public struct SettingsView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 24) {
                 appearanceSection
+                soundAndHapticsSection
                 accessibilitySection
                 simulationControlsSection
                 aboutSection
@@ -59,6 +60,36 @@ public struct SettingsView: View {
                     Text("Your selected appearance is saved automatically across launches.")
                         .moneyverseTypography(.caption)
                         .foregroundStyle(SemanticColors.textSecondary)
+                }
+            }
+        }
+    }
+
+    private var soundAndHapticsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("Sound & Haptics", eyebrow: "Interactive Feedback")
+
+            StandardCard {
+                VStack(alignment: .leading, spacing: 14) {
+                    Toggle(
+                        "Sound Effects",
+                        isOn: Bindable(coordinator.dependencies.soundManager).isSoundEnabled
+                    )
+                    .font(FontStyles.bodyPrimary)
+                    .tint(SemanticColors.accent)
+
+                    Divider().overlay(SemanticColors.divider)
+
+                    Toggle(
+                        "Haptic Feedback",
+                        isOn: Bindable(coordinator.dependencies.soundManager).isHapticsEnabled
+                    )
+                    .font(FontStyles.bodyPrimary)
+                    .tint(SemanticColors.accent)
+
+                    SecondaryButton("Preview Chime", systemImage: "speaker.wave.2.fill") {
+                        coordinator.dependencies.soundManager.play(.levelComplete)
+                    }
                 }
             }
         }

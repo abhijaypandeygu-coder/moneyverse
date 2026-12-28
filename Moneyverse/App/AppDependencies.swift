@@ -11,6 +11,7 @@ public final class AppDependencies {
     public let sessionManager: SessionManager
     public let navigationManager: NavigationManager
     public let appearanceManager: AppearanceManager
+    public let soundManager: SoundManager
     public let financialStore: FinancialSimulationStore
     public let financialStateService: FinancialStateService
 
@@ -20,6 +21,7 @@ public final class AppDependencies {
         sessionManager: SessionManager,
         navigationManager: NavigationManager,
         appearanceManager: AppearanceManager? = nil,
+        soundManager: SoundManager? = nil,
         financialStore: FinancialSimulationStore? = nil,
         financialStateService: FinancialStateService? = nil
     ) {
@@ -29,6 +31,7 @@ public final class AppDependencies {
         self.sessionManager = sessionManager
         self.navigationManager = navigationManager
         self.appearanceManager = appearanceManager ?? AppearanceManager(storage: storageManager)
+        self.soundManager = soundManager ?? SoundManager(storage: storageManager)
         self.financialStore = resolvedStore
         self.financialStateService = financialStateService ?? FinancialStateService(store: resolvedStore)
     }
@@ -39,6 +42,7 @@ public final class AppDependencies {
         let sessionManager = SessionManager()
         let navigationManager = NavigationManager()
         let appearanceManager = AppearanceManager(storage: storageManager)
+        let soundManager = SoundManager(storage: storageManager)
         let financialStore = FinancialSimulationStore(
             persistence: UserDefaultsFinancialProfilePersistence(userDefaults: userDefaults)
         )
@@ -56,6 +60,7 @@ public final class AppDependencies {
             sessionManager: sessionManager,
             navigationManager: navigationManager,
             appearanceManager: appearanceManager,
+            soundManager: soundManager,
             financialStore: financialStore,
             financialStateService: financialStateService
         )
