@@ -12,6 +12,7 @@ public final class AppDependencies {
     public let navigationManager: NavigationManager
     public let appearanceManager: AppearanceManager
     public let financialStore: FinancialSimulationStore
+    public let financialStateService: FinancialStateService
 
     public init(
         storageManager: AppStorageManager,
@@ -19,14 +20,17 @@ public final class AppDependencies {
         sessionManager: SessionManager,
         navigationManager: NavigationManager,
         appearanceManager: AppearanceManager? = nil,
-        financialStore: FinancialSimulationStore? = nil
+        financialStore: FinancialSimulationStore? = nil,
+        financialStateService: FinancialStateService? = nil
     ) {
+        let resolvedStore = financialStore ?? FinancialSimulationStore()
         self.storageManager = storageManager
         self.onboardingStorage = onboardingStorage
         self.sessionManager = sessionManager
         self.navigationManager = navigationManager
         self.appearanceManager = appearanceManager ?? AppearanceManager(storage: storageManager)
-        self.financialStore = financialStore ?? FinancialSimulationStore()
+        self.financialStore = resolvedStore
+        self.financialStateService = financialStateService ?? FinancialStateService(store: resolvedStore)
     }
 
     public static func makeDefault(userDefaults: UserDefaults = .standard) -> AppDependencies {
@@ -38,6 +42,13 @@ public final class AppDependencies {
         let financialStore = FinancialSimulationStore(
             persistence: UserDefaultsFinancialProfilePersistence(userDefaults: userDefaults)
         )
+        let historyStore = DecisionHistoryStore(
+            repository: UserDefaultsDecisionHistoryRepository(userDefaults: userDefaults)
+        )
+        let financialStateService = FinancialStateService(
+            store: financialStore,
+            historyStore: historyStore
+        )
 
         return AppDependencies(
             storageManager: storageManager,
@@ -45,7 +56,8 @@ public final class AppDependencies {
             sessionManager: sessionManager,
             navigationManager: navigationManager,
             appearanceManager: appearanceManager,
-            financialStore: financialStore
+            financialStore: financialStore,
+            financialStateService: financialStateService
         )
     }
 }

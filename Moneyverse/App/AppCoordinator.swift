@@ -25,6 +25,10 @@ public final class AppCoordinator {
         dependencies.financialStore
     }
 
+    public var financialStateService: FinancialStateService {
+        dependencies.financialStateService
+    }
+
     public init(dependencies: AppDependencies) {
         self.dependencies = dependencies
         self.appState = Self.resolveInitialState(from: dependencies.onboardingStorage)
@@ -103,18 +107,18 @@ public final class AppCoordinator {
     public func restartSimulation() {
         dependencies.navigationManager.reset()
         dependencies.sessionManager.restartSession()
-        dependencies.financialStore.resetProfile()
+        dependencies.financialStateService.resetSimulation()
         if dependencies.onboardingStorage.hasCompletedOnboarding {
             appState = .dashboard
         }
     }
 
-    /// Resets the current simulation session and financial profile without deleting
-    /// onboarding completion or unrelated application preferences.
+    /// Resets the current simulation session, financial profile, and decision history
+    /// without deleting onboarding completion or unrelated application preferences.
     public func resetSimulation(destination: AppState? = nil) {
         dependencies.navigationManager.reset()
         dependencies.sessionManager.resetSession()
-        dependencies.financialStore.resetProfile()
+        dependencies.financialStateService.resetSimulation()
 
         if let destination {
             appState = destination
@@ -122,11 +126,11 @@ public final class AppCoordinator {
     }
 
     /// Explicitly resets all onboarding progress, session state, financial profile,
-    /// and navigation stack, returning the user to the initial Welcome experience.
+    /// decision history, and navigation stack, returning the user to Welcome.
     public func performFullApplicationReset() {
         dependencies.navigationManager.reset()
         dependencies.sessionManager.resetSession()
-        dependencies.financialStore.resetProfile()
+        dependencies.financialStateService.resetSimulation()
         dependencies.onboardingStorage.resetOnboarding()
         appState = .welcome
     }

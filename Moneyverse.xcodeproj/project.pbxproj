@@ -11,6 +11,30 @@
 		ACBF03CC1D43DEEDC5BC28AA /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7ED87695EF3C7254A9F7D1 /* AppDependencies.swift */; };
 		F81EC36002A58976EB758149 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C2C62C2EDCC76A1D4778944 /* AppState.swift */; };
 		6D8333FF4F8A068DC3CC73DA /* MoneyverseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36301DC6AC49CA568FAED2B /* MoneyverseApp.swift */; };
+		7467AB39FD57D8D0DE3B9D57 /* DecisionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FCD0DEE9018223423A9150 /* DecisionEngine.swift */; };
+		778ADC89E1410859FFDF79CB /* EventEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BEE11EC6AAD69078A05952 /* EventEngine.swift */; };
+		D39C53D65C47B4B405BFFA0C /* FinancialValidationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B845D21708A163D6BCF30946 /* FinancialValidationEngine.swift */; };
+		EA3F17F3A8E4CECC6181EE5A /* StabilityEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A723B6B4649ABCC9CF8FA2A6 /* StabilityEngine.swift */; };
+		7042D1B8434278F1C88308AC /* DecisionEngineError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD8B0211ED655791D7A6185 /* DecisionEngineError.swift */; };
+		454AC89C2A11FFB66FEDF8D1 /* FinancialValidationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3E4F6C21A8E96B9E350024 /* FinancialValidationError.swift */; };
+		ED78546DC8F55E147E13BB3F /* MoneyError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263858999AE0F1AA55F674FC /* MoneyError.swift */; };
+		0A34B97ED98F2EA74AFFAAE3 /* DecisionHistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB6C3EDD0717DB6A15241F8E /* DecisionHistoryEntry.swift */; };
+		F64B6378E325D40A9337F557 /* DecisionHistoryQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFB630697A60C49C350DD2D /* DecisionHistoryQuery.swift */; };
+		07DA319DEEA8BCABDAF4020A /* DecisionHistoryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 571C83D1ED6E09B782D2917B /* DecisionHistoryRepository.swift */; };
+		9C461F117BD324DECC3ED194 /* DecisionHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3734A158320CD88D6A8CA3 /* DecisionHistoryStore.swift */; };
+		68AD3843AA67258C12907704 /* DecisionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78D8BA3143BCFBBE69267DE /* DecisionCategory.swift */; };
+		D78F3E22622FC9093C0AE2DD /* DecisionEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20AB63E3F6BD49B8E0BE9CC4 /* DecisionEffect.swift */; };
+		940E6D6830ECE703480E11D5 /* DecisionOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F691A7C39BEF8682ACF90C /* DecisionOption.swift */; };
+		0B3B64E4A855D95527BFA094 /* DecisionOutcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42520990A50146C20198552 /* DecisionOutcome.swift */; };
+		793478ACF961624CCA868D63 /* FinancialDecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B96D13F620D7734904B3EE8 /* FinancialDecision.swift */; };
+		26AC642C2D318FC94AEBA167 /* FinancialEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5252BF0AC0684F3539D63FD8 /* FinancialEvent.swift */; };
+		66C9F2846B58DD9BF0A66D19 /* FinancialStateFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CEC6B5955C851E2A0515A96 /* FinancialStateFactory.swift */; };
+		5156255910998EBEE26AE6D0 /* FinancialStateSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD3B20A67029F6BAC2EDA11 /* FinancialStateSnapshot.swift */; };
+		95045C76E8DB8D8215DA5CCE /* CurrencyFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B3E6933377AE92E06CD3BA9 /* CurrencyFormatter.swift */; };
+		63E53CC61ACFF8BCEB1FFF7E /* Money.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FB6D26AE8740BD054FC2824 /* Money.swift */; };
+		48A30F044D84C35E63854C36 /* MoneyOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D127C5DCCDFDBC5288FF46 /* MoneyOperations.swift */; };
+		5E5752ACBF3BC4220A618D31 /* MoneyRoundingPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11EDF5F9181A6C903B8025E /* MoneyRoundingPolicy.swift */; };
+		D5621CC554CA17F3AEEF77C2 /* FinancialStateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E29C84E7388E7B64350FFA /* FinancialStateService.swift */; };
 		7F8EA8FF10DE211277E5DA18 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28641977C158EBB9E4F95E7E /* AppRoute.swift */; };
 		127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */; };
 		E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7883886E3CD072BA221C9F84 /* NavigationManager.swift */; };
@@ -128,6 +152,7 @@
 		6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1269B58752438482568AB3F /* AppCoordinatorTests.swift */; };
 		4ACD0A5DEFAED62799FCEE55 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */; };
 		1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */; };
+		B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
@@ -150,6 +175,30 @@
 		3E7ED87695EF3C7254A9F7D1 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDependencies.swift"; path = "Moneyverse/App/AppDependencies.swift"; sourceTree = "<group>"; };
 		1C2C62C2EDCC76A1D4778944 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppState.swift"; path = "Moneyverse/App/AppState.swift"; sourceTree = "<group>"; };
 		F36301DC6AC49CA568FAED2B /* MoneyverseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoneyverseApp.swift"; path = "Moneyverse/App/MoneyverseApp.swift"; sourceTree = "<group>"; };
+		37FCD0DEE9018223423A9150 /* DecisionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionEngine.swift"; path = "Moneyverse/Core/FinancialEngine/Engines/DecisionEngine.swift"; sourceTree = "<group>"; };
+		D5BEE11EC6AAD69078A05952 /* EventEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EventEngine.swift"; path = "Moneyverse/Core/FinancialEngine/Engines/EventEngine.swift"; sourceTree = "<group>"; };
+		B845D21708A163D6BCF30946 /* FinancialValidationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialValidationEngine.swift"; path = "Moneyverse/Core/FinancialEngine/Engines/FinancialValidationEngine.swift"; sourceTree = "<group>"; };
+		A723B6B4649ABCC9CF8FA2A6 /* StabilityEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StabilityEngine.swift"; path = "Moneyverse/Core/FinancialEngine/Engines/StabilityEngine.swift"; sourceTree = "<group>"; };
+		3FD8B0211ED655791D7A6185 /* DecisionEngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionEngineError.swift"; path = "Moneyverse/Core/FinancialEngine/Errors/DecisionEngineError.swift"; sourceTree = "<group>"; };
+		1E3E4F6C21A8E96B9E350024 /* FinancialValidationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialValidationError.swift"; path = "Moneyverse/Core/FinancialEngine/Errors/FinancialValidationError.swift"; sourceTree = "<group>"; };
+		263858999AE0F1AA55F674FC /* MoneyError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoneyError.swift"; path = "Moneyverse/Core/FinancialEngine/Errors/MoneyError.swift"; sourceTree = "<group>"; };
+		DB6C3EDD0717DB6A15241F8E /* DecisionHistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionHistoryEntry.swift"; path = "Moneyverse/Core/FinancialEngine/History/DecisionHistoryEntry.swift"; sourceTree = "<group>"; };
+		2BFB630697A60C49C350DD2D /* DecisionHistoryQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionHistoryQuery.swift"; path = "Moneyverse/Core/FinancialEngine/History/DecisionHistoryQuery.swift"; sourceTree = "<group>"; };
+		571C83D1ED6E09B782D2917B /* DecisionHistoryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionHistoryRepository.swift"; path = "Moneyverse/Core/FinancialEngine/History/DecisionHistoryRepository.swift"; sourceTree = "<group>"; };
+		CE3734A158320CD88D6A8CA3 /* DecisionHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionHistoryStore.swift"; path = "Moneyverse/Core/FinancialEngine/History/DecisionHistoryStore.swift"; sourceTree = "<group>"; };
+		E78D8BA3143BCFBBE69267DE /* DecisionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionCategory.swift"; path = "Moneyverse/Core/FinancialEngine/Models/DecisionCategory.swift"; sourceTree = "<group>"; };
+		20AB63E3F6BD49B8E0BE9CC4 /* DecisionEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionEffect.swift"; path = "Moneyverse/Core/FinancialEngine/Models/DecisionEffect.swift"; sourceTree = "<group>"; };
+		C4F691A7C39BEF8682ACF90C /* DecisionOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionOption.swift"; path = "Moneyverse/Core/FinancialEngine/Models/DecisionOption.swift"; sourceTree = "<group>"; };
+		E42520990A50146C20198552 /* DecisionOutcome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionOutcome.swift"; path = "Moneyverse/Core/FinancialEngine/Models/DecisionOutcome.swift"; sourceTree = "<group>"; };
+		0B96D13F620D7734904B3EE8 /* FinancialDecision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialDecision.swift"; path = "Moneyverse/Core/FinancialEngine/Models/FinancialDecision.swift"; sourceTree = "<group>"; };
+		5252BF0AC0684F3539D63FD8 /* FinancialEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialEvent.swift"; path = "Moneyverse/Core/FinancialEngine/Models/FinancialEvent.swift"; sourceTree = "<group>"; };
+		7CEC6B5955C851E2A0515A96 /* FinancialStateFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialStateFactory.swift"; path = "Moneyverse/Core/FinancialEngine/Models/FinancialStateFactory.swift"; sourceTree = "<group>"; };
+		FBD3B20A67029F6BAC2EDA11 /* FinancialStateSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialStateSnapshot.swift"; path = "Moneyverse/Core/FinancialEngine/Models/FinancialStateSnapshot.swift"; sourceTree = "<group>"; };
+		3B3E6933377AE92E06CD3BA9 /* CurrencyFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CurrencyFormatter.swift"; path = "Moneyverse/Core/FinancialEngine/Money/CurrencyFormatter.swift"; sourceTree = "<group>"; };
+		6FB6D26AE8740BD054FC2824 /* Money.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Money.swift"; path = "Moneyverse/Core/FinancialEngine/Money/Money.swift"; sourceTree = "<group>"; };
+		C7D127C5DCCDFDBC5288FF46 /* MoneyOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoneyOperations.swift"; path = "Moneyverse/Core/FinancialEngine/Money/MoneyOperations.swift"; sourceTree = "<group>"; };
+		D11EDF5F9181A6C903B8025E /* MoneyRoundingPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoneyRoundingPolicy.swift"; path = "Moneyverse/Core/FinancialEngine/Money/MoneyRoundingPolicy.swift"; sourceTree = "<group>"; };
+		63E29C84E7388E7B64350FFA /* FinancialStateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialStateService.swift"; path = "Moneyverse/Core/FinancialEngine/Services/FinancialStateService.swift"; sourceTree = "<group>"; };
 		28641977C158EBB9E4F95E7E /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppRoute.swift"; path = "Moneyverse/Core/Navigation/AppRoute.swift"; sourceTree = "<group>"; };
 		B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationDestinationView.swift"; path = "Moneyverse/Core/Navigation/NavigationDestinationView.swift"; sourceTree = "<group>"; };
 		7883886E3CD072BA221C9F84 /* NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationManager.swift"; path = "Moneyverse/Core/Navigation/NavigationManager.swift"; sourceTree = "<group>"; };
@@ -267,6 +316,7 @@
 		D1269B58752438482568AB3F /* AppCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinatorTests.swift"; path = "Moneyverse/MoneyverseTests/AppCoordinatorTests.swift"; sourceTree = "<group>"; };
 		5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DesignSystemTests.swift"; path = "Moneyverse/MoneyverseTests/DesignSystemTests.swift"; sourceTree = "<group>"; };
 		965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialDashboardTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialDashboardTests.swift"; sourceTree = "<group>"; };
+		F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialEngineTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialEngineTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
@@ -335,11 +385,91 @@
 		666235EFCBB3570C9AFEFB9D /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				986415D9262D6C449FE76FFC /* FinancialEngine */,
 				014D24C7384872FA2F44979B /* Navigation */,
 				DB6AE134CA33B3C312D23316 /* Persistence */,
 				E8E877060FFA575D86CDE6CC /* Session */,
 			);
 			name = "Core";
+			sourceTree = "<group>";
+		};
+		986415D9262D6C449FE76FFC /* FinancialEngine */ = {
+			isa = PBXGroup;
+			children = (
+				FF15384C45EB85D48C2EBC4D /* Engines */,
+				D63131BDD46D9F42CC91DCD0 /* Errors */,
+				2E2A26EB62E3B31F0827DA67 /* History */,
+				C589F7020358084FC2C7EFDD /* Models */,
+				33B0912E7CFA6BB6C0E61872 /* Money */,
+				3A2A925B7ED54EAA7B9514BC /* Services */,
+			);
+			name = "FinancialEngine";
+			sourceTree = "<group>";
+		};
+		FF15384C45EB85D48C2EBC4D /* Engines */ = {
+			isa = PBXGroup;
+			children = (
+				37FCD0DEE9018223423A9150 /* DecisionEngine.swift */,
+				D5BEE11EC6AAD69078A05952 /* EventEngine.swift */,
+				B845D21708A163D6BCF30946 /* FinancialValidationEngine.swift */,
+				A723B6B4649ABCC9CF8FA2A6 /* StabilityEngine.swift */,
+			);
+			name = "Engines";
+			sourceTree = "<group>";
+		};
+		D63131BDD46D9F42CC91DCD0 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				3FD8B0211ED655791D7A6185 /* DecisionEngineError.swift */,
+				1E3E4F6C21A8E96B9E350024 /* FinancialValidationError.swift */,
+				263858999AE0F1AA55F674FC /* MoneyError.swift */,
+			);
+			name = "Errors";
+			sourceTree = "<group>";
+		};
+		2E2A26EB62E3B31F0827DA67 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				DB6C3EDD0717DB6A15241F8E /* DecisionHistoryEntry.swift */,
+				2BFB630697A60C49C350DD2D /* DecisionHistoryQuery.swift */,
+				571C83D1ED6E09B782D2917B /* DecisionHistoryRepository.swift */,
+				CE3734A158320CD88D6A8CA3 /* DecisionHistoryStore.swift */,
+			);
+			name = "History";
+			sourceTree = "<group>";
+		};
+		C589F7020358084FC2C7EFDD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E78D8BA3143BCFBBE69267DE /* DecisionCategory.swift */,
+				20AB63E3F6BD49B8E0BE9CC4 /* DecisionEffect.swift */,
+				C4F691A7C39BEF8682ACF90C /* DecisionOption.swift */,
+				E42520990A50146C20198552 /* DecisionOutcome.swift */,
+				0B96D13F620D7734904B3EE8 /* FinancialDecision.swift */,
+				5252BF0AC0684F3539D63FD8 /* FinancialEvent.swift */,
+				7CEC6B5955C851E2A0515A96 /* FinancialStateFactory.swift */,
+				FBD3B20A67029F6BAC2EDA11 /* FinancialStateSnapshot.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		33B0912E7CFA6BB6C0E61872 /* Money */ = {
+			isa = PBXGroup;
+			children = (
+				3B3E6933377AE92E06CD3BA9 /* CurrencyFormatter.swift */,
+				6FB6D26AE8740BD054FC2824 /* Money.swift */,
+				C7D127C5DCCDFDBC5288FF46 /* MoneyOperations.swift */,
+				D11EDF5F9181A6C903B8025E /* MoneyRoundingPolicy.swift */,
+			);
+			name = "Money";
+			sourceTree = "<group>";
+		};
+		3A2A925B7ED54EAA7B9514BC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				63E29C84E7388E7B64350FFA /* FinancialStateService.swift */,
+			);
+			name = "Services";
 			sourceTree = "<group>";
 		};
 		014D24C7384872FA2F44979B /* Navigation */ = {
@@ -690,6 +820,7 @@
 				D1269B58752438482568AB3F /* AppCoordinatorTests.swift */,
 				5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */,
 				965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */,
+				F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
@@ -803,6 +934,30 @@
 				ACBF03CC1D43DEEDC5BC28AA /* AppDependencies.swift in Sources */,
 				F81EC36002A58976EB758149 /* AppState.swift in Sources */,
 				6D8333FF4F8A068DC3CC73DA /* MoneyverseApp.swift in Sources */,
+				7467AB39FD57D8D0DE3B9D57 /* DecisionEngine.swift in Sources */,
+				778ADC89E1410859FFDF79CB /* EventEngine.swift in Sources */,
+				D39C53D65C47B4B405BFFA0C /* FinancialValidationEngine.swift in Sources */,
+				EA3F17F3A8E4CECC6181EE5A /* StabilityEngine.swift in Sources */,
+				7042D1B8434278F1C88308AC /* DecisionEngineError.swift in Sources */,
+				454AC89C2A11FFB66FEDF8D1 /* FinancialValidationError.swift in Sources */,
+				ED78546DC8F55E147E13BB3F /* MoneyError.swift in Sources */,
+				0A34B97ED98F2EA74AFFAAE3 /* DecisionHistoryEntry.swift in Sources */,
+				F64B6378E325D40A9337F557 /* DecisionHistoryQuery.swift in Sources */,
+				07DA319DEEA8BCABDAF4020A /* DecisionHistoryRepository.swift in Sources */,
+				9C461F117BD324DECC3ED194 /* DecisionHistoryStore.swift in Sources */,
+				68AD3843AA67258C12907704 /* DecisionCategory.swift in Sources */,
+				D78F3E22622FC9093C0AE2DD /* DecisionEffect.swift in Sources */,
+				940E6D6830ECE703480E11D5 /* DecisionOption.swift in Sources */,
+				0B3B64E4A855D95527BFA094 /* DecisionOutcome.swift in Sources */,
+				793478ACF961624CCA868D63 /* FinancialDecision.swift in Sources */,
+				26AC642C2D318FC94AEBA167 /* FinancialEvent.swift in Sources */,
+				66C9F2846B58DD9BF0A66D19 /* FinancialStateFactory.swift in Sources */,
+				5156255910998EBEE26AE6D0 /* FinancialStateSnapshot.swift in Sources */,
+				95045C76E8DB8D8215DA5CCE /* CurrencyFormatter.swift in Sources */,
+				63E53CC61ACFF8BCEB1FFF7E /* Money.swift in Sources */,
+				48A30F044D84C35E63854C36 /* MoneyOperations.swift in Sources */,
+				5E5752ACBF3BC4220A618D31 /* MoneyRoundingPolicy.swift in Sources */,
+				D5621CC554CA17F3AEEF77C2 /* FinancialStateService.swift in Sources */,
 				7F8EA8FF10DE211277E5DA18 /* AppRoute.swift in Sources */,
 				127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */,
 				E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */,
@@ -927,6 +1082,7 @@
 				6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */,
 				4ACD0A5DEFAED62799FCEE55 /* DesignSystemTests.swift in Sources */,
 				1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */,
+				B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
