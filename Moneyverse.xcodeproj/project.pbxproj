@@ -147,6 +147,31 @@
 		0224257D0559D63D63B151D2 /* FinancialProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C6E31C0158E2A7D98EE630 /* FinancialProfileView.swift */; };
 		2EF3166B58AA6114897BD687 /* GoalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24B021C3A1B04316610A8C7 /* GoalDetailView.swift */; };
 		813DC6C2203252545391DD9C /* GoalsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8211769E700FC99FA5DBFCC6 /* GoalsListView.swift */; };
+		E33748FE14560AC6893662BA /* GrowthPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DAF01B145D307379B8974F /* GrowthPresets.swift */; };
+		5AFCC355FB842B5AC758AC4E /* CompoundingFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CA6F75B8F30336B7D178D7 /* CompoundingFrequency.swift */; };
+		7CB8F35CE6D1BC9D6DE31A78 /* ContributionConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B47A462F96A2E4A51BB1B5F /* ContributionConfiguration.swift */; };
+		BC8DE3BA1E9D11474F18205E /* GrowthDataPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26CA8C283057A58A4A048F94 /* GrowthDataPoint.swift */; };
+		294B1906A917C36FF5C3AE26 /* InflationConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AC12C8B5DB07EC3499A018D /* InflationConfiguration.swift */; };
+		D11D1F51B703DF1C8816295B /* InterestConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DA81D10ECFED08A6589248 /* InterestConfiguration.swift */; };
+		A62226DEA2C055B8BA5386A5 /* SavingsAllocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C414A1116E4F7306C33F1AD /* SavingsAllocation.swift */; };
+		3FBA49F9A04685B288394229 /* CompoundInterestCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC54152DD4268189993EC05D /* CompoundInterestCalculator.swift */; };
+		3AB62C06F2AA1D5864A93F37 /* InflationCalculationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBD55B0E6CA3B55426B5F97 /* InflationCalculationService.swift */; };
+		69B59E838F2578465C99EBC4 /* InvestmentProjectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA32BE852B13A193B310EEE /* InvestmentProjectionService.swift */; };
+		FE5755486BFCA68FFF1B3C8C /* SavingsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF6E1F16A8015A220461615 /* SavingsService.swift */; };
+		73BB09A2097259540E52A71C /* ScenarioComparisonService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5092ECE272BEA157D3A25F78 /* ScenarioComparisonService.swift */; };
+		ADAE846D789EED35347A27DB /* GrowViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA00E984D1FC0F6BA3656E4 /* GrowViewModel.swift */; };
+		C6A27D6BC2487C49661EAEF0 /* GrowthSimulationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4086404C22E7DCDA35479363 /* GrowthSimulationViewModel.swift */; };
+		E5EB3C079A9F58506F72912B /* SavingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92BA59FAD8CF72E5AA6AF84 /* SavingsViewModel.swift */; };
+		C4E4E2349A209A0542227889 /* ScenarioComparisonViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D444DBC5531B7B725AC984D /* ScenarioComparisonViewModel.swift */; };
+		6D4683E27B14AA92670C830F /* CompoundInterestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DCB0520D0E1733D2754ADFD /* CompoundInterestView.swift */; };
+		2002BF62890D4D9E65A96B2F /* GrowCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17306C03A935B62155C9D419 /* GrowCompletionView.swift */; };
+		FC1820DC63199882619A6E31 /* GrowIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1907F6AD25CBCC140D7575BB /* GrowIntroductionView.swift */; };
+		40B449DCC0972CF64B34471B /* GrowWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6AACF3347BE9054DC11BE3 /* GrowWorldView.swift */; };
+		EE18FD865918CAEFE2234310 /* GrowthVisualizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5101CD7A016B86A14CA212E2 /* GrowthVisualizationView.swift */; };
+		5215E048C6A8EBE1D15A0806 /* InflationSimulatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28FDBBF21C70BB55D35B3AB /* InflationSimulatorView.swift */; };
+		5006B5362560C2F4B760A505 /* InvestmentTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67EBD552010B250B7CD3C649 /* InvestmentTimelineView.swift */; };
+		2826FBC7FE083364AD6691EE /* SavingsSystemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE8685F33843E3F444A3D4 /* SavingsSystemView.swift */; };
+		A008FEFF1BED2327A1F39C6E /* ScenarioComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E39508C11086E5D23CFC40 /* ScenarioComparisonView.swift */; };
 		EC1216CD6C9EDEE4D63562EA /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50E829973A953A85926E32 /* InsightsView.swift */; };
 		3B6093122175BC5AAE96FE38 /* OnboardingIllustrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */; };
 		377E05D18FA9822FF2947ABD /* OnboardingPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */; };
@@ -204,6 +229,7 @@
 		3CA8CD655DD6301D875E224B /* DetectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4F3F540614397C2029C526 /* DetectTests.swift */; };
 		1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */; };
 		B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */; };
+		612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDF521A14622424AAD4595 /* GrowTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
@@ -363,6 +389,31 @@
 		20C6E31C0158E2A7D98EE630 /* FinancialProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialProfileView.swift"; path = "Moneyverse/Features/FinancialProfile/FinancialProfileView.swift"; sourceTree = "<group>"; };
 		D24B021C3A1B04316610A8C7 /* GoalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GoalDetailView.swift"; path = "Moneyverse/Features/Goals/GoalDetailView.swift"; sourceTree = "<group>"; };
 		8211769E700FC99FA5DBFCC6 /* GoalsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GoalsListView.swift"; path = "Moneyverse/Features/Goals/GoalsListView.swift"; sourceTree = "<group>"; };
+		F3DAF01B145D307379B8974F /* GrowthPresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowthPresets.swift"; path = "Moneyverse/Features/Grow/Data/GrowthPresets.swift"; sourceTree = "<group>"; };
+		B8CA6F75B8F30336B7D178D7 /* CompoundingFrequency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CompoundingFrequency.swift"; path = "Moneyverse/Features/Grow/Models/CompoundingFrequency.swift"; sourceTree = "<group>"; };
+		8B47A462F96A2E4A51BB1B5F /* ContributionConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContributionConfiguration.swift"; path = "Moneyverse/Features/Grow/Models/ContributionConfiguration.swift"; sourceTree = "<group>"; };
+		26CA8C283057A58A4A048F94 /* GrowthDataPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowthDataPoint.swift"; path = "Moneyverse/Features/Grow/Models/GrowthDataPoint.swift"; sourceTree = "<group>"; };
+		6AC12C8B5DB07EC3499A018D /* InflationConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InflationConfiguration.swift"; path = "Moneyverse/Features/Grow/Models/InflationConfiguration.swift"; sourceTree = "<group>"; };
+		64DA81D10ECFED08A6589248 /* InterestConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InterestConfiguration.swift"; path = "Moneyverse/Features/Grow/Models/InterestConfiguration.swift"; sourceTree = "<group>"; };
+		8C414A1116E4F7306C33F1AD /* SavingsAllocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsAllocation.swift"; path = "Moneyverse/Features/Grow/Models/SavingsAllocation.swift"; sourceTree = "<group>"; };
+		CC54152DD4268189993EC05D /* CompoundInterestCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CompoundInterestCalculator.swift"; path = "Moneyverse/Features/Grow/Services/CompoundInterestCalculator.swift"; sourceTree = "<group>"; };
+		DBBD55B0E6CA3B55426B5F97 /* InflationCalculationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InflationCalculationService.swift"; path = "Moneyverse/Features/Grow/Services/InflationCalculationService.swift"; sourceTree = "<group>"; };
+		7AA32BE852B13A193B310EEE /* InvestmentProjectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InvestmentProjectionService.swift"; path = "Moneyverse/Features/Grow/Services/InvestmentProjectionService.swift"; sourceTree = "<group>"; };
+		8FF6E1F16A8015A220461615 /* SavingsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsService.swift"; path = "Moneyverse/Features/Grow/Services/SavingsService.swift"; sourceTree = "<group>"; };
+		5092ECE272BEA157D3A25F78 /* ScenarioComparisonService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioComparisonService.swift"; path = "Moneyverse/Features/Grow/Services/ScenarioComparisonService.swift"; sourceTree = "<group>"; };
+		5FA00E984D1FC0F6BA3656E4 /* GrowViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowViewModel.swift"; path = "Moneyverse/Features/Grow/ViewModels/GrowViewModel.swift"; sourceTree = "<group>"; };
+		4086404C22E7DCDA35479363 /* GrowthSimulationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowthSimulationViewModel.swift"; path = "Moneyverse/Features/Grow/ViewModels/GrowthSimulationViewModel.swift"; sourceTree = "<group>"; };
+		E92BA59FAD8CF72E5AA6AF84 /* SavingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsViewModel.swift"; path = "Moneyverse/Features/Grow/ViewModels/SavingsViewModel.swift"; sourceTree = "<group>"; };
+		2D444DBC5531B7B725AC984D /* ScenarioComparisonViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioComparisonViewModel.swift"; path = "Moneyverse/Features/Grow/ViewModels/ScenarioComparisonViewModel.swift"; sourceTree = "<group>"; };
+		8DCB0520D0E1733D2754ADFD /* CompoundInterestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CompoundInterestView.swift"; path = "Moneyverse/Features/Grow/Views/CompoundInterestView.swift"; sourceTree = "<group>"; };
+		17306C03A935B62155C9D419 /* GrowCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowCompletionView.swift"; path = "Moneyverse/Features/Grow/Views/GrowCompletionView.swift"; sourceTree = "<group>"; };
+		1907F6AD25CBCC140D7575BB /* GrowIntroductionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowIntroductionView.swift"; path = "Moneyverse/Features/Grow/Views/GrowIntroductionView.swift"; sourceTree = "<group>"; };
+		7C6AACF3347BE9054DC11BE3 /* GrowWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowWorldView.swift"; path = "Moneyverse/Features/Grow/Views/GrowWorldView.swift"; sourceTree = "<group>"; };
+		5101CD7A016B86A14CA212E2 /* GrowthVisualizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowthVisualizationView.swift"; path = "Moneyverse/Features/Grow/Views/GrowthVisualizationView.swift"; sourceTree = "<group>"; };
+		C28FDBBF21C70BB55D35B3AB /* InflationSimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InflationSimulatorView.swift"; path = "Moneyverse/Features/Grow/Views/InflationSimulatorView.swift"; sourceTree = "<group>"; };
+		67EBD552010B250B7CD3C649 /* InvestmentTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InvestmentTimelineView.swift"; path = "Moneyverse/Features/Grow/Views/InvestmentTimelineView.swift"; sourceTree = "<group>"; };
+		C0DE8685F33843E3F444A3D4 /* SavingsSystemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsSystemView.swift"; path = "Moneyverse/Features/Grow/Views/SavingsSystemView.swift"; sourceTree = "<group>"; };
+		C8E39508C11086E5D23CFC40 /* ScenarioComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioComparisonView.swift"; path = "Moneyverse/Features/Grow/Views/ScenarioComparisonView.swift"; sourceTree = "<group>"; };
 		BB50E829973A953A85926E32 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InsightsView.swift"; path = "Moneyverse/Features/Insights/InsightsView.swift"; sourceTree = "<group>"; };
 		F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingIllustrationView.swift"; path = "Moneyverse/Features/Onboarding/Components/OnboardingIllustrationView.swift"; sourceTree = "<group>"; };
 		1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPageView.swift"; path = "Moneyverse/Features/Onboarding/Components/OnboardingPageView.swift"; sourceTree = "<group>"; };
@@ -420,6 +471,7 @@
 		4A4F3F540614397C2029C526 /* DetectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectTests.swift"; path = "Moneyverse/MoneyverseTests/DetectTests.swift"; sourceTree = "<group>"; };
 		965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialDashboardTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialDashboardTests.swift"; sourceTree = "<group>"; };
 		F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialEngineTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialEngineTests.swift"; sourceTree = "<group>"; };
+		1FBDF521A14622424AAD4595 /* GrowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowTests.swift"; path = "Moneyverse/MoneyverseTests/GrowTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
@@ -760,6 +812,7 @@
 				50437193DCA75B9280D87F56 /* Detect */,
 				32DBA04831101349B64FAF89 /* FinancialProfile */,
 				0A730BF5E00727CD5883681E /* Goals */,
+				60A655228E35C938F23DE7DA /* Grow */,
 				2AF8A39E7E58B46B8E20A578 /* Insights */,
 				BF41B1DD53B63941B5537FCD /* Onboarding */,
 				CF776DD30828E17B8FCC80BB /* Settings */,
@@ -920,6 +973,78 @@
 			name = "Goals";
 			sourceTree = "<group>";
 		};
+		60A655228E35C938F23DE7DA /* Grow */ = {
+			isa = PBXGroup;
+			children = (
+				56F6CA7E134BBF5D2FD9E6E6 /* Data */,
+				29642D3D139ECD8E9391DF45 /* Models */,
+				8AD040C2609A0CC47475E996 /* Services */,
+				FBF70EA9667ED3D1E38426B7 /* ViewModels */,
+				640BA0360F32131494BF2426 /* Views */,
+			);
+			name = "Grow";
+			sourceTree = "<group>";
+		};
+		56F6CA7E134BBF5D2FD9E6E6 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				F3DAF01B145D307379B8974F /* GrowthPresets.swift */,
+			);
+			name = "Data";
+			sourceTree = "<group>";
+		};
+		29642D3D139ECD8E9391DF45 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B8CA6F75B8F30336B7D178D7 /* CompoundingFrequency.swift */,
+				8B47A462F96A2E4A51BB1B5F /* ContributionConfiguration.swift */,
+				26CA8C283057A58A4A048F94 /* GrowthDataPoint.swift */,
+				6AC12C8B5DB07EC3499A018D /* InflationConfiguration.swift */,
+				64DA81D10ECFED08A6589248 /* InterestConfiguration.swift */,
+				8C414A1116E4F7306C33F1AD /* SavingsAllocation.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		8AD040C2609A0CC47475E996 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CC54152DD4268189993EC05D /* CompoundInterestCalculator.swift */,
+				DBBD55B0E6CA3B55426B5F97 /* InflationCalculationService.swift */,
+				7AA32BE852B13A193B310EEE /* InvestmentProjectionService.swift */,
+				8FF6E1F16A8015A220461615 /* SavingsService.swift */,
+				5092ECE272BEA157D3A25F78 /* ScenarioComparisonService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		FBF70EA9667ED3D1E38426B7 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				5FA00E984D1FC0F6BA3656E4 /* GrowViewModel.swift */,
+				4086404C22E7DCDA35479363 /* GrowthSimulationViewModel.swift */,
+				E92BA59FAD8CF72E5AA6AF84 /* SavingsViewModel.swift */,
+				2D444DBC5531B7B725AC984D /* ScenarioComparisonViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		640BA0360F32131494BF2426 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8DCB0520D0E1733D2754ADFD /* CompoundInterestView.swift */,
+				17306C03A935B62155C9D419 /* GrowCompletionView.swift */,
+				1907F6AD25CBCC140D7575BB /* GrowIntroductionView.swift */,
+				7C6AACF3347BE9054DC11BE3 /* GrowWorldView.swift */,
+				5101CD7A016B86A14CA212E2 /* GrowthVisualizationView.swift */,
+				C28FDBBF21C70BB55D35B3AB /* InflationSimulatorView.swift */,
+				67EBD552010B250B7CD3C649 /* InvestmentTimelineView.swift */,
+				C0DE8685F33843E3F444A3D4 /* SavingsSystemView.swift */,
+				C8E39508C11086E5D23CFC40 /* ScenarioComparisonView.swift */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
 		2AF8A39E7E58B46B8E20A578 /* Insights */ = {
 			isa = PBXGroup;
 			children = (
@@ -1072,6 +1197,7 @@
 				4A4F3F540614397C2029C526 /* DetectTests.swift */,
 				965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */,
 				F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */,
+				1FBDF521A14622424AAD4595 /* GrowTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
@@ -1322,6 +1448,31 @@
 				0224257D0559D63D63B151D2 /* FinancialProfileView.swift in Sources */,
 				2EF3166B58AA6114897BD687 /* GoalDetailView.swift in Sources */,
 				813DC6C2203252545391DD9C /* GoalsListView.swift in Sources */,
+				E33748FE14560AC6893662BA /* GrowthPresets.swift in Sources */,
+				5AFCC355FB842B5AC758AC4E /* CompoundingFrequency.swift in Sources */,
+				7CB8F35CE6D1BC9D6DE31A78 /* ContributionConfiguration.swift in Sources */,
+				BC8DE3BA1E9D11474F18205E /* GrowthDataPoint.swift in Sources */,
+				294B1906A917C36FF5C3AE26 /* InflationConfiguration.swift in Sources */,
+				D11D1F51B703DF1C8816295B /* InterestConfiguration.swift in Sources */,
+				A62226DEA2C055B8BA5386A5 /* SavingsAllocation.swift in Sources */,
+				3FBA49F9A04685B288394229 /* CompoundInterestCalculator.swift in Sources */,
+				3AB62C06F2AA1D5864A93F37 /* InflationCalculationService.swift in Sources */,
+				69B59E838F2578465C99EBC4 /* InvestmentProjectionService.swift in Sources */,
+				FE5755486BFCA68FFF1B3C8C /* SavingsService.swift in Sources */,
+				73BB09A2097259540E52A71C /* ScenarioComparisonService.swift in Sources */,
+				ADAE846D789EED35347A27DB /* GrowViewModel.swift in Sources */,
+				C6A27D6BC2487C49661EAEF0 /* GrowthSimulationViewModel.swift in Sources */,
+				E5EB3C079A9F58506F72912B /* SavingsViewModel.swift in Sources */,
+				C4E4E2349A209A0542227889 /* ScenarioComparisonViewModel.swift in Sources */,
+				6D4683E27B14AA92670C830F /* CompoundInterestView.swift in Sources */,
+				2002BF62890D4D9E65A96B2F /* GrowCompletionView.swift in Sources */,
+				FC1820DC63199882619A6E31 /* GrowIntroductionView.swift in Sources */,
+				40B449DCC0972CF64B34471B /* GrowWorldView.swift in Sources */,
+				EE18FD865918CAEFE2234310 /* GrowthVisualizationView.swift in Sources */,
+				5215E048C6A8EBE1D15A0806 /* InflationSimulatorView.swift in Sources */,
+				5006B5362560C2F4B760A505 /* InvestmentTimelineView.swift in Sources */,
+				2826FBC7FE083364AD6691EE /* SavingsSystemView.swift in Sources */,
+				A008FEFF1BED2327A1F39C6E /* ScenarioComparisonView.swift in Sources */,
 				EC1216CD6C9EDEE4D63562EA /* InsightsView.swift in Sources */,
 				3B6093122175BC5AAE96FE38 /* OnboardingIllustrationView.swift in Sources */,
 				377E05D18FA9822FF2947ABD /* OnboardingPageView.swift in Sources */,
@@ -1386,6 +1537,7 @@
 				3CA8CD655DD6301D875E224B /* DetectTests.swift in Sources */,
 				1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */,
 				B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */,
+				612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,

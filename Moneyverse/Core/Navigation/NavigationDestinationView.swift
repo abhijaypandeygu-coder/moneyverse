@@ -22,7 +22,10 @@ public struct NavigationDestinationView: View {
         case .worldDetect:
             DetectWorldView(coordinator: coordinator)
 
-        case .worldGrow, .worldRipple:
+        case .worldGrow:
+            GrowWorldView(coordinator: coordinator)
+
+        case .worldRipple:
             WorldPlaceholderView(route: route) {
                 coordinator.returnToDashboard()
             }
