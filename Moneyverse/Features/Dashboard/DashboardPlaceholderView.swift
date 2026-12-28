@@ -8,6 +8,7 @@ import SwiftUI
 public struct DashboardPlaceholderView: View {
     @Bindable var coordinator: AppCoordinator
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.colorScheme) private var colorScheme
     @State private var isShowingFullResetConfirmation = false
 
     private let worldRoutes: [AppRoute] = [
@@ -40,8 +41,12 @@ public struct DashboardPlaceholderView: View {
         #endif
         .toolbar {
             ToolbarItem(placement: .automatic) {
-                NavigationActionButton("Design Lab", systemImage: "paintpalette") {
-                    coordinator.openRoute(.designSystemPreview)
+                NavigationActionButton(
+                    colorScheme == .dark ? "Light" : "Dark",
+                    systemImage: colorScheme == .dark ? "sun.max.fill" : "moon.fill"
+                ) {
+                    let target: ThemeMode = colorScheme == .dark ? .light : .dark
+                    coordinator.dependencies.appearanceManager.setThemeMode(target)
                 }
             }
         }

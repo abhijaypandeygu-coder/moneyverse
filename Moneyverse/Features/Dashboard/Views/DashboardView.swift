@@ -5,6 +5,7 @@ import SwiftUI
 /// Driven entirely by `DashboardViewModel` and the shared `FinancialSimulationStore`.
 public struct DashboardView: View {
     @State private var viewModel: DashboardViewModel
+    @Environment(\.colorScheme) private var colorScheme
 
     public init(coordinator: AppCoordinator) {
         let vm = DashboardViewModel(
@@ -73,8 +74,11 @@ public struct DashboardView: View {
         #endif
         .toolbar {
             ToolbarItem(placement: .automatic) {
-                NavigationActionButton("Design Lab", systemImage: "paintpalette") {
-                    viewModel.openDesignLab()
+                NavigationActionButton(
+                    colorScheme == .dark ? "Light" : "Dark",
+                    systemImage: colorScheme == .dark ? "sun.max.fill" : "moon.fill"
+                ) {
+                    viewModel.toggleAppearance(currentColorScheme: colorScheme)
                 }
             }
         }

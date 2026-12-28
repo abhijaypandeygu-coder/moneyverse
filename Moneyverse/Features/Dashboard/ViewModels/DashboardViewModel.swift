@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 
 /// ViewModel for the main MONEYVERSE Financial Command Centre.
 ///
@@ -75,6 +76,11 @@ public final class DashboardViewModel {
 
     public func openDesignLab() {
         coordinator.openRoute(.designSystemPreview)
+    }
+
+    public func toggleAppearance(currentColorScheme: ColorScheme) {
+        let target: ThemeMode = currentColorScheme == .dark ? .light : .dark
+        coordinator.dependencies.appearanceManager.setThemeMode(target)
     }
 
     public func dismissError() {
