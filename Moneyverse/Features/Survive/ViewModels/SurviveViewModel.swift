@@ -27,21 +27,23 @@ public final class SurviveViewModel {
 
     public init(
         financialStateService: FinancialStateService,
-        repository: SurviveScenarioRepository = SurviveScenarioRepository(),
-        progressService: SurviveProgressService = SurviveProgressService(),
+        repository: SurviveScenarioRepository? = nil,
+        progressService: SurviveProgressService? = nil,
         expenseService: ExpenseManagementService = ExpenseManagementService(),
         onReturnToDashboard: @escaping () -> Void
     ) {
+        let resolvedRepository = repository ?? SurviveScenarioRepository()
+        let resolvedProgressService = progressService ?? SurviveProgressService()
         self.financialStateService = financialStateService
-        self.progressService = progressService
+        self.progressService = resolvedProgressService
         self.expenseService = expenseService
         self.onReturnToDashboard = onReturnToDashboard
 
-        let loadedScenario = repository.loadPrimaryScenario()
+        let loadedScenario = resolvedRepository.loadPrimaryScenario()
         self.scenario = loadedScenario
-        repository.registerScenario(loadedScenario, with: financialStateService)
+        resolvedRepository.registerScenario(loadedScenario, with: financialStateService)
 
-        let saved = progressService.loadProgress()
+        let saved = resolvedProgressService.loadProgress()
         self.currentStep = saved?.currentStep ?? .introduction
         self.essentialExpenseIndex = min(
             saved?.essentialExpenseIndex ?? 0,
