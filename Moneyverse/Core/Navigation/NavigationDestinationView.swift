@@ -16,7 +16,10 @@ public struct NavigationDestinationView: View {
     @ViewBuilder
     public var body: some View {
         switch route {
-        case .worldSurvive, .worldDetect, .worldGrow, .worldRipple:
+        case .worldSurvive:
+            SurviveWorldView(coordinator: coordinator)
+
+        case .worldDetect, .worldGrow, .worldRipple:
             WorldPlaceholderView(route: route) {
                 coordinator.returnToDashboard()
             }

@@ -129,6 +129,31 @@
 		A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */; };
 		13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */; };
 		5B6769722AC6DA85FF68A717 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA1EB0723D2A4C505E64731 /* SettingsView.swift */; };
+		DE1035CD9999F0B796DD3DB9 /* SurviveEventData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */; };
+		71E87C77BA3FE8D4BC78D9EF /* SurviveScenarioData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */; };
+		4378DEE949354015BEB174AE /* SurviveScenarioRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5629634EA247C1512202CA7 /* SurviveScenarioRepository.swift */; };
+		AB37871B3875A30058BA8DB8 /* BudgetPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB0195F19C141298FF425C1 /* BudgetPlan.swift */; };
+		05D2DD7D2CF0479BF37EF4E6 /* EssentialExpense.swift in Sources */ = {isa = PBXBuildFile; fileRef = B711B65AD8D795B382970C96 /* EssentialExpense.swift */; };
+		A9E4726A2E284C43F81D6A2E /* SpendingDecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 794B59B49C33558F64BB4C6E /* SpendingDecision.swift */; };
+		6F00B93A4581859689F69A3A /* SurviveConsequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFF61ECAC9D3F6049EADED98 /* SurviveConsequence.swift */; };
+		127A43FFD997451B30D80093 /* SurviveEmergencyEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14FFA293A80AB494DFBD2B91 /* SurviveEmergencyEvent.swift */; };
+		5A9FD42CA1CB3380BE6AE163 /* SurviveScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = B58FDF2C8279B709A8B120B2 /* SurviveScenario.swift */; };
+		3FC32F7CF250A2DD2652FBB6 /* BudgetAllocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F08AEAD5715B3B5B2237FB0 /* BudgetAllocationService.swift */; };
+		19A0B0636EF366FC009290C6 /* ExpenseManagementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEAD5841EBE617DBCA2CD79 /* ExpenseManagementService.swift */; };
+		AE5429117AC4C8C40A9395BF /* OpportunityCostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCAF3FD7C902E92D233C439 /* OpportunityCostService.swift */; };
+		33230BB06D3A46726C6725F6 /* SurviveProgressService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2A5077C386F6AC284A6FF6 /* SurviveProgressService.swift */; };
+		28C7E0F4EDAB43A07937AF10 /* BudgetAllocationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E74A4D31186453F5C6A5996F /* BudgetAllocationViewModel.swift */; };
+		99746C8DDCC4267B2AD05205 /* EmergencyEventViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4B8AD040A0644F0B851C2E /* EmergencyEventViewModel.swift */; };
+		45BCB7CA12A340106005F694 /* SpendingDecisionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97F70C37B1BDA1DD2AEB1CD /* SpendingDecisionViewModel.swift */; };
+		02FE7EBF837EEB69071EDBF1 /* SurviveViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE3482864E6E9F70EE7C3FB8 /* SurviveViewModel.swift */; };
+		56337450E548A198C3100FC2 /* BudgetAllocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114A46A950304177976EC048 /* BudgetAllocationView.swift */; };
+		90544A601D2956CE9234C7A4 /* ConsequenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B609A862B273B4F929048F1E /* ConsequenceView.swift */; };
+		B77DB406DC46E491D6C65EA3 /* DiscretionarySpendingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D5F0C6021CEDA773A444976 /* DiscretionarySpendingView.swift */; };
+		FAE4AD9BF86487E4507B9AA8 /* EmergencyEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59AA4AA78AC085E5A58E27D /* EmergencyEventView.swift */; };
+		74033B8644BE2D213D25E52E /* EssentialExpensesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05480ADB85B37CFDF5E76131 /* EssentialExpensesView.swift */; };
+		B1361BFC21D67348A6CDC14B /* ScenarioIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E260C1E9DD61BC974110911A /* ScenarioIntroductionView.swift */; };
+		122DBBF4BE47F788F5C17F43 /* SurviveCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7EC61CB9E0A7DAEE28014D /* SurviveCompletionView.swift */; };
+		A170875CA3CB010CCCA57CEC /* SurviveWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C49054FE70CAE20731DE2E /* SurviveWorldView.swift */; };
 		344220F3AD6B1E7643353384 /* WelcomeOrbitalBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */; };
 		AEFE2AE1DD19A04E76FC00AD /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */; };
 		213849D453314E1383199153 /* WelcomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */; };
@@ -156,6 +181,7 @@
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
+		1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -293,6 +319,31 @@
 		202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "Moneyverse/Features/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
 		7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingViewModel.swift"; path = "Moneyverse/Features/Onboarding/OnboardingViewModel.swift"; sourceTree = "<group>"; };
 		0DA1EB0723D2A4C505E64731 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "Moneyverse/Features/Settings/SettingsView.swift"; sourceTree = "<group>"; };
+		6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveEventData.swift"; path = "Moneyverse/Features/Survive/Data/SurviveEventData.swift"; sourceTree = "<group>"; };
+		9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveScenarioData.swift"; path = "Moneyverse/Features/Survive/Data/SurviveScenarioData.swift"; sourceTree = "<group>"; };
+		D5629634EA247C1512202CA7 /* SurviveScenarioRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveScenarioRepository.swift"; path = "Moneyverse/Features/Survive/Data/SurviveScenarioRepository.swift"; sourceTree = "<group>"; };
+		DBB0195F19C141298FF425C1 /* BudgetPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetPlan.swift"; path = "Moneyverse/Features/Survive/Models/BudgetPlan.swift"; sourceTree = "<group>"; };
+		B711B65AD8D795B382970C96 /* EssentialExpense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EssentialExpense.swift"; path = "Moneyverse/Features/Survive/Models/EssentialExpense.swift"; sourceTree = "<group>"; };
+		794B59B49C33558F64BB4C6E /* SpendingDecision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpendingDecision.swift"; path = "Moneyverse/Features/Survive/Models/SpendingDecision.swift"; sourceTree = "<group>"; };
+		AFF61ECAC9D3F6049EADED98 /* SurviveConsequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveConsequence.swift"; path = "Moneyverse/Features/Survive/Models/SurviveConsequence.swift"; sourceTree = "<group>"; };
+		14FFA293A80AB494DFBD2B91 /* SurviveEmergencyEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveEmergencyEvent.swift"; path = "Moneyverse/Features/Survive/Models/SurviveEmergencyEvent.swift"; sourceTree = "<group>"; };
+		B58FDF2C8279B709A8B120B2 /* SurviveScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveScenario.swift"; path = "Moneyverse/Features/Survive/Models/SurviveScenario.swift"; sourceTree = "<group>"; };
+		4F08AEAD5715B3B5B2237FB0 /* BudgetAllocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetAllocationService.swift"; path = "Moneyverse/Features/Survive/Services/BudgetAllocationService.swift"; sourceTree = "<group>"; };
+		4CEAD5841EBE617DBCA2CD79 /* ExpenseManagementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ExpenseManagementService.swift"; path = "Moneyverse/Features/Survive/Services/ExpenseManagementService.swift"; sourceTree = "<group>"; };
+		3CCAF3FD7C902E92D233C439 /* OpportunityCostService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OpportunityCostService.swift"; path = "Moneyverse/Features/Survive/Services/OpportunityCostService.swift"; sourceTree = "<group>"; };
+		AE2A5077C386F6AC284A6FF6 /* SurviveProgressService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveProgressService.swift"; path = "Moneyverse/Features/Survive/Services/SurviveProgressService.swift"; sourceTree = "<group>"; };
+		E74A4D31186453F5C6A5996F /* BudgetAllocationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetAllocationViewModel.swift"; path = "Moneyverse/Features/Survive/ViewModels/BudgetAllocationViewModel.swift"; sourceTree = "<group>"; };
+		2E4B8AD040A0644F0B851C2E /* EmergencyEventViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EmergencyEventViewModel.swift"; path = "Moneyverse/Features/Survive/ViewModels/EmergencyEventViewModel.swift"; sourceTree = "<group>"; };
+		C97F70C37B1BDA1DD2AEB1CD /* SpendingDecisionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SpendingDecisionViewModel.swift"; path = "Moneyverse/Features/Survive/ViewModels/SpendingDecisionViewModel.swift"; sourceTree = "<group>"; };
+		BE3482864E6E9F70EE7C3FB8 /* SurviveViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveViewModel.swift"; path = "Moneyverse/Features/Survive/ViewModels/SurviveViewModel.swift"; sourceTree = "<group>"; };
+		114A46A950304177976EC048 /* BudgetAllocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BudgetAllocationView.swift"; path = "Moneyverse/Features/Survive/Views/BudgetAllocationView.swift"; sourceTree = "<group>"; };
+		B609A862B273B4F929048F1E /* ConsequenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConsequenceView.swift"; path = "Moneyverse/Features/Survive/Views/ConsequenceView.swift"; sourceTree = "<group>"; };
+		6D5F0C6021CEDA773A444976 /* DiscretionarySpendingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiscretionarySpendingView.swift"; path = "Moneyverse/Features/Survive/Views/DiscretionarySpendingView.swift"; sourceTree = "<group>"; };
+		C59AA4AA78AC085E5A58E27D /* EmergencyEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EmergencyEventView.swift"; path = "Moneyverse/Features/Survive/Views/EmergencyEventView.swift"; sourceTree = "<group>"; };
+		05480ADB85B37CFDF5E76131 /* EssentialExpensesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EssentialExpensesView.swift"; path = "Moneyverse/Features/Survive/Views/EssentialExpensesView.swift"; sourceTree = "<group>"; };
+		E260C1E9DD61BC974110911A /* ScenarioIntroductionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioIntroductionView.swift"; path = "Moneyverse/Features/Survive/Views/ScenarioIntroductionView.swift"; sourceTree = "<group>"; };
+		1F7EC61CB9E0A7DAEE28014D /* SurviveCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveCompletionView.swift"; path = "Moneyverse/Features/Survive/Views/SurviveCompletionView.swift"; sourceTree = "<group>"; };
+		92C49054FE70CAE20731DE2E /* SurviveWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveWorldView.swift"; path = "Moneyverse/Features/Survive/Views/SurviveWorldView.swift"; sourceTree = "<group>"; };
 		792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeOrbitalBackdrop.swift"; path = "Moneyverse/Features/Welcome/Components/WelcomeOrbitalBackdrop.swift"; sourceTree = "<group>"; };
 		1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeView.swift"; path = "Moneyverse/Features/Welcome/WelcomeView.swift"; sourceTree = "<group>"; };
 		5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeViewModel.swift"; path = "Moneyverse/Features/Welcome/WelcomeViewModel.swift"; sourceTree = "<group>"; };
@@ -320,6 +371,7 @@
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
+		523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveTests.swift"; path = "Moneyverse/MoneyverseTests/SurviveTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -658,6 +710,7 @@
 				2AF8A39E7E58B46B8E20A578 /* Insights */,
 				BF41B1DD53B63941B5537FCD /* Onboarding */,
 				CF776DD30828E17B8FCC80BB /* Settings */,
+				6C3E9F718D367BA2CA9D7A75 /* Survive */,
 				E186580DF58F688354FC3AEB /* Welcome */,
 			);
 			name = "Features";
@@ -778,6 +831,78 @@
 			name = "Settings";
 			sourceTree = "<group>";
 		};
+		6C3E9F718D367BA2CA9D7A75 /* Survive */ = {
+			isa = PBXGroup;
+			children = (
+				64C0C3E19B657981564FD27E /* Data */,
+				8045B6338615097ECDD3CF5D /* Models */,
+				4596D4AA2F569FC27EAA2CC2 /* Services */,
+				68C0AFDE174159DCB9DBFB09 /* ViewModels */,
+				949041058658015A8DB68FCA /* Views */,
+			);
+			name = "Survive";
+			sourceTree = "<group>";
+		};
+		64C0C3E19B657981564FD27E /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */,
+				9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */,
+				D5629634EA247C1512202CA7 /* SurviveScenarioRepository.swift */,
+			);
+			name = "Data";
+			sourceTree = "<group>";
+		};
+		8045B6338615097ECDD3CF5D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DBB0195F19C141298FF425C1 /* BudgetPlan.swift */,
+				B711B65AD8D795B382970C96 /* EssentialExpense.swift */,
+				794B59B49C33558F64BB4C6E /* SpendingDecision.swift */,
+				AFF61ECAC9D3F6049EADED98 /* SurviveConsequence.swift */,
+				14FFA293A80AB494DFBD2B91 /* SurviveEmergencyEvent.swift */,
+				B58FDF2C8279B709A8B120B2 /* SurviveScenario.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		4596D4AA2F569FC27EAA2CC2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4F08AEAD5715B3B5B2237FB0 /* BudgetAllocationService.swift */,
+				4CEAD5841EBE617DBCA2CD79 /* ExpenseManagementService.swift */,
+				3CCAF3FD7C902E92D233C439 /* OpportunityCostService.swift */,
+				AE2A5077C386F6AC284A6FF6 /* SurviveProgressService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		68C0AFDE174159DCB9DBFB09 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				E74A4D31186453F5C6A5996F /* BudgetAllocationViewModel.swift */,
+				2E4B8AD040A0644F0B851C2E /* EmergencyEventViewModel.swift */,
+				C97F70C37B1BDA1DD2AEB1CD /* SpendingDecisionViewModel.swift */,
+				BE3482864E6E9F70EE7C3FB8 /* SurviveViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		949041058658015A8DB68FCA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				114A46A950304177976EC048 /* BudgetAllocationView.swift */,
+				B609A862B273B4F929048F1E /* ConsequenceView.swift */,
+				6D5F0C6021CEDA773A444976 /* DiscretionarySpendingView.swift */,
+				C59AA4AA78AC085E5A58E27D /* EmergencyEventView.swift */,
+				05480ADB85B37CFDF5E76131 /* EssentialExpensesView.swift */,
+				E260C1E9DD61BC974110911A /* ScenarioIntroductionView.swift */,
+				1F7EC61CB9E0A7DAEE28014D /* SurviveCompletionView.swift */,
+				92C49054FE70CAE20731DE2E /* SurviveWorldView.swift */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
 		E186580DF58F688354FC3AEB /* Welcome */ = {
 			isa = PBXGroup;
 			children = (
@@ -824,6 +949,7 @@
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
+				523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */,
 			);
 			name = "MoneyverseTests";
 			sourceTree = "<group>";
@@ -1052,6 +1178,31 @@
 				A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */,
 				13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */,
 				5B6769722AC6DA85FF68A717 /* SettingsView.swift in Sources */,
+				DE1035CD9999F0B796DD3DB9 /* SurviveEventData.swift in Sources */,
+				71E87C77BA3FE8D4BC78D9EF /* SurviveScenarioData.swift in Sources */,
+				4378DEE949354015BEB174AE /* SurviveScenarioRepository.swift in Sources */,
+				AB37871B3875A30058BA8DB8 /* BudgetPlan.swift in Sources */,
+				05D2DD7D2CF0479BF37EF4E6 /* EssentialExpense.swift in Sources */,
+				A9E4726A2E284C43F81D6A2E /* SpendingDecision.swift in Sources */,
+				6F00B93A4581859689F69A3A /* SurviveConsequence.swift in Sources */,
+				127A43FFD997451B30D80093 /* SurviveEmergencyEvent.swift in Sources */,
+				5A9FD42CA1CB3380BE6AE163 /* SurviveScenario.swift in Sources */,
+				3FC32F7CF250A2DD2652FBB6 /* BudgetAllocationService.swift in Sources */,
+				19A0B0636EF366FC009290C6 /* ExpenseManagementService.swift in Sources */,
+				AE5429117AC4C8C40A9395BF /* OpportunityCostService.swift in Sources */,
+				33230BB06D3A46726C6725F6 /* SurviveProgressService.swift in Sources */,
+				28C7E0F4EDAB43A07937AF10 /* BudgetAllocationViewModel.swift in Sources */,
+				99746C8DDCC4267B2AD05205 /* EmergencyEventViewModel.swift in Sources */,
+				45BCB7CA12A340106005F694 /* SpendingDecisionViewModel.swift in Sources */,
+				02FE7EBF837EEB69071EDBF1 /* SurviveViewModel.swift in Sources */,
+				56337450E548A198C3100FC2 /* BudgetAllocationView.swift in Sources */,
+				90544A601D2956CE9234C7A4 /* ConsequenceView.swift in Sources */,
+				B77DB406DC46E491D6C65EA3 /* DiscretionarySpendingView.swift in Sources */,
+				FAE4AD9BF86487E4507B9AA8 /* EmergencyEventView.swift in Sources */,
+				74033B8644BE2D213D25E52E /* EssentialExpensesView.swift in Sources */,
+				B1361BFC21D67348A6CDC14B /* ScenarioIntroductionView.swift in Sources */,
+				122DBBF4BE47F788F5C17F43 /* SurviveCompletionView.swift in Sources */,
+				A170875CA3CB010CCCA57CEC /* SurviveWorldView.swift in Sources */,
 				344220F3AD6B1E7643353384 /* WelcomeOrbitalBackdrop.swift in Sources */,
 				AEFE2AE1DD19A04E76FC00AD /* WelcomeView.swift in Sources */,
 				213849D453314E1383199153 /* WelcomeViewModel.swift in Sources */,
@@ -1086,6 +1237,7 @@
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
+				1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
