@@ -54,6 +54,9 @@ public struct NavigationDestinationView: View {
                 coordinator.openRoute(world.route)
             }
 
+        case .learn:
+            LearnDashboardView(coordinator: coordinator)
+
         case .designSystemPreview:
             DesignSystemPreviewView(appearanceManager: coordinator.dependencies.appearanceManager)
 

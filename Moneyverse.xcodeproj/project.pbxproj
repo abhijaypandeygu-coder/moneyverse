@@ -176,6 +176,19 @@
 		2826FBC7FE083364AD6691EE /* SavingsSystemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE8685F33843E3F444A3D4 /* SavingsSystemView.swift */; };
 		A008FEFF1BED2327A1F39C6E /* ScenarioComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E39508C11086E5D23CFC40 /* ScenarioComparisonView.swift */; };
 		EC1216CD6C9EDEE4D63562EA /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB50E829973A953A85926E32 /* InsightsView.swift */; };
+		C553C280CC2BF94B44B9823B /* FinancialConceptLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4468500568DCFD85A6D7EA0A /* FinancialConceptLibrary.swift */; };
+		A049B1534750F006B2CF9338 /* LessonLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE50F854AD43DA59BC6D6B6 /* LessonLibrary.swift */; };
+		7289EE9B74E29F0E262BD7EE /* ScamEducationLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B3C5B8D03323CD2F956FA0 /* ScamEducationLibrary.swift */; };
+		C367863E68A13685C8984A35 /* FinancialConcept.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C98687A5D703E6F659D00A /* FinancialConcept.swift */; };
+		7D903243AA2FBF2C8FE27A19 /* LearningModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E986ED7D0D426EE978237 /* LearningModels.swift */; };
+		F637A5720D10AE081C3686F4 /* Lesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9E76486CA4A6331B15FFED /* Lesson.swift */; };
+		21C3F56AF806083AA293BC61 /* ConceptLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446082B73BFB01F88129743E /* ConceptLibraryService.swift */; };
+		D0A081709CAF98C475F63A7D /* ContextualFeedbackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF2337C675952F3D545CBAC /* ContextualFeedbackService.swift */; };
+		A422032772EE2F3B3CAFE769 /* LearningProgressService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AD3E6CDE24E2751BC4B3DB /* LearningProgressService.swift */; };
+		02A6FF4C8D80110F29624010 /* LearningRecommendationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68F2A00F724791DF6CE6F10 /* LearningRecommendationService.swift */; };
+		E73AC68A742B2E77A6EEBF74 /* LearnViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E74512D0236D1BF28BFDEB5 /* LearnViewModel.swift */; };
+		FFC0658CCC0ED81F81A30914 /* LearnDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E6659C4AC50911AEB2A3CC /* LearnDashboardView.swift */; };
+		03160773BBC0FBBDE8D38C60 /* LessonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03AF279ECBBD9A98BC3F059 /* LessonDetailView.swift */; };
 		3B6093122175BC5AAE96FE38 /* OnboardingIllustrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */; };
 		377E05D18FA9822FF2947ABD /* OnboardingPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */; };
 		D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */; };
@@ -255,6 +268,7 @@
 		1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */; };
 		B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */; };
 		612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDF521A14622424AAD4595 /* GrowTests.swift */; };
+		1FE9B9AA2586CE012D72A7C4 /* LearnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */; };
@@ -444,6 +458,19 @@
 		C0DE8685F33843E3F444A3D4 /* SavingsSystemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SavingsSystemView.swift"; path = "Moneyverse/Features/Grow/Views/SavingsSystemView.swift"; sourceTree = "<group>"; };
 		C8E39508C11086E5D23CFC40 /* ScenarioComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioComparisonView.swift"; path = "Moneyverse/Features/Grow/Views/ScenarioComparisonView.swift"; sourceTree = "<group>"; };
 		BB50E829973A953A85926E32 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InsightsView.swift"; path = "Moneyverse/Features/Insights/InsightsView.swift"; sourceTree = "<group>"; };
+		4468500568DCFD85A6D7EA0A /* FinancialConceptLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialConceptLibrary.swift"; path = "Moneyverse/Features/Learn/Data/FinancialConceptLibrary.swift"; sourceTree = "<group>"; };
+		AFE50F854AD43DA59BC6D6B6 /* LessonLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LessonLibrary.swift"; path = "Moneyverse/Features/Learn/Data/LessonLibrary.swift"; sourceTree = "<group>"; };
+		B9B3C5B8D03323CD2F956FA0 /* ScamEducationLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScamEducationLibrary.swift"; path = "Moneyverse/Features/Learn/Data/ScamEducationLibrary.swift"; sourceTree = "<group>"; };
+		B2C98687A5D703E6F659D00A /* FinancialConcept.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialConcept.swift"; path = "Moneyverse/Features/Learn/Models/FinancialConcept.swift"; sourceTree = "<group>"; };
+		3B2E986ED7D0D426EE978237 /* LearningModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearningModels.swift"; path = "Moneyverse/Features/Learn/Models/LearningModels.swift"; sourceTree = "<group>"; };
+		FF9E76486CA4A6331B15FFED /* Lesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Lesson.swift"; path = "Moneyverse/Features/Learn/Models/Lesson.swift"; sourceTree = "<group>"; };
+		446082B73BFB01F88129743E /* ConceptLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConceptLibraryService.swift"; path = "Moneyverse/Features/Learn/Services/ConceptLibraryService.swift"; sourceTree = "<group>"; };
+		FBF2337C675952F3D545CBAC /* ContextualFeedbackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContextualFeedbackService.swift"; path = "Moneyverse/Features/Learn/Services/ContextualFeedbackService.swift"; sourceTree = "<group>"; };
+		A9AD3E6CDE24E2751BC4B3DB /* LearningProgressService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearningProgressService.swift"; path = "Moneyverse/Features/Learn/Services/LearningProgressService.swift"; sourceTree = "<group>"; };
+		C68F2A00F724791DF6CE6F10 /* LearningRecommendationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearningRecommendationService.swift"; path = "Moneyverse/Features/Learn/Services/LearningRecommendationService.swift"; sourceTree = "<group>"; };
+		6E74512D0236D1BF28BFDEB5 /* LearnViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearnViewModel.swift"; path = "Moneyverse/Features/Learn/ViewModels/LearnViewModel.swift"; sourceTree = "<group>"; };
+		52E6659C4AC50911AEB2A3CC /* LearnDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearnDashboardView.swift"; path = "Moneyverse/Features/Learn/Views/LearnDashboardView.swift"; sourceTree = "<group>"; };
+		C03AF279ECBBD9A98BC3F059 /* LessonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LessonDetailView.swift"; path = "Moneyverse/Features/Learn/Views/LessonDetailView.swift"; sourceTree = "<group>"; };
 		F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingIllustrationView.swift"; path = "Moneyverse/Features/Onboarding/Components/OnboardingIllustrationView.swift"; sourceTree = "<group>"; };
 		1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPageView.swift"; path = "Moneyverse/Features/Onboarding/Components/OnboardingPageView.swift"; sourceTree = "<group>"; };
 		BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPage.swift"; path = "Moneyverse/Features/Onboarding/OnboardingPage.swift"; sourceTree = "<group>"; };
@@ -523,6 +550,7 @@
 		965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialDashboardTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialDashboardTests.swift"; sourceTree = "<group>"; };
 		F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialEngineTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialEngineTests.swift"; sourceTree = "<group>"; };
 		1FBDF521A14622424AAD4595 /* GrowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowTests.swift"; path = "Moneyverse/MoneyverseTests/GrowTests.swift"; sourceTree = "<group>"; };
+		468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearnTests.swift"; path = "Moneyverse/MoneyverseTests/LearnTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleTests.swift"; path = "Moneyverse/MoneyverseTests/RippleTests.swift"; sourceTree = "<group>"; };
@@ -877,6 +905,7 @@
 				0A730BF5E00727CD5883681E /* Goals */,
 				60A655228E35C938F23DE7DA /* Grow */,
 				2AF8A39E7E58B46B8E20A578 /* Insights */,
+				8483330CE62F514C39267E6C /* Learn */,
 				BF41B1DD53B63941B5537FCD /* Onboarding */,
 				27EC5EC3FF74C3B34D89F863 /* Ripple */,
 				CF776DD30828E17B8FCC80BB /* Settings */,
@@ -1117,6 +1146,66 @@
 			name = "Insights";
 			sourceTree = "<group>";
 		};
+		8483330CE62F514C39267E6C /* Learn */ = {
+			isa = PBXGroup;
+			children = (
+				D06837D6DB4293F2AC67D209 /* Data */,
+				6A8DAAAF9EE5B443236D345A /* Models */,
+				B5BE760E8735FF40A1F11808 /* Services */,
+				DE12DB0FD7490D9A46B143D2 /* ViewModels */,
+				2CB02D416E6B0E0199BE5DB9 /* Views */,
+			);
+			name = "Learn";
+			sourceTree = "<group>";
+		};
+		D06837D6DB4293F2AC67D209 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				4468500568DCFD85A6D7EA0A /* FinancialConceptLibrary.swift */,
+				AFE50F854AD43DA59BC6D6B6 /* LessonLibrary.swift */,
+				B9B3C5B8D03323CD2F956FA0 /* ScamEducationLibrary.swift */,
+			);
+			name = "Data";
+			sourceTree = "<group>";
+		};
+		6A8DAAAF9EE5B443236D345A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B2C98687A5D703E6F659D00A /* FinancialConcept.swift */,
+				3B2E986ED7D0D426EE978237 /* LearningModels.swift */,
+				FF9E76486CA4A6331B15FFED /* Lesson.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		B5BE760E8735FF40A1F11808 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				446082B73BFB01F88129743E /* ConceptLibraryService.swift */,
+				FBF2337C675952F3D545CBAC /* ContextualFeedbackService.swift */,
+				A9AD3E6CDE24E2751BC4B3DB /* LearningProgressService.swift */,
+				C68F2A00F724791DF6CE6F10 /* LearningRecommendationService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		DE12DB0FD7490D9A46B143D2 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				6E74512D0236D1BF28BFDEB5 /* LearnViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		2CB02D416E6B0E0199BE5DB9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				52E6659C4AC50911AEB2A3CC /* LearnDashboardView.swift */,
+				C03AF279ECBBD9A98BC3F059 /* LessonDetailView.swift */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
 		BF41B1DD53B63941B5537FCD /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
@@ -1331,6 +1420,7 @@
 				965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */,
 				F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */,
 				1FBDF521A14622424AAD4595 /* GrowTests.swift */,
+				468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */,
@@ -1611,6 +1701,19 @@
 				2826FBC7FE083364AD6691EE /* SavingsSystemView.swift in Sources */,
 				A008FEFF1BED2327A1F39C6E /* ScenarioComparisonView.swift in Sources */,
 				EC1216CD6C9EDEE4D63562EA /* InsightsView.swift in Sources */,
+				C553C280CC2BF94B44B9823B /* FinancialConceptLibrary.swift in Sources */,
+				A049B1534750F006B2CF9338 /* LessonLibrary.swift in Sources */,
+				7289EE9B74E29F0E262BD7EE /* ScamEducationLibrary.swift in Sources */,
+				C367863E68A13685C8984A35 /* FinancialConcept.swift in Sources */,
+				7D903243AA2FBF2C8FE27A19 /* LearningModels.swift in Sources */,
+				F637A5720D10AE081C3686F4 /* Lesson.swift in Sources */,
+				21C3F56AF806083AA293BC61 /* ConceptLibraryService.swift in Sources */,
+				D0A081709CAF98C475F63A7D /* ContextualFeedbackService.swift in Sources */,
+				A422032772EE2F3B3CAFE769 /* LearningProgressService.swift in Sources */,
+				02A6FF4C8D80110F29624010 /* LearningRecommendationService.swift in Sources */,
+				E73AC68A742B2E77A6EEBF74 /* LearnViewModel.swift in Sources */,
+				FFC0658CCC0ED81F81A30914 /* LearnDashboardView.swift in Sources */,
+				03160773BBC0FBBDE8D38C60 /* LessonDetailView.swift in Sources */,
 				3B6093122175BC5AAE96FE38 /* OnboardingIllustrationView.swift in Sources */,
 				377E05D18FA9822FF2947ABD /* OnboardingPageView.swift in Sources */,
 				D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */,
@@ -1697,6 +1800,7 @@
 				1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */,
 				B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */,
 				612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */,
+				1FE9B9AA2586CE012D72A7C4 /* LearnTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */,

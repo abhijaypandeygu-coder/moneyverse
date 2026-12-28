@@ -66,6 +66,16 @@ public struct DashboardView: View {
                 )
                 .moneyverseAppear(delay: 0.18)
 
+                // Band 3.5: LEARN Knowledge Hub
+                WorldNavigationCard(
+                    route: .learn,
+                    statusText: "Knowledge & Reflection"
+                ) {
+                    soundManager.play(.confirm)
+                    viewModel.openLearn()
+                }
+                .moneyverseAppear(delay: 0.21)
+
                 // Band 4: Daily Prompt, Goals & Insights
                 VStack(alignment: .leading, spacing: 20) {
                     DecisionOfTheDayCard(
