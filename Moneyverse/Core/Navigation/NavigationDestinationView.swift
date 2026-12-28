@@ -19,7 +19,10 @@ public struct NavigationDestinationView: View {
         case .worldSurvive:
             SurviveWorldView(coordinator: coordinator)
 
-        case .worldDetect, .worldGrow, .worldRipple:
+        case .worldDetect:
+            DetectWorldView(coordinator: coordinator)
+
+        case .worldGrow, .worldRipple:
             WorldPlaceholderView(route: route) {
                 coordinator.returnToDashboard()
             }

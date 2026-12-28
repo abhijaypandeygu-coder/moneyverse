@@ -119,6 +119,31 @@
 		439872FC343B1AD20B8E9D82 /* DesignSystemPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C11F3390700CEEAADEB85B7 /* DesignSystemPreviewView.swift */; };
 		CBB1C964AFCFB788BBE247EA /* ThemePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE02FF224CB5AD6A4AC2616 /* ThemePreviewView.swift */; };
 		1F10126022366F2D786F640A /* TypographyLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 147A15F8521FF981ADCC8175 /* TypographyLabView.swift */; };
+		342011204B1372D8D028DAA0 /* DetectScenarioLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E42D4189771F06C25E345D /* DetectScenarioLibrary.swift */; };
+		C21EEB3CDBD911B1C59EBC85 /* AwarenessScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E7BABBD6ACA5A7D97064027 /* AwarenessScore.swift */; };
+		64EEC06C36553E28F0217B36 /* EvidenceItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F705C6640C887A0C1CA979C9 /* EvidenceItem.swift */; };
+		F39F196E171A2BAEDA3CE171 /* InvestigationDecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37B8049B9F5F2C87B6E56725 /* InvestigationDecision.swift */; };
+		C7AB01AA51994B323F6813C5 /* InvestigationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1715396EBD8F8108C8EF46B3 /* InvestigationSession.swift */; };
+		29A5E1E782A7254E2040D10C /* MessageChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A217EB1D33BF72066B0A5CC /* MessageChannel.swift */; };
+		3B6C18D52F1082D736BA4A52 /* RiskExplanation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0535BF1975BE0435A00D19 /* RiskExplanation.swift */; };
+		1ACB0D16B792ED635768753F /* ScamCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4EEB8F47F1831563CB27B8 /* ScamCategory.swift */; };
+		95F7FCDA89BF32C431815F5A /* SuspiciousMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EF8293013E90FFB8F3B978F /* SuspiciousMessage.swift */; };
+		37B29DB0464237650C50AB60 /* AwarenessScoringService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279F6F128036E19030138FAE /* AwarenessScoringService.swift */; };
+		80651A1A76A365142F9E99FD /* EvidenceEvaluationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E138A49B48BC5D06F7F14044 /* EvidenceEvaluationService.swift */; };
+		A10F82ABC85A6C9CE3CF45FB /* InvestigationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91A1232629051628836B7A4 /* InvestigationService.swift */; };
+		E78F6A5CE21C59229EFEAB74 /* RiskExplanationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06FF1D5F3B23161FE37EE7CB /* RiskExplanationService.swift */; };
+		B84A7452EA6B1CBF230B82BC /* ScamIdentificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254975F422DB3EB3B1989F05 /* ScamIdentificationService.swift */; };
+		191E8343FD00FD9544ADA28A /* DetectViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11949F89EBAA40AFC47EFDE /* DetectViewModel.swift */; };
+		0ACCA977E600F19D8F4A51AB /* InvestigationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D164E4C21DD592B36D1331 /* InvestigationViewModel.swift */; };
+		6F0591A0555391B52256CE10 /* AwarenessDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B25C9A62E03543943E56709 /* AwarenessDashboardView.swift */; };
+		7A4EAC12A542AC274E6412DB /* DecisionSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD00848FB9EC8E8948BB772D /* DecisionSelectionView.swift */; };
+		BCF2E221FDC96B547825810C /* DetectCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E398E5206E33A8AC9FBEB /* DetectCompletionView.swift */; };
+		B2414F35E56D346CB6582E3B /* DetectInboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B72CFD99499266333F2917A /* DetectInboxView.swift */; };
+		2FFC92E695A0BF17B6F57ACC /* DetectIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C336F8106B381C993B396FE /* DetectIntroductionView.swift */; };
+		402E02588CD6CC54D47C3E05 /* DetectWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5185175F3B720025D1EFC165 /* DetectWorldView.swift */; };
+		D5ED9F88659C21DD929EA0E9 /* MessageDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15CDFA43C6AAC17AF9B1EC55 /* MessageDetailView.swift */; };
+		225509B0F329F5DD3AB88945 /* RiskExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2530BCF3314F69A2D8F0C74E /* RiskExplanationView.swift */; };
+		B1401052441664A05AC6CF06 /* ScamIdentificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D7F782AE83528D01BF03AD3 /* ScamIdentificationView.swift */; };
 		0224257D0559D63D63B151D2 /* FinancialProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C6E31C0158E2A7D98EE630 /* FinancialProfileView.swift */; };
 		2EF3166B58AA6114897BD687 /* GoalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24B021C3A1B04316610A8C7 /* GoalDetailView.swift */; };
 		813DC6C2203252545391DD9C /* GoalsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8211769E700FC99FA5DBFCC6 /* GoalsListView.swift */; };
@@ -176,6 +201,7 @@
 		FFD634DA90F532291CF850BB /* StabilityScoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD7D1EB970500A5CACDE207 /* StabilityScoreService.swift */; };
 		6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1269B58752438482568AB3F /* AppCoordinatorTests.swift */; };
 		4ACD0A5DEFAED62799FCEE55 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */; };
+		3CA8CD655DD6301D875E224B /* DetectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4F3F540614397C2029C526 /* DetectTests.swift */; };
 		1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */; };
 		B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
@@ -309,6 +335,31 @@
 		5C11F3390700CEEAADEB85B7 /* DesignSystemPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DesignSystemPreviewView.swift"; path = "Moneyverse/Features/DesignSystemPreview/DesignSystemPreviewView.swift"; sourceTree = "<group>"; };
 		2AE02FF224CB5AD6A4AC2616 /* ThemePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemePreviewView.swift"; path = "Moneyverse/Features/DesignSystemPreview/ThemePreviewView.swift"; sourceTree = "<group>"; };
 		147A15F8521FF981ADCC8175 /* TypographyLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TypographyLabView.swift"; path = "Moneyverse/Features/DesignSystemPreview/TypographyLabView.swift"; sourceTree = "<group>"; };
+		46E42D4189771F06C25E345D /* DetectScenarioLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectScenarioLibrary.swift"; path = "Moneyverse/Features/Detect/Data/DetectScenarioLibrary.swift"; sourceTree = "<group>"; };
+		9E7BABBD6ACA5A7D97064027 /* AwarenessScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AwarenessScore.swift"; path = "Moneyverse/Features/Detect/Models/AwarenessScore.swift"; sourceTree = "<group>"; };
+		F705C6640C887A0C1CA979C9 /* EvidenceItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EvidenceItem.swift"; path = "Moneyverse/Features/Detect/Models/EvidenceItem.swift"; sourceTree = "<group>"; };
+		37B8049B9F5F2C87B6E56725 /* InvestigationDecision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InvestigationDecision.swift"; path = "Moneyverse/Features/Detect/Models/InvestigationDecision.swift"; sourceTree = "<group>"; };
+		1715396EBD8F8108C8EF46B3 /* InvestigationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InvestigationSession.swift"; path = "Moneyverse/Features/Detect/Models/InvestigationSession.swift"; sourceTree = "<group>"; };
+		0A217EB1D33BF72066B0A5CC /* MessageChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MessageChannel.swift"; path = "Moneyverse/Features/Detect/Models/MessageChannel.swift"; sourceTree = "<group>"; };
+		1A0535BF1975BE0435A00D19 /* RiskExplanation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RiskExplanation.swift"; path = "Moneyverse/Features/Detect/Models/RiskExplanation.swift"; sourceTree = "<group>"; };
+		EB4EEB8F47F1831563CB27B8 /* ScamCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScamCategory.swift"; path = "Moneyverse/Features/Detect/Models/ScamCategory.swift"; sourceTree = "<group>"; };
+		5EF8293013E90FFB8F3B978F /* SuspiciousMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SuspiciousMessage.swift"; path = "Moneyverse/Features/Detect/Models/SuspiciousMessage.swift"; sourceTree = "<group>"; };
+		279F6F128036E19030138FAE /* AwarenessScoringService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AwarenessScoringService.swift"; path = "Moneyverse/Features/Detect/Services/AwarenessScoringService.swift"; sourceTree = "<group>"; };
+		E138A49B48BC5D06F7F14044 /* EvidenceEvaluationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EvidenceEvaluationService.swift"; path = "Moneyverse/Features/Detect/Services/EvidenceEvaluationService.swift"; sourceTree = "<group>"; };
+		A91A1232629051628836B7A4 /* InvestigationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InvestigationService.swift"; path = "Moneyverse/Features/Detect/Services/InvestigationService.swift"; sourceTree = "<group>"; };
+		06FF1D5F3B23161FE37EE7CB /* RiskExplanationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RiskExplanationService.swift"; path = "Moneyverse/Features/Detect/Services/RiskExplanationService.swift"; sourceTree = "<group>"; };
+		254975F422DB3EB3B1989F05 /* ScamIdentificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScamIdentificationService.swift"; path = "Moneyverse/Features/Detect/Services/ScamIdentificationService.swift"; sourceTree = "<group>"; };
+		A11949F89EBAA40AFC47EFDE /* DetectViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectViewModel.swift"; path = "Moneyverse/Features/Detect/ViewModels/DetectViewModel.swift"; sourceTree = "<group>"; };
+		02D164E4C21DD592B36D1331 /* InvestigationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InvestigationViewModel.swift"; path = "Moneyverse/Features/Detect/ViewModels/InvestigationViewModel.swift"; sourceTree = "<group>"; };
+		0B25C9A62E03543943E56709 /* AwarenessDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AwarenessDashboardView.swift"; path = "Moneyverse/Features/Detect/Views/AwarenessDashboardView.swift"; sourceTree = "<group>"; };
+		FD00848FB9EC8E8948BB772D /* DecisionSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionSelectionView.swift"; path = "Moneyverse/Features/Detect/Views/DecisionSelectionView.swift"; sourceTree = "<group>"; };
+		3B2E398E5206E33A8AC9FBEB /* DetectCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectCompletionView.swift"; path = "Moneyverse/Features/Detect/Views/DetectCompletionView.swift"; sourceTree = "<group>"; };
+		7B72CFD99499266333F2917A /* DetectInboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectInboxView.swift"; path = "Moneyverse/Features/Detect/Views/DetectInboxView.swift"; sourceTree = "<group>"; };
+		8C336F8106B381C993B396FE /* DetectIntroductionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectIntroductionView.swift"; path = "Moneyverse/Features/Detect/Views/DetectIntroductionView.swift"; sourceTree = "<group>"; };
+		5185175F3B720025D1EFC165 /* DetectWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectWorldView.swift"; path = "Moneyverse/Features/Detect/Views/DetectWorldView.swift"; sourceTree = "<group>"; };
+		15CDFA43C6AAC17AF9B1EC55 /* MessageDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MessageDetailView.swift"; path = "Moneyverse/Features/Detect/Views/MessageDetailView.swift"; sourceTree = "<group>"; };
+		2530BCF3314F69A2D8F0C74E /* RiskExplanationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RiskExplanationView.swift"; path = "Moneyverse/Features/Detect/Views/RiskExplanationView.swift"; sourceTree = "<group>"; };
+		9D7F782AE83528D01BF03AD3 /* ScamIdentificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScamIdentificationView.swift"; path = "Moneyverse/Features/Detect/Views/ScamIdentificationView.swift"; sourceTree = "<group>"; };
 		20C6E31C0158E2A7D98EE630 /* FinancialProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialProfileView.swift"; path = "Moneyverse/Features/FinancialProfile/FinancialProfileView.swift"; sourceTree = "<group>"; };
 		D24B021C3A1B04316610A8C7 /* GoalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GoalDetailView.swift"; path = "Moneyverse/Features/Goals/GoalDetailView.swift"; sourceTree = "<group>"; };
 		8211769E700FC99FA5DBFCC6 /* GoalsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GoalsListView.swift"; path = "Moneyverse/Features/Goals/GoalsListView.swift"; sourceTree = "<group>"; };
@@ -366,6 +417,7 @@
 		2FD7D1EB970500A5CACDE207 /* StabilityScoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StabilityScoreService.swift"; path = "Moneyverse/Services/StabilityScoreService.swift"; sourceTree = "<group>"; };
 		D1269B58752438482568AB3F /* AppCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinatorTests.swift"; path = "Moneyverse/MoneyverseTests/AppCoordinatorTests.swift"; sourceTree = "<group>"; };
 		5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DesignSystemTests.swift"; path = "Moneyverse/MoneyverseTests/DesignSystemTests.swift"; sourceTree = "<group>"; };
+		4A4F3F540614397C2029C526 /* DetectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectTests.swift"; path = "Moneyverse/MoneyverseTests/DetectTests.swift"; sourceTree = "<group>"; };
 		965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialDashboardTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialDashboardTests.swift"; sourceTree = "<group>"; };
 		F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialEngineTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialEngineTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
@@ -705,6 +757,7 @@
 			children = (
 				3B3864331EEF55C65862B563 /* Dashboard */,
 				A657062B2DF7CCA23DDA4E2C /* DesignSystemPreview */,
+				50437193DCA75B9280D87F56 /* Detect */,
 				32DBA04831101349B64FAF89 /* FinancialProfile */,
 				0A730BF5E00727CD5883681E /* Goals */,
 				2AF8A39E7E58B46B8E20A578 /* Insights */,
@@ -776,6 +829,78 @@
 				147A15F8521FF981ADCC8175 /* TypographyLabView.swift */,
 			);
 			name = "DesignSystemPreview";
+			sourceTree = "<group>";
+		};
+		50437193DCA75B9280D87F56 /* Detect */ = {
+			isa = PBXGroup;
+			children = (
+				15982D85C80F43F1FBEFA45F /* Data */,
+				DE28FE5E3F326232282CBF44 /* Models */,
+				B9FB53B343C92A0005075228 /* Services */,
+				996A451825C2CC1950BDAD36 /* ViewModels */,
+				DC924EC4978E13A7843B7C3D /* Views */,
+			);
+			name = "Detect";
+			sourceTree = "<group>";
+		};
+		15982D85C80F43F1FBEFA45F /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				46E42D4189771F06C25E345D /* DetectScenarioLibrary.swift */,
+			);
+			name = "Data";
+			sourceTree = "<group>";
+		};
+		DE28FE5E3F326232282CBF44 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				9E7BABBD6ACA5A7D97064027 /* AwarenessScore.swift */,
+				F705C6640C887A0C1CA979C9 /* EvidenceItem.swift */,
+				37B8049B9F5F2C87B6E56725 /* InvestigationDecision.swift */,
+				1715396EBD8F8108C8EF46B3 /* InvestigationSession.swift */,
+				0A217EB1D33BF72066B0A5CC /* MessageChannel.swift */,
+				1A0535BF1975BE0435A00D19 /* RiskExplanation.swift */,
+				EB4EEB8F47F1831563CB27B8 /* ScamCategory.swift */,
+				5EF8293013E90FFB8F3B978F /* SuspiciousMessage.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		B9FB53B343C92A0005075228 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				279F6F128036E19030138FAE /* AwarenessScoringService.swift */,
+				E138A49B48BC5D06F7F14044 /* EvidenceEvaluationService.swift */,
+				A91A1232629051628836B7A4 /* InvestigationService.swift */,
+				06FF1D5F3B23161FE37EE7CB /* RiskExplanationService.swift */,
+				254975F422DB3EB3B1989F05 /* ScamIdentificationService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		996A451825C2CC1950BDAD36 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A11949F89EBAA40AFC47EFDE /* DetectViewModel.swift */,
+				02D164E4C21DD592B36D1331 /* InvestigationViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		DC924EC4978E13A7843B7C3D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0B25C9A62E03543943E56709 /* AwarenessDashboardView.swift */,
+				FD00848FB9EC8E8948BB772D /* DecisionSelectionView.swift */,
+				3B2E398E5206E33A8AC9FBEB /* DetectCompletionView.swift */,
+				7B72CFD99499266333F2917A /* DetectInboxView.swift */,
+				8C336F8106B381C993B396FE /* DetectIntroductionView.swift */,
+				5185175F3B720025D1EFC165 /* DetectWorldView.swift */,
+				15CDFA43C6AAC17AF9B1EC55 /* MessageDetailView.swift */,
+				2530BCF3314F69A2D8F0C74E /* RiskExplanationView.swift */,
+				9D7F782AE83528D01BF03AD3 /* ScamIdentificationView.swift */,
+			);
+			name = "Views";
 			sourceTree = "<group>";
 		};
 		32DBA04831101349B64FAF89 /* FinancialProfile */ = {
@@ -944,6 +1069,7 @@
 			children = (
 				D1269B58752438482568AB3F /* AppCoordinatorTests.swift */,
 				5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */,
+				4A4F3F540614397C2029C526 /* DetectTests.swift */,
 				965AA922039450FB22DB4976 /* FinancialDashboardTests.swift */,
 				F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
@@ -1168,6 +1294,31 @@
 				439872FC343B1AD20B8E9D82 /* DesignSystemPreviewView.swift in Sources */,
 				CBB1C964AFCFB788BBE247EA /* ThemePreviewView.swift in Sources */,
 				1F10126022366F2D786F640A /* TypographyLabView.swift in Sources */,
+				342011204B1372D8D028DAA0 /* DetectScenarioLibrary.swift in Sources */,
+				C21EEB3CDBD911B1C59EBC85 /* AwarenessScore.swift in Sources */,
+				64EEC06C36553E28F0217B36 /* EvidenceItem.swift in Sources */,
+				F39F196E171A2BAEDA3CE171 /* InvestigationDecision.swift in Sources */,
+				C7AB01AA51994B323F6813C5 /* InvestigationSession.swift in Sources */,
+				29A5E1E782A7254E2040D10C /* MessageChannel.swift in Sources */,
+				3B6C18D52F1082D736BA4A52 /* RiskExplanation.swift in Sources */,
+				1ACB0D16B792ED635768753F /* ScamCategory.swift in Sources */,
+				95F7FCDA89BF32C431815F5A /* SuspiciousMessage.swift in Sources */,
+				37B29DB0464237650C50AB60 /* AwarenessScoringService.swift in Sources */,
+				80651A1A76A365142F9E99FD /* EvidenceEvaluationService.swift in Sources */,
+				A10F82ABC85A6C9CE3CF45FB /* InvestigationService.swift in Sources */,
+				E78F6A5CE21C59229EFEAB74 /* RiskExplanationService.swift in Sources */,
+				B84A7452EA6B1CBF230B82BC /* ScamIdentificationService.swift in Sources */,
+				191E8343FD00FD9544ADA28A /* DetectViewModel.swift in Sources */,
+				0ACCA977E600F19D8F4A51AB /* InvestigationViewModel.swift in Sources */,
+				6F0591A0555391B52256CE10 /* AwarenessDashboardView.swift in Sources */,
+				7A4EAC12A542AC274E6412DB /* DecisionSelectionView.swift in Sources */,
+				BCF2E221FDC96B547825810C /* DetectCompletionView.swift in Sources */,
+				B2414F35E56D346CB6582E3B /* DetectInboxView.swift in Sources */,
+				2FFC92E695A0BF17B6F57ACC /* DetectIntroductionView.swift in Sources */,
+				402E02588CD6CC54D47C3E05 /* DetectWorldView.swift in Sources */,
+				D5ED9F88659C21DD929EA0E9 /* MessageDetailView.swift in Sources */,
+				225509B0F329F5DD3AB88945 /* RiskExplanationView.swift in Sources */,
+				B1401052441664A05AC6CF06 /* ScamIdentificationView.swift in Sources */,
 				0224257D0559D63D63B151D2 /* FinancialProfileView.swift in Sources */,
 				2EF3166B58AA6114897BD687 /* GoalDetailView.swift in Sources */,
 				813DC6C2203252545391DD9C /* GoalsListView.swift in Sources */,
@@ -1232,6 +1383,7 @@
 			files = (
 				6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */,
 				4ACD0A5DEFAED62799FCEE55 /* DesignSystemTests.swift in Sources */,
+				3CA8CD655DD6301D875E224B /* DetectTests.swift in Sources */,
 				1D7A3F6E284193CB215E9C04 /* FinancialDashboardTests.swift in Sources */,
 				B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
