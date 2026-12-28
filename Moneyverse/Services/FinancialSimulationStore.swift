@@ -26,15 +26,16 @@ public final class FinancialSimulationStore {
 
     public init(
         configuration: SimulationConfiguration = .default,
-        persistence: any FinancialProfilePersisting = UserDefaultsFinancialProfilePersistence(),
+        persistence: (any FinancialProfilePersisting)? = nil,
         summaryService: FinancialSummaryService = FinancialSummaryService(),
         stabilityService: StabilityScoreService = StabilityScoreService(),
         progressService: ProgressTrackingService = ProgressTrackingService(),
         goalService: GoalTrackingService = GoalTrackingService(),
         dateProvider: @escaping () -> Date = Date.init
     ) {
+        let resolvedPersistence = persistence ?? UserDefaultsFinancialProfilePersistence()
         self.configuration = configuration
-        self.persistence = persistence
+        self.persistence = resolvedPersistence
         self.summaryService = summaryService
         self.stabilityService = stabilityService
         self.progressService = progressService
@@ -44,11 +45,11 @@ public final class FinancialSimulationStore {
         let initialProfile: FinancialProfile
         var initialError: String?
         do {
-            if let loaded = try persistence.loadProfile() {
+            if let loaded = try resolvedPersistence.loadProfile() {
                 initialProfile = loaded
             } else {
                 let fresh = FinancialProfile.initial(configuration: configuration, date: dateProvider())
-                try? persistence.saveProfile(fresh)
+                try? resolvedPersistence.saveProfile(fresh)
                 initialProfile = fresh
             }
         } catch {

@@ -17,19 +17,20 @@ public final class FinancialStateService {
 
     public init(
         store: FinancialSimulationStore,
-        historyStore: DecisionHistoryStore = DecisionHistoryStore(),
+        historyStore: DecisionHistoryStore? = nil,
         validationEngine: FinancialValidationEngine = FinancialValidationEngine(),
         stabilityEngine: StabilityEngine = StabilityEngine()
     ) {
+        let resolvedHistoryStore = historyStore ?? DecisionHistoryStore()
         self.store = store
-        self.historyStore = historyStore
+        self.historyStore = resolvedHistoryStore
         self.validationEngine = validationEngine
         self.stabilityEngine = stabilityEngine
 
         let decisionEngine = DecisionEngine(
             validationEngine: validationEngine,
             stabilityEngine: stabilityEngine,
-            historyStore: historyStore,
+            historyStore: resolvedHistoryStore,
             configuration: store.configuration
         )
         self.decisionEngine = decisionEngine

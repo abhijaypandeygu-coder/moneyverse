@@ -13,12 +13,12 @@ public final class DecisionEngine {
         decisions: [FinancialDecision] = [],
         validationEngine: FinancialValidationEngine = FinancialValidationEngine(),
         stabilityEngine: StabilityEngine = StabilityEngine(),
-        historyStore: DecisionHistoryStore = DecisionHistoryStore(),
+        historyStore: DecisionHistoryStore? = nil,
         configuration: SimulationConfiguration = .default
     ) {
         self.validationEngine = validationEngine
         self.stabilityEngine = stabilityEngine
-        self.historyStore = historyStore
+        self.historyStore = historyStore ?? DecisionHistoryStore()
         self.configuration = configuration
 
         for decision in decisions {

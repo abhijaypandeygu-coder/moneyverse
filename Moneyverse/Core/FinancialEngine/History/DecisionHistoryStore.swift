@@ -9,9 +9,10 @@ public final class DecisionHistoryStore {
 
     private let repository: any DecisionHistoryRepository
 
-    public init(repository: any DecisionHistoryRepository = UserDefaultsDecisionHistoryRepository()) {
-        self.repository = repository
-        self.entries = (try? repository.loadEntries()) ?? []
+    public init(repository: (any DecisionHistoryRepository)? = nil) {
+        let resolvedRepository = repository ?? UserDefaultsDecisionHistoryRepository()
+        self.repository = resolvedRepository
+        self.entries = (try? resolvedRepository.loadEntries()) ?? []
     }
 
     public var mostRecentEntry: DecisionHistoryEntry? {
