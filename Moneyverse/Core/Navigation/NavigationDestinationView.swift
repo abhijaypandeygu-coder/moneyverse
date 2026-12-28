@@ -21,11 +21,13 @@ public struct NavigationDestinationView: View {
                 coordinator.returnToDashboard()
             }
 
+        case .designSystemPreview:
+            DesignSystemPreviewView(appearanceManager: coordinator.dependencies.appearanceManager)
+
         case .dashboard:
             DashboardPlaceholderView(coordinator: coordinator)
 
         case .welcome, .onboarding:
-            // Root-level flows are managed by AppCoordinator rather than pushed onto NavigationStack.
             EmptyView()
         }
     }

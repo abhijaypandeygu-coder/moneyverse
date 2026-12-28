@@ -1,38 +1,35 @@
 import SwiftUI
 
-/// Editorial typography scale for MONEYVERSE.
+/// Unified typography facade for MONEYVERSE.
 ///
-/// Uses Dynamic Type-friendly `Font.TextStyle` scaling so text adapts cleanly
-/// across iPadOS, iOS, and user accessibility size preferences.
+/// Preserves Module 1 token names while exposing the complete Module 2 `FontStyles` hierarchy.
 public enum AppTypography {
-    /// Brand wordmark style for the Welcome screen.
-    public static let brandWordmark = Font.system(.largeTitle, design: .serif).weight(.semibold)
+    public static let brandWordmark = FontStyles.appWordmark
+    public static let editorialTitle = FontStyles.welcomeHeadline
+    public static let sectionHeading = FontStyles.sectionHeading
+    public static let bodyMedium = FontStyles.bodyPrimary
+    public static let bodyRegular = FontStyles.bodySecondary
+    public static let metadataLabel = FontStyles.metadataLabel
+    public static let buttonLabel = FontStyles.buttonLabel
 
-    /// Large editorial heading for screen titles and hero statements.
-    public static let editorialTitle = Font.system(.title, design: .serif).weight(.semibold)
-
-    /// Clear section heading for cards, worlds, and subsections.
-    public static let sectionHeading = Font.system(.title3, design: .default).weight(.semibold)
-
-    /// Medium-weight body text for descriptions and narrative copy.
-    public static let bodyMedium = Font.system(.body, design: .default).weight(.medium)
-
-    /// Standard body text for longer supporting copy and disclaimers.
-    public static let bodyRegular = Font.system(.callout, design: .default).weight(.regular)
-
-    /// Small uppercase metadata label style.
-    public static let metadataLabel = Font.system(.caption, design: .default).weight(.semibold)
-
-    /// Prominent button label typography.
-    public static let buttonLabel = Font.system(.headline, design: .default).weight(.semibold)
+    public static let worldHeadline = FontStyles.worldHeadline
+    public static let balanceLarge = FontStyles.balanceLarge
+    public static let simulationResult = FontStyles.simulationResult
+    public static let screenHeading = FontStyles.screenHeading
+    public static let cardTitle = FontStyles.cardTitle
+    public static let subsectionHeading = FontStyles.subsectionHeading
+    public static let worldTitle = FontStyles.worldTitle
+    public static let currencyBalance = FontStyles.currencyBalance
+    public static let currencyLineItem = FontStyles.currencyLineItem
+    public static let percentage = FontStyles.percentage
+    public static let financialDelta = FontStyles.financialDelta
+    public static let largeStatistic = FontStyles.largeStatistic
+    public static let timestamp = FontStyles.timestamp
 }
 
 public extension View {
     /// Applies consistent uppercase tracking for metadata eyebrow labels.
     func moneyverseMetadataStyle() -> some View {
-        self
-            .font(AppTypography.metadataLabel)
-            .textCase(.uppercase)
-            .tracking(1.4)
+        moneyverseTypography(.metadataLabel)
     }
 }

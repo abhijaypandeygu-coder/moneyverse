@@ -1,31 +1,22 @@
 import SwiftUI
 
-/// Centralized animation curves and timing constants for MONEYVERSE.
-///
-/// All animations are subtle, deterministic, and paired with Reduce Motion
-/// helpers so accessibility preferences are always respected.
+/// Compatibility facade bridging Module 1 `AppAnimations` references to Module 2
+/// `AnimationTokens`, `AnimationPresets`, and `MotionManager`.
 public enum AppAnimations {
-    public static let logoFadeDuration: Double = 0.65
-    public static let orbitalExpandDuration: Double = 0.9
-    public static let orbitalBreathingDuration: Double = 6.0
-    public static let taglineRevealDelay: Double = 0.35
-    public static let ctaRevealDelay: Double = 0.6
+    public static let logoFadeDuration = AnimationTokens.logoFadeDuration
+    public static let orbitalExpandDuration = AnimationTokens.orbitalExpandDuration
+    public static let orbitalBreathingDuration = AnimationTokens.orbitalBreathingDuration
+    public static let taglineRevealDelay = AnimationTokens.taglineRevealDelay
+    public static let ctaRevealDelay = AnimationTokens.ctaRevealDelay
 
-    /// Gentle editorial entrance curve.
-    public static let editorialEaseOut = Animation.easeOut(duration: 0.45)
+    public static let editorialEaseOut = AnimationPresets.editorialEaseOut
+    public static let interactiveSpring = AnimationPresets.interactiveSpring
+    public static let orbitalBreath = AnimationPresets.orbitalBreath
 
-    /// Responsive spring for interactive controls and page indicators.
-    public static let interactiveSpring = Animation.spring(response: 0.38, dampingFraction: 0.84)
-
-    /// Continuous subtle orbital breathing animation.
-    public static let orbitalBreath = Animation.easeInOut(duration: orbitalBreathingDuration)
-        .repeatForever(autoreverses: true)
-
-    /// Returns the provided animation when Reduce Motion is disabled, or `nil` when enabled.
     public static func respectingReduceMotion(
         _ animation: Animation,
         reduceMotion: Bool
     ) -> Animation? {
-        reduceMotion ? nil : animation
+        MotionManager.animation(animation, reduceMotion: reduceMotion)
     }
 }

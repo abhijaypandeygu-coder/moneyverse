@@ -21,7 +21,7 @@ public struct MoneyverseApp: App {
 }
 
 /// Renders the active root experience (`welcome`, `onboarding`, or `dashboard`)
-/// based on `AppCoordinator.appState`.
+/// based on `AppCoordinator.appState` and applies the persisted appearance mode.
 struct RootCoordinatorView: View {
     @Bindable var coordinator: AppCoordinator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -37,7 +37,7 @@ struct RootCoordinatorView: View {
                         }
                     )
                 )
-                .transition(.opacity)
+                .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
 
             case .onboarding:
                 OnboardingView(
@@ -48,7 +48,7 @@ struct RootCoordinatorView: View {
                         }
                     )
                 )
-                .transition(.opacity)
+                .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
 
             case .dashboard:
                 NavigationStack(path: Bindable(coordinator.navigationManager).routes) {
@@ -57,11 +57,12 @@ struct RootCoordinatorView: View {
                             NavigationDestinationView(route: route, coordinator: coordinator)
                         }
                 }
-                .transition(.opacity)
+                .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
             }
         }
+        .moneyverseTheme(coordinator.dependencies.appearanceManager)
         .animation(
-            AppAnimations.respectingReduceMotion(AppAnimations.editorialEaseOut, reduceMotion: reduceMotion),
+            MotionManager.animation(AnimationPresets.editorialEaseOut, reduceMotion: reduceMotion),
             value: coordinator.appState
         )
     }

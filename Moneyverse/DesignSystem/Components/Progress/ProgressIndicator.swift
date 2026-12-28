@@ -23,13 +23,13 @@ public struct PageIndicator: View {
         HStack(spacing: Layout.spacing) {
             ForEach(0..<totalPages, id: \.self) { index in
                 Capsule(style: .continuous)
-                    .fill(index == currentPage ? AppColors.accentGold : AppColors.secondaryText.opacity(0.28))
+                    .fill(index == currentPage ? SemanticColors.accent : SemanticColors.textSecondary.opacity(0.28))
                     .frame(
                         width: index == currentPage ? Layout.activeWidth : Layout.inactiveWidth,
                         height: Layout.dotHeight
                     )
                     .animation(
-                        AppAnimations.respectingReduceMotion(AppAnimations.interactiveSpring, reduceMotion: reduceMotion),
+                        MotionManager.animation(AnimationPresets.interactiveSpring, reduceMotion: reduceMotion),
                         value: currentPage
                     )
             }

@@ -16,22 +16,20 @@ public struct WorldPlaceholderView: View {
 
             Image(systemName: route.systemImage)
                 .font(.system(size: 48, weight: .light))
-                .foregroundStyle(AppColors.accentGold)
+                .foregroundStyle(SemanticColors.accent)
                 .accessibilityHidden(true)
 
             VStack(spacing: 10) {
-                Text("FUTURE MODULE INTEGRATION")
-                    .moneyverseMetadataStyle()
-                    .foregroundStyle(AppColors.accentGold)
+                CategoryLabel("Future Module Integration", systemImage: "sparkles")
 
                 Text(route.title)
-                    .font(AppTypography.editorialTitle)
-                    .foregroundStyle(AppColors.primaryText)
+                    .moneyverseTypography(.worldHeadline)
+                    .foregroundStyle(SemanticColors.textPrimary)
                     .accessibilityAddTraits(.isHeader)
 
                 Text(route.subtitle)
-                    .font(AppTypography.bodyMedium)
-                    .foregroundStyle(AppColors.secondaryText)
+                    .moneyverseTypography(.bodyPrimary)
+                    .foregroundStyle(SemanticColors.textSecondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 460)
             }
@@ -45,7 +43,7 @@ public struct WorldPlaceholderView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppColors.primaryBackground.ignoresSafeArea())
+        .moneyverseBackground(.worldIntroduction)
         .navigationTitle(route.title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

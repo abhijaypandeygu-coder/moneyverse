@@ -3,7 +3,7 @@ import Foundation
 /// Centralized navigation routes across MONEYVERSE.
 ///
 /// Root application flows (`welcome`, `onboarding`, `dashboard`) are coordinated by
-/// `AppCoordinator`, while world routes are pushed onto the `NavigationStack`.
+/// `AppCoordinator`, while world routes and the Design System Lab are pushed onto `NavigationStack`.
 public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIterable {
     case welcome
     case onboarding
@@ -12,6 +12,7 @@ public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIte
     case worldDetect
     case worldGrow
     case worldRipple
+    case designSystemPreview
 
     public var id: String { rawValue }
 
@@ -20,14 +21,14 @@ public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIte
         switch self {
         case .worldSurvive, .worldDetect, .worldGrow, .worldRipple:
             return true
-        case .welcome, .onboarding, .dashboard:
+        case .welcome, .onboarding, .dashboard, .designSystemPreview:
             return false
         }
     }
 
     /// Whether this route is valid to push onto the dashboard `NavigationStack`.
     public var isPushable: Bool {
-        isWorldRoute
+        isWorldRoute || self == .designSystemPreview
     }
 
     public var title: String {
@@ -46,6 +47,8 @@ public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIte
             return "GROW"
         case .worldRipple:
             return "RIPPLE"
+        case .designSystemPreview:
+            return "Design System Lab"
         }
     }
 
@@ -65,6 +68,8 @@ public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIte
             return "Savings, compound interest, and inflation."
         case .worldRipple:
             return "Alternative timelines and long-term consequences."
+        case .designSystemPreview:
+            return "Inspect colors, typography, components, motion, and themes."
         }
     }
 
@@ -84,6 +89,8 @@ public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIte
             return "chart.line.uptrend.xyaxis"
         case .worldRipple:
             return "point.3.connected.trianglepath.dotted"
+        case .designSystemPreview:
+            return "paintpalette"
         }
     }
 
@@ -100,7 +107,7 @@ public enum AppRoute: String, Hashable, Identifiable, Codable, Sendable, CaseIte
             return .worldGrow
         case .worldRipple:
             return .worldRipple
-        case .welcome, .onboarding:
+        case .welcome, .onboarding, .designSystemPreview:
             return nil
         }
     }

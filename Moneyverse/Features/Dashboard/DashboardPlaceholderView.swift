@@ -2,8 +2,9 @@ import SwiftUI
 
 /// Future MONEYVERSE Dashboard integration placeholder.
 ///
-/// Surfaces the four world integration entry points and active simulation session
-/// controls without inventing unimplemented financial calculations.
+/// Uses Module 2 Design System components (`WorldNavigationCard`, `SectionHeader`,
+/// `StatusBadge`, `AdaptiveBackground`, `NavigationActionButton`) and provides
+/// direct access to the Design System Preview Lab.
 public struct DashboardPlaceholderView: View {
     @Bindable var coordinator: AppCoordinator
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -32,11 +33,18 @@ public struct DashboardPlaceholderView: View {
             .frame(maxWidth: 960)
             .frame(maxWidth: .infinity)
         }
-        .background(AppColors.primaryBackground.ignoresSafeArea())
+        .moneyverseBackground(.dashboard)
         .navigationTitle("MONEYVERSE")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.large)
         #endif
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                NavigationActionButton("Design Lab", systemImage: "paintpalette") {
+                    coordinator.openRoute(.designSystemPreview)
+                }
+            }
+        }
         .confirmationDialog(
             "Reset MONEYVERSE?",
             isPresented: $isShowingFullResetConfirmation,
@@ -53,169 +61,109 @@ public struct DashboardPlaceholderView: View {
 
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("MODULE 1 FOUNDATION")
-                .moneyverseMetadataStyle()
-                .foregroundStyle(AppColors.accentGold)
+            CategoryLabel("Module 1 & 2 Foundation", systemImage: "sparkles")
 
             Text("Dashboard Placeholder")
-                .font(AppTypography.editorialTitle)
-                .foregroundStyle(AppColors.primaryText)
+                .moneyverseTypography(.welcomeHeadline)
+                .foregroundStyle(SemanticColors.textPrimary)
                 .accessibilityAddTraits(.isHeader)
 
             Text("This is the centralized hub for MONEYVERSE. Future modules will replace this placeholder with the live financial overview and world progression.")
-                .font(AppTypography.bodyMedium)
-                .foregroundStyle(AppColors.secondaryText)
+                .moneyverseTypography(.bodyPrimary)
+                .foregroundStyle(SemanticColors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var sessionStatusCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Simulation Session")
-                    .font(AppTypography.sectionHeading)
-                    .foregroundStyle(AppColors.primaryText)
+        ElevatedCard {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Simulation Session")
+                        .moneyverseTypography(.sectionHeading)
+                        .foregroundStyle(SemanticColors.textPrimary)
 
-                Spacer()
+                    Spacer()
 
-                statusBadge
-            }
-
-            if let session = coordinator.sessionManager.currentSession {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Session ID: \(session.sessionID.uuidString.prefix(8))")
-                        .font(AppTypography.bodyRegular)
-                        .foregroundStyle(AppColors.secondaryText)
-
-                    Text("Current Stage: \(session.currentStage.rawValue)")
-                        .font(AppTypography.bodyRegular)
-                        .foregroundStyle(AppColors.secondaryText)
+                    statusBadge
                 }
-            } else {
-                Text("No active simulation session. Start or restart a session below.")
-                    .font(AppTypography.bodyRegular)
-                    .foregroundStyle(AppColors.secondaryText)
+
+                if let session = coordinator.sessionManager.currentSession {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Session ID: \(session.sessionID.uuidString.prefix(8))")
+                            .moneyverseTypography(.timestamp)
+                            .foregroundStyle(SemanticColors.textSecondary)
+
+                        Text("Current Stage: \(session.currentStage.rawValue)")
+                            .moneyverseTypography(.bodySecondary)
+                            .foregroundStyle(SemanticColors.textSecondary)
+                    }
+                } else {
+                    Text("No active simulation session. Start or restart a session below.")
+                        .moneyverseTypography(.bodySecondary)
+                        .foregroundStyle(SemanticColors.textSecondary)
+                }
             }
         }
-        .padding(20)
-        .background(AppColors.secondarySurface)
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(AppColors.borderSubtle, lineWidth: 1)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
+    @ViewBuilder
     private var statusBadge: some View {
-        let status = coordinator.sessionManager.status
-        let label: String
-        let tint: Color
-
-        switch status {
+        switch coordinator.sessionManager.status {
         case .notStarted:
-            label = "Not Started"
-            tint = AppColors.secondaryText
+            StatusBadge("Not Started", tone: .neutral)
         case .active:
-            label = "Active"
-            tint = AppColors.positiveGreen
+            SuccessBadge("Active")
         case .completed:
-            label = "Completed"
-            tint = AppColors.accentGold
+            StatusBadge("Completed", tone: .warning)
         }
-
-        return Text(label)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(tint)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(tint.opacity(0.14))
-            .clipShape(Capsule())
-            .accessibilityLabel("Session status: \(label)")
     }
 
     private var worldsSection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("World Integration Points")
-                .font(AppTypography.sectionHeading)
-                .foregroundStyle(AppColors.primaryText)
-                .accessibilityAddTraits(.isHeader)
+            SectionHeader("World Integration Points", eyebrow: "4 Interconnected Worlds")
 
             LazyVGrid(columns: gridColumns, spacing: 16) {
                 ForEach(worldRoutes) { route in
-                    Button {
+                    WorldNavigationCard(route: route) {
                         coordinator.openRoute(route)
-                    } label: {
-                        worldCard(for: route)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("\(route.title): \(route.subtitle)")
-                    .accessibilityHint("Opens integration placeholder.")
                 }
             }
         }
-    }
-
-    private func worldCard(for route: AppRoute) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Image(systemName: route.systemImage)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(AppColors.accentGold)
-                    .accessibilityHidden(true)
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(AppColors.secondaryText)
-                    .accessibilityHidden(true)
-            }
-
-            Text(route.title)
-                .font(AppTypography.sectionHeading)
-                .foregroundStyle(AppColors.primaryText)
-
-            Text(route.subtitle)
-                .font(AppTypography.bodyRegular)
-                .foregroundStyle(AppColors.secondaryText)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text("Integration Placeholder")
-                .moneyverseMetadataStyle()
-                .foregroundStyle(AppColors.secondaryText)
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppColors.secondarySurface)
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(AppColors.borderSubtle, lineWidth: 1)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var lifecycleControlsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Session Controls")
-                .font(AppTypography.sectionHeading)
-                .foregroundStyle(AppColors.primaryText)
-                .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 14) {
+            SectionHeader("Session Controls", eyebrow: "Lifecycle")
 
-            HStack(spacing: 12) {
-                SecondaryButton("Restart Session", systemImage: "arrow.clockwise") {
-                    coordinator.restartSimulation()
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    SecondaryButton("Restart Session", systemImage: "arrow.clockwise") {
+                        coordinator.restartSimulation()
+                    }
+
+                    SecondaryButton("Reset Session", systemImage: "stop.circle") {
+                        coordinator.resetSimulation()
+                    }
+
+                    SecondaryButton("Full App Reset", systemImage: "trash", isDestructive: true) {
+                        isShowingFullResetConfirmation = true
+                    }
                 }
 
-                SecondaryButton("Reset Session", systemImage: "stop.circle") {
-                    coordinator.resetSimulation()
-                }
-
-                SecondaryButton("Full App Reset", systemImage: "trash", isDestructive: true) {
-                    isShowingFullResetConfirmation = true
+                VStack(spacing: 10) {
+                    SecondaryButton("Restart Session", systemImage: "arrow.clockwise") {
+                        coordinator.restartSimulation()
+                    }
+                    SecondaryButton("Reset Session", systemImage: "stop.circle") {
+                        coordinator.resetSimulation()
+                    }
+                    DestructiveButton("Full App Reset") {
+                        isShowingFullResetConfirmation = true
+                    }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
