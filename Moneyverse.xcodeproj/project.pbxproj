@@ -1,0 +1,600 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8A726AE9EF58450F9738134D /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F19C08CF383020F28B12946D /* AppCoordinator.swift */; };
+		ACBF03CC1D43DEEDC5BC28AA /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7ED87695EF3C7254A9F7D1 /* AppDependencies.swift */; };
+		F81EC36002A58976EB758149 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C2C62C2EDCC76A1D4778944 /* AppState.swift */; };
+		6D8333FF4F8A068DC3CC73DA /* MoneyverseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36301DC6AC49CA568FAED2B /* MoneyverseApp.swift */; };
+		7F8EA8FF10DE211277E5DA18 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28641977C158EBB9E4F95E7E /* AppRoute.swift */; };
+		127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */; };
+		E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7883886E3CD072BA221C9F84 /* NavigationManager.swift */; };
+		0824892E422EDCB651E40EA9 /* AppStorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650A460391CD14FA8DDD2994 /* AppStorageManager.swift */; };
+		9F11E1D001E4C330DBB60C33 /* OnboardingStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBAC2C6C7B0477834D42A60 /* OnboardingStorage.swift */; };
+		7CD4F7BB8FB2A7E96ACB2988 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF93BF62D8FD63794B97AE17 /* SessionManager.swift */; };
+		E957901A1F64944544CA4A8D /* SessionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA8D3E87E4480668D7DE23A /* SessionStatus.swift */; };
+		4AA9F8D0CB2B025B85D950B5 /* SimulationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651BB46880B429B52035CC8A /* SimulationSession.swift */; };
+		7FB31D11442BC705D1D2944B /* AppAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C148451BA691FCDD7C2F76 /* AppAnimations.swift */; };
+		EFB1B02E4D5CAEC5534B8CD1 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012EBC05271811C7DD7B8B8 /* AppColors.swift */; };
+		C4D7EDEA79FECD7903F5EB13 /* DisclaimerCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DE5F46DF8C47AB1473E42F /* DisclaimerCard.swift */; };
+		E4E9DE5F17F570EDCA4C9C8F /* OrbitalLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = A519BFE76CAAF3D705EA2EF5 /* OrbitalLogo.swift */; };
+		2B70A46B4C3A213CB86038AB /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10D5CB269B31DA90067C0A3 /* PrimaryButton.swift */; };
+		72EAF9E3A8A83A939A2D3957 /* ProgressIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16333AB43B14AD6A7BDD9C32 /* ProgressIndicator.swift */; };
+		6085A432867E346C9AC3E843 /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06CBEE4506AB79C832BFEAD9 /* SecondaryButton.swift */; };
+		1BA6F1F5DA50CFD185C72AC6 /* AppTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = E656710558F1B6CABD06D940 /* AppTypography.swift */; };
+		641442CBEE1CC96DF6D25264 /* DashboardPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F8B73FF710CBE07A86884D7 /* DashboardPlaceholderView.swift */; };
+		C1107998D52AE17B39A27A27 /* WorldPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE71A25A3010CA6601F6C779 /* WorldPlaceholderView.swift */; };
+		3B6093122175BC5AAE96FE38 /* OnboardingIllustrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */; };
+		377E05D18FA9822FF2947ABD /* OnboardingPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */; };
+		D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */; };
+		A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */; };
+		13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */; };
+		344220F3AD6B1E7643353384 /* WelcomeOrbitalBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */; };
+		AEFE2AE1DD19A04E76FC00AD /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */; };
+		213849D453314E1383199153 /* WelcomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */; };
+		6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1269B58752438482568AB3F /* AppCoordinatorTests.swift */; };
+		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
+		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
+		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1981E74AB3786725C5F3BF1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C508420888EBFDE29437B2CE;
+			remoteInfo = Moneyverse;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		106C86C298E024929F0315D8 /* Moneyverse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Moneyverse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B5AB7409F6ACA0654FEF75A /* MoneyverseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MoneyverseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F19C08CF383020F28B12946D /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinator.swift"; path = "Moneyverse/App/AppCoordinator.swift"; sourceTree = "<group>"; };
+		3E7ED87695EF3C7254A9F7D1 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDependencies.swift"; path = "Moneyverse/App/AppDependencies.swift"; sourceTree = "<group>"; };
+		1C2C62C2EDCC76A1D4778944 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppState.swift"; path = "Moneyverse/App/AppState.swift"; sourceTree = "<group>"; };
+		F36301DC6AC49CA568FAED2B /* MoneyverseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoneyverseApp.swift"; path = "Moneyverse/App/MoneyverseApp.swift"; sourceTree = "<group>"; };
+		28641977C158EBB9E4F95E7E /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppRoute.swift"; path = "Moneyverse/Core/Navigation/AppRoute.swift"; sourceTree = "<group>"; };
+		B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationDestinationView.swift"; path = "Moneyverse/Core/Navigation/NavigationDestinationView.swift"; sourceTree = "<group>"; };
+		7883886E3CD072BA221C9F84 /* NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationManager.swift"; path = "Moneyverse/Core/Navigation/NavigationManager.swift"; sourceTree = "<group>"; };
+		650A460391CD14FA8DDD2994 /* AppStorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppStorageManager.swift"; path = "Moneyverse/Core/Persistence/AppStorageManager.swift"; sourceTree = "<group>"; };
+		1FBAC2C6C7B0477834D42A60 /* OnboardingStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingStorage.swift"; path = "Moneyverse/Core/Persistence/OnboardingStorage.swift"; sourceTree = "<group>"; };
+		FF93BF62D8FD63794B97AE17 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManager.swift"; path = "Moneyverse/Core/Session/SessionManager.swift"; sourceTree = "<group>"; };
+		9BA8D3E87E4480668D7DE23A /* SessionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionStatus.swift"; path = "Moneyverse/Core/Session/SessionStatus.swift"; sourceTree = "<group>"; };
+		651BB46880B429B52035CC8A /* SimulationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SimulationSession.swift"; path = "Moneyverse/Core/Session/SimulationSession.swift"; sourceTree = "<group>"; };
+		35C148451BA691FCDD7C2F76 /* AppAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppAnimations.swift"; path = "Moneyverse/DesignSystem/Animations/AppAnimations.swift"; sourceTree = "<group>"; };
+		F012EBC05271811C7DD7B8B8 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppColors.swift"; path = "Moneyverse/DesignSystem/Colors/AppColors.swift"; sourceTree = "<group>"; };
+		F8DE5F46DF8C47AB1473E42F /* DisclaimerCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DisclaimerCard.swift"; path = "Moneyverse/DesignSystem/Components/DisclaimerCard.swift"; sourceTree = "<group>"; };
+		A519BFE76CAAF3D705EA2EF5 /* OrbitalLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OrbitalLogo.swift"; path = "Moneyverse/DesignSystem/Components/OrbitalLogo.swift"; sourceTree = "<group>"; };
+		F10D5CB269B31DA90067C0A3 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PrimaryButton.swift"; path = "Moneyverse/DesignSystem/Components/PrimaryButton.swift"; sourceTree = "<group>"; };
+		16333AB43B14AD6A7BDD9C32 /* ProgressIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProgressIndicator.swift"; path = "Moneyverse/DesignSystem/Components/ProgressIndicator.swift"; sourceTree = "<group>"; };
+		06CBEE4506AB79C832BFEAD9 /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecondaryButton.swift"; path = "Moneyverse/DesignSystem/Components/SecondaryButton.swift"; sourceTree = "<group>"; };
+		E656710558F1B6CABD06D940 /* AppTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppTypography.swift"; path = "Moneyverse/DesignSystem/Typography/AppTypography.swift"; sourceTree = "<group>"; };
+		0F8B73FF710CBE07A86884D7 /* DashboardPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardPlaceholderView.swift"; path = "Moneyverse/Features/Dashboard/DashboardPlaceholderView.swift"; sourceTree = "<group>"; };
+		AE71A25A3010CA6601F6C779 /* WorldPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WorldPlaceholderView.swift"; path = "Moneyverse/Features/Dashboard/WorldPlaceholderView.swift"; sourceTree = "<group>"; };
+		F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingIllustrationView.swift"; path = "Moneyverse/Features/Onboarding/Components/OnboardingIllustrationView.swift"; sourceTree = "<group>"; };
+		1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPageView.swift"; path = "Moneyverse/Features/Onboarding/Components/OnboardingPageView.swift"; sourceTree = "<group>"; };
+		BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPage.swift"; path = "Moneyverse/Features/Onboarding/OnboardingPage.swift"; sourceTree = "<group>"; };
+		202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "Moneyverse/Features/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
+		7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingViewModel.swift"; path = "Moneyverse/Features/Onboarding/OnboardingViewModel.swift"; sourceTree = "<group>"; };
+		792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeOrbitalBackdrop.swift"; path = "Moneyverse/Features/Welcome/Components/WelcomeOrbitalBackdrop.swift"; sourceTree = "<group>"; };
+		1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeView.swift"; path = "Moneyverse/Features/Welcome/WelcomeView.swift"; sourceTree = "<group>"; };
+		5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeViewModel.swift"; path = "Moneyverse/Features/Welcome/WelcomeViewModel.swift"; sourceTree = "<group>"; };
+		D1269B58752438482568AB3F /* AppCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinatorTests.swift"; path = "Moneyverse/MoneyverseTests/AppCoordinatorTests.swift"; sourceTree = "<group>"; };
+		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
+		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
+		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5B9773D84493B3D713DB9AC0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9A1CCE94DFE0B8F57FAA354 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ADCF10F76EBF2A74473E9DC4 = {
+			isa = PBXGroup;
+			children = (
+				1E6AACBFF1AECA653EACD2E5 /* Moneyverse */,
+				00C45FD35CB0F9C5F764F070 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00C45FD35CB0F9C5F764F070 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				106C86C298E024929F0315D8 /* Moneyverse.app */,
+				2B5AB7409F6ACA0654FEF75A /* MoneyverseTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1E6AACBFF1AECA653EACD2E5 /* Moneyverse */ = {
+			isa = PBXGroup;
+			children = (
+				414C22D679B32E269D27DA7A /* App */,
+				666235EFCBB3570C9AFEFB9D /* Core */,
+				6715CCCF03ED285CF605652B /* DesignSystem */,
+				B4D44A248929F164BDDA6788 /* Features */,
+				F44DE80B607D5679FEB5242D /* MoneyverseTests */,
+			);
+			name = "Moneyverse";
+			sourceTree = "<group>";
+		};
+		414C22D679B32E269D27DA7A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F19C08CF383020F28B12946D /* AppCoordinator.swift */,
+				3E7ED87695EF3C7254A9F7D1 /* AppDependencies.swift */,
+				1C2C62C2EDCC76A1D4778944 /* AppState.swift */,
+				F36301DC6AC49CA568FAED2B /* MoneyverseApp.swift */,
+			);
+			name = "App";
+			sourceTree = "<group>";
+		};
+		666235EFCBB3570C9AFEFB9D /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				014D24C7384872FA2F44979B /* Navigation */,
+				DB6AE134CA33B3C312D23316 /* Persistence */,
+				E8E877060FFA575D86CDE6CC /* Session */,
+			);
+			name = "Core";
+			sourceTree = "<group>";
+		};
+		014D24C7384872FA2F44979B /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				28641977C158EBB9E4F95E7E /* AppRoute.swift */,
+				B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */,
+				7883886E3CD072BA221C9F84 /* NavigationManager.swift */,
+			);
+			name = "Navigation";
+			sourceTree = "<group>";
+		};
+		DB6AE134CA33B3C312D23316 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				650A460391CD14FA8DDD2994 /* AppStorageManager.swift */,
+				1FBAC2C6C7B0477834D42A60 /* OnboardingStorage.swift */,
+			);
+			name = "Persistence";
+			sourceTree = "<group>";
+		};
+		E8E877060FFA575D86CDE6CC /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				FF93BF62D8FD63794B97AE17 /* SessionManager.swift */,
+				9BA8D3E87E4480668D7DE23A /* SessionStatus.swift */,
+				651BB46880B429B52035CC8A /* SimulationSession.swift */,
+			);
+			name = "Session";
+			sourceTree = "<group>";
+		};
+		6715CCCF03ED285CF605652B /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				24BFFE905D64677471AD4B48 /* Animations */,
+				60B4FE5DD478CA75FDBC4697 /* Colors */,
+				C539C1AA55CF0F45A24A4891 /* Components */,
+				A873869A26034F29E846A467 /* Typography */,
+			);
+			name = "DesignSystem";
+			sourceTree = "<group>";
+		};
+		24BFFE905D64677471AD4B48 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				35C148451BA691FCDD7C2F76 /* AppAnimations.swift */,
+			);
+			name = "Animations";
+			sourceTree = "<group>";
+		};
+		60B4FE5DD478CA75FDBC4697 /* Colors */ = {
+			isa = PBXGroup;
+			children = (
+				F012EBC05271811C7DD7B8B8 /* AppColors.swift */,
+			);
+			name = "Colors";
+			sourceTree = "<group>";
+		};
+		C539C1AA55CF0F45A24A4891 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F8DE5F46DF8C47AB1473E42F /* DisclaimerCard.swift */,
+				A519BFE76CAAF3D705EA2EF5 /* OrbitalLogo.swift */,
+				F10D5CB269B31DA90067C0A3 /* PrimaryButton.swift */,
+				16333AB43B14AD6A7BDD9C32 /* ProgressIndicator.swift */,
+				06CBEE4506AB79C832BFEAD9 /* SecondaryButton.swift */,
+			);
+			name = "Components";
+			sourceTree = "<group>";
+		};
+		A873869A26034F29E846A467 /* Typography */ = {
+			isa = PBXGroup;
+			children = (
+				E656710558F1B6CABD06D940 /* AppTypography.swift */,
+			);
+			name = "Typography";
+			sourceTree = "<group>";
+		};
+		B4D44A248929F164BDDA6788 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				3B3864331EEF55C65862B563 /* Dashboard */,
+				BF41B1DD53B63941B5537FCD /* Onboarding */,
+				E186580DF58F688354FC3AEB /* Welcome */,
+			);
+			name = "Features";
+			sourceTree = "<group>";
+		};
+		3B3864331EEF55C65862B563 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				0F8B73FF710CBE07A86884D7 /* DashboardPlaceholderView.swift */,
+				AE71A25A3010CA6601F6C779 /* WorldPlaceholderView.swift */,
+			);
+			name = "Dashboard";
+			sourceTree = "<group>";
+		};
+		BF41B1DD53B63941B5537FCD /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				D5FC02B1E69FE8064708B5D9 /* Components */,
+				BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */,
+				202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */,
+				7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */,
+			);
+			name = "Onboarding";
+			sourceTree = "<group>";
+		};
+		D5FC02B1E69FE8064708B5D9 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F7DC5F69C1C7F8F638637554 /* OnboardingIllustrationView.swift */,
+				1D6541346F1B6281F607D8A2 /* OnboardingPageView.swift */,
+			);
+			name = "Components";
+			sourceTree = "<group>";
+		};
+		E186580DF58F688354FC3AEB /* Welcome */ = {
+			isa = PBXGroup;
+			children = (
+				4718DEDCA1CEE4EBC80193E5 /* Components */,
+				1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */,
+				5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */,
+			);
+			name = "Welcome";
+			sourceTree = "<group>";
+		};
+		4718DEDCA1CEE4EBC80193E5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */,
+			);
+			name = "Components";
+			sourceTree = "<group>";
+		};
+		F44DE80B607D5679FEB5242D /* MoneyverseTests */ = {
+			isa = PBXGroup;
+			children = (
+				D1269B58752438482568AB3F /* AppCoordinatorTests.swift */,
+				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
+				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
+				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
+			);
+			name = "MoneyverseTests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C508420888EBFDE29437B2CE /* Moneyverse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32995943DE67267A65D32CA9 /* Build configuration list for PBXNativeTarget "Moneyverse" */;
+			buildPhases = (
+				3BE5C704148406E58FE0AB5F /* Sources */,
+				5B9773D84493B3D713DB9AC0 /* Frameworks */,
+				B681E6ECC54B86FE775FEC3C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Moneyverse;
+			productName = Moneyverse;
+			productReference = 106C86C298E024929F0315D8 /* Moneyverse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		67F5D964FF6DA52B2AF075A7 /* MoneyverseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F722E0DC847BA009AE0DBB50 /* Build configuration list for PBXNativeTarget "MoneyverseTests" */;
+			buildPhases = (
+				55D9B58AFE1772E0CD9E8A43 /* Sources */,
+				C9A1CCE94DFE0B8F57FAA354 /* Frameworks */,
+				396666E28F8263A0397995D5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8C6CC8DB85E0E4FCFD7EC63E /* PBXTargetDependency */,
+			);
+			name = MoneyverseTests;
+			productName = MoneyverseTests;
+			productReference = 2B5AB7409F6ACA0654FEF75A /* MoneyverseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 12D04D787E90C9B967248BFD /* Build configuration list for PBXProject "Moneyverse" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			productRefGroup = 00C45FD35CB0F9C5F764F070 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C508420888EBFDE29437B2CE /* Moneyverse */,
+				67F5D964FF6DA52B2AF075A7 /* MoneyverseTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B681E6ECC54B86FE775FEC3C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396666E28F8263A0397995D5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3BE5C704148406E58FE0AB5F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A726AE9EF58450F9738134D /* AppCoordinator.swift in Sources */,
+				ACBF03CC1D43DEEDC5BC28AA /* AppDependencies.swift in Sources */,
+				F81EC36002A58976EB758149 /* AppState.swift in Sources */,
+				6D8333FF4F8A068DC3CC73DA /* MoneyverseApp.swift in Sources */,
+				7F8EA8FF10DE211277E5DA18 /* AppRoute.swift in Sources */,
+				127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */,
+				E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */,
+				0824892E422EDCB651E40EA9 /* AppStorageManager.swift in Sources */,
+				9F11E1D001E4C330DBB60C33 /* OnboardingStorage.swift in Sources */,
+				7CD4F7BB8FB2A7E96ACB2988 /* SessionManager.swift in Sources */,
+				E957901A1F64944544CA4A8D /* SessionStatus.swift in Sources */,
+				4AA9F8D0CB2B025B85D950B5 /* SimulationSession.swift in Sources */,
+				7FB31D11442BC705D1D2944B /* AppAnimations.swift in Sources */,
+				EFB1B02E4D5CAEC5534B8CD1 /* AppColors.swift in Sources */,
+				C4D7EDEA79FECD7903F5EB13 /* DisclaimerCard.swift in Sources */,
+				E4E9DE5F17F570EDCA4C9C8F /* OrbitalLogo.swift in Sources */,
+				2B70A46B4C3A213CB86038AB /* PrimaryButton.swift in Sources */,
+				72EAF9E3A8A83A939A2D3957 /* ProgressIndicator.swift in Sources */,
+				6085A432867E346C9AC3E843 /* SecondaryButton.swift in Sources */,
+				1BA6F1F5DA50CFD185C72AC6 /* AppTypography.swift in Sources */,
+				641442CBEE1CC96DF6D25264 /* DashboardPlaceholderView.swift in Sources */,
+				C1107998D52AE17B39A27A27 /* WorldPlaceholderView.swift in Sources */,
+				3B6093122175BC5AAE96FE38 /* OnboardingIllustrationView.swift in Sources */,
+				377E05D18FA9822FF2947ABD /* OnboardingPageView.swift in Sources */,
+				D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */,
+				A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */,
+				13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */,
+				344220F3AD6B1E7643353384 /* WelcomeOrbitalBackdrop.swift in Sources */,
+				AEFE2AE1DD19A04E76FC00AD /* WelcomeView.swift in Sources */,
+				213849D453314E1383199153 /* WelcomeViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55D9B58AFE1772E0CD9E8A43 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */,
+				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
+				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
+				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8C6CC8DB85E0E4FCFD7EC63E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C508420888EBFDE29437B2CE /* Moneyverse */;
+			targetProxy = F1981E74AB3786725C5F3BF1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		73BFC4993D558C2844970A56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3C5BC6FE1E438E679FB7F74F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CC982C4F58FE5F6D2B2680C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moneyverse.app;
+				PRODUCT_MODULE_NAME = moneyverse;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		06B6A15813AE62FDCFE74422 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moneyverse.app;
+				PRODUCT_MODULE_NAME = moneyverse;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A39F4EA2C585763103886C2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moneyverse.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Moneyverse.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Moneyverse";
+			};
+			name = Debug;
+		};
+		B570061E7D3C2C486722CCA4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moneyverse.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Moneyverse.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Moneyverse";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12D04D787E90C9B967248BFD /* Build configuration list for PBXProject "Moneyverse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73BFC4993D558C2844970A56 /* Debug */,
+				3C5BC6FE1E438E679FB7F74F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		32995943DE67267A65D32CA9 /* Build configuration list for PBXNativeTarget "Moneyverse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC982C4F58FE5F6D2B2680C2 /* Debug */,
+				06B6A15813AE62FDCFE74422 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F722E0DC847BA009AE0DBB50 /* Build configuration list for PBXNativeTarget "MoneyverseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A39F4EA2C585763103886C2C /* Debug */,
+				B570061E7D3C2C486722CCA4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}
