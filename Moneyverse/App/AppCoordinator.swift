@@ -21,6 +21,10 @@ public final class AppCoordinator {
         dependencies.onboardingStorage
     }
 
+    public var financialStore: FinancialSimulationStore {
+        dependencies.financialStore
+    }
+
     public init(dependencies: AppDependencies) {
         self.dependencies = dependencies
         self.appState = Self.resolveInitialState(from: dependencies.onboardingStorage)
@@ -66,7 +70,7 @@ public final class AppCoordinator {
 
     // MARK: - Navigation Coordination
 
-    /// Pushes a world route onto the dashboard `NavigationStack` and updates the active session stage.
+    /// Pushes a valid route onto the dashboard `NavigationStack` and updates the active session stage.
     @discardableResult
     public func openRoute(_ route: AppRoute) -> Bool {
         guard appState == .dashboard else { return false }
@@ -94,31 +98,35 @@ public final class AppCoordinator {
 
     // MARK: - Session & Application Lifecycle
 
-    /// Starts a fresh simulation session and clears any pushed world routes.
+    /// Starts a fresh simulation session, resets the financial profile to initial state,
+    /// and clears any pushed world routes.
     public func restartSimulation() {
         dependencies.navigationManager.reset()
         dependencies.sessionManager.restartSession()
+        dependencies.financialStore.resetProfile()
         if dependencies.onboardingStorage.hasCompletedOnboarding {
             appState = .dashboard
         }
     }
 
-    /// Resets the current simulation session without deleting onboarding completion
-    /// or unrelated application preferences.
+    /// Resets the current simulation session and financial profile without deleting
+    /// onboarding completion or unrelated application preferences.
     public func resetSimulation(destination: AppState? = nil) {
         dependencies.navigationManager.reset()
         dependencies.sessionManager.resetSession()
+        dependencies.financialStore.resetProfile()
 
         if let destination {
             appState = destination
         }
     }
 
-    /// Explicitly resets all onboarding progress, session state, and navigation stack,
-    /// returning the user to the initial Welcome experience.
+    /// Explicitly resets all onboarding progress, session state, financial profile,
+    /// and navigation stack, returning the user to the initial Welcome experience.
     public func performFullApplicationReset() {
         dependencies.navigationManager.reset()
         dependencies.sessionManager.resetSession()
+        dependencies.financialStore.resetProfile()
         dependencies.onboardingStorage.resetOnboarding()
         appState = .welcome
     }

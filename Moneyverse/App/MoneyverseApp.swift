@@ -52,7 +52,7 @@ struct RootCoordinatorView: View {
 
             case .dashboard:
                 NavigationStack(path: Bindable(coordinator.navigationManager).routes) {
-                    DashboardPlaceholderView(coordinator: coordinator)
+                    DashboardView(coordinator: coordinator)
                         .navigationDestination(for: AppRoute.self) { route in
                             NavigationDestinationView(route: route, coordinator: coordinator)
                         }

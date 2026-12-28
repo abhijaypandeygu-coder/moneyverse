@@ -21,11 +21,37 @@ public struct NavigationDestinationView: View {
                 coordinator.returnToDashboard()
             }
 
+        case .financialProfile:
+            FinancialProfileView(store: coordinator.financialStore)
+
+        case .insights:
+            InsightsView(
+                insights: coordinator.financialStore.profile.insights,
+                stability: coordinator.financialStore.stability
+            )
+
+        case .settings:
+            SettingsView(coordinator: coordinator)
+
+        case .goals:
+            GoalsListView(
+                goals: coordinator.financialStore.profile.goals,
+                milestones: coordinator.financialStore.profile.milestones
+            ) { goal in
+                coordinator.openRoute(.goalDetail(goal.id))
+            }
+
+        case .goalDetail(let goalID):
+            let matchedGoal = coordinator.financialStore.profile.goals.first { $0.id == goalID }
+            GoalDetailView(goal: matchedGoal) { world in
+                coordinator.openRoute(world.route)
+            }
+
         case .designSystemPreview:
             DesignSystemPreviewView(appearanceManager: coordinator.dependencies.appearanceManager)
 
         case .dashboard:
-            DashboardPlaceholderView(coordinator: coordinator)
+            DashboardView(coordinator: coordinator)
 
         case .welcome, .onboarding:
             EmptyView()

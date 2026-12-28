@@ -11,19 +11,22 @@ public final class AppDependencies {
     public let sessionManager: SessionManager
     public let navigationManager: NavigationManager
     public let appearanceManager: AppearanceManager
+    public let financialStore: FinancialSimulationStore
 
     public init(
         storageManager: AppStorageManager,
         onboardingStorage: OnboardingStorage,
         sessionManager: SessionManager,
         navigationManager: NavigationManager,
-        appearanceManager: AppearanceManager? = nil
+        appearanceManager: AppearanceManager? = nil,
+        financialStore: FinancialSimulationStore? = nil
     ) {
         self.storageManager = storageManager
         self.onboardingStorage = onboardingStorage
         self.sessionManager = sessionManager
         self.navigationManager = navigationManager
         self.appearanceManager = appearanceManager ?? AppearanceManager(storage: storageManager)
+        self.financialStore = financialStore ?? FinancialSimulationStore()
     }
 
     public static func makeDefault(userDefaults: UserDefaults = .standard) -> AppDependencies {
@@ -32,13 +35,17 @@ public final class AppDependencies {
         let sessionManager = SessionManager()
         let navigationManager = NavigationManager()
         let appearanceManager = AppearanceManager(storage: storageManager)
+        let financialStore = FinancialSimulationStore(
+            persistence: UserDefaultsFinancialProfilePersistence(userDefaults: userDefaults)
+        )
 
         return AppDependencies(
             storageManager: storageManager,
             onboardingStorage: onboardingStorage,
             sessionManager: sessionManager,
             navigationManager: navigationManager,
-            appearanceManager: appearanceManager
+            appearanceManager: appearanceManager,
+            financialStore: financialStore
         )
     }
 }
