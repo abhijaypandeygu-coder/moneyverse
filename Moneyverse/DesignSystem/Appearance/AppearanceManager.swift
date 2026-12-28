@@ -18,9 +18,10 @@ public final class AppearanceManager {
 
     private let storage: AppStorageManager
 
-    public init(storage: AppStorageManager = AppStorageManager()) {
-        self.storage = storage
-        if let raw = storage.string(forKey: Keys.selectedThemeMode),
+    public init(storage: AppStorageManager? = nil) {
+        let resolvedStorage = storage ?? AppStorageManager()
+        self.storage = resolvedStorage
+        if let raw = resolvedStorage.string(forKey: Keys.selectedThemeMode),
            let savedMode = ThemeMode(rawValue: raw) {
             self.themeMode = savedMode
         } else {
