@@ -181,6 +181,28 @@
 		D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */; };
 		A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */; };
 		13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */; };
+		4B3986C21CA20B6050BB754C /* ConsequenceRuleLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF6FFF9709BD82AD50B1151 /* ConsequenceRuleLibrary.swift */; };
+		51CE67DC9D7E66C9AFD0D0B1 /* Consequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A039C1B0DC1C5BE248C42FBC /* Consequence.swift */; };
+		58B6C497DC3D9C3EF62CC077 /* FutureComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512D127944DBE7596BC5DB9 /* FutureComparison.swift */; };
+		75CF3DF18D19991CA2118E66 /* ReflectionSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D5D724D1C532E1DD95C6D7 /* ReflectionSummary.swift */; };
+		72F8F9F41AEDC282747CD347 /* ReplaySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBBCBE9A3F2A09A016CC1922 /* ReplaySession.swift */; };
+		F8CB067AAB6418F821A306D9 /* Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE57FCBC1C46943384E2377 /* Timeline.swift */; };
+		430D38BAD111C9C03CC91C11 /* TimelineBranch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C70D6BD2BBBF6DA71FA7464 /* TimelineBranch.swift */; };
+		1BD4DC1C17963AB5BBD189FD /* ConsequenceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72126CFC249073377DC630F /* ConsequenceEngine.swift */; };
+		D3208FCE0294B29A4E25C5C2 /* FutureComparisonService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F84E014D648864B8829F1F /* FutureComparisonService.swift */; };
+		8127FFB74C7E51D2C8662896 /* ReflectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCCE387C905FA43F8EFE2955 /* ReflectionService.swift */; };
+		2D91DCBC7233CAB396559AA9 /* ReplayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E34A60690DA8EBDCEDBCBE8E /* ReplayService.swift */; };
+		35C06C8B6AE06A64D003DCA4 /* TimelineBranchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2749BB8E32C7539857A637A1 /* TimelineBranchService.swift */; };
+		1E4998FA798BFC36377C8DC1 /* TimelineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD1CCFFBB062A3B2434967EB /* TimelineService.swift */; };
+		C9A03EFA12684740DCF75B3B /* RippleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948F77294B240D40987FE2CE /* RippleViewModel.swift */; };
+		55BC8A828E0134C3E89F4E15 /* DecisionTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E03850146E9652ADFBED047B /* DecisionTimelineView.swift */; };
+		9081DFD1C215DF50B8943552 /* FutureComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F089F8C309B5DCC67B1C5AC5 /* FutureComparisonView.swift */; };
+		020B6B78DAB5A78AD61D3AE9 /* ReflectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B4BDBC250B863C2C32A5C8 /* ReflectionView.swift */; };
+		14C871B97591E91B9E349875 /* ReplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF3436CCFEC0B9DB8DB137D /* ReplayView.swift */; };
+		D39767A615C6C360D499F1FD /* RippleCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113D010DD2F30F816C6E2116 /* RippleCompletionView.swift */; };
+		F2A9135E19E197131BCF7345 /* RippleIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7C2FE650734A470DE6E494 /* RippleIntroductionView.swift */; };
+		D3B2FA57696948E214366296 /* RippleVisualizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92AC7DE8B4B345A30DD4031 /* RippleVisualizationView.swift */; };
+		73BF51F7635C18E723B9F0A5 /* RippleWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF63246100310780E81280C /* RippleWorldView.swift */; };
 		5B6769722AC6DA85FF68A717 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA1EB0723D2A4C505E64731 /* SettingsView.swift */; };
 		DE1035CD9999F0B796DD3DB9 /* SurviveEventData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */; };
 		71E87C77BA3FE8D4BC78D9EF /* SurviveScenarioData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */; };
@@ -235,6 +257,7 @@
 		612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDF521A14622424AAD4595 /* GrowTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
+		A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
 		1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */; };
 /* End PBXBuildFile section */
@@ -426,6 +449,28 @@
 		BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPage.swift"; path = "Moneyverse/Features/Onboarding/OnboardingPage.swift"; sourceTree = "<group>"; };
 		202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "Moneyverse/Features/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
 		7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingViewModel.swift"; path = "Moneyverse/Features/Onboarding/OnboardingViewModel.swift"; sourceTree = "<group>"; };
+		CAF6FFF9709BD82AD50B1151 /* ConsequenceRuleLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConsequenceRuleLibrary.swift"; path = "Moneyverse/Features/Ripple/Data/ConsequenceRuleLibrary.swift"; sourceTree = "<group>"; };
+		A039C1B0DC1C5BE248C42FBC /* Consequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Consequence.swift"; path = "Moneyverse/Features/Ripple/Models/Consequence.swift"; sourceTree = "<group>"; };
+		1512D127944DBE7596BC5DB9 /* FutureComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FutureComparison.swift"; path = "Moneyverse/Features/Ripple/Models/FutureComparison.swift"; sourceTree = "<group>"; };
+		77D5D724D1C532E1DD95C6D7 /* ReflectionSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReflectionSummary.swift"; path = "Moneyverse/Features/Ripple/Models/ReflectionSummary.swift"; sourceTree = "<group>"; };
+		CBBCBE9A3F2A09A016CC1922 /* ReplaySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReplaySession.swift"; path = "Moneyverse/Features/Ripple/Models/ReplaySession.swift"; sourceTree = "<group>"; };
+		CCE57FCBC1C46943384E2377 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Timeline.swift"; path = "Moneyverse/Features/Ripple/Models/Timeline.swift"; sourceTree = "<group>"; };
+		1C70D6BD2BBBF6DA71FA7464 /* TimelineBranch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TimelineBranch.swift"; path = "Moneyverse/Features/Ripple/Models/TimelineBranch.swift"; sourceTree = "<group>"; };
+		C72126CFC249073377DC630F /* ConsequenceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConsequenceEngine.swift"; path = "Moneyverse/Features/Ripple/Services/ConsequenceEngine.swift"; sourceTree = "<group>"; };
+		A9F84E014D648864B8829F1F /* FutureComparisonService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FutureComparisonService.swift"; path = "Moneyverse/Features/Ripple/Services/FutureComparisonService.swift"; sourceTree = "<group>"; };
+		DCCE387C905FA43F8EFE2955 /* ReflectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReflectionService.swift"; path = "Moneyverse/Features/Ripple/Services/ReflectionService.swift"; sourceTree = "<group>"; };
+		E34A60690DA8EBDCEDBCBE8E /* ReplayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReplayService.swift"; path = "Moneyverse/Features/Ripple/Services/ReplayService.swift"; sourceTree = "<group>"; };
+		2749BB8E32C7539857A637A1 /* TimelineBranchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TimelineBranchService.swift"; path = "Moneyverse/Features/Ripple/Services/TimelineBranchService.swift"; sourceTree = "<group>"; };
+		DD1CCFFBB062A3B2434967EB /* TimelineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TimelineService.swift"; path = "Moneyverse/Features/Ripple/Services/TimelineService.swift"; sourceTree = "<group>"; };
+		948F77294B240D40987FE2CE /* RippleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleViewModel.swift"; path = "Moneyverse/Features/Ripple/ViewModels/RippleViewModel.swift"; sourceTree = "<group>"; };
+		E03850146E9652ADFBED047B /* DecisionTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionTimelineView.swift"; path = "Moneyverse/Features/Ripple/Views/DecisionTimelineView.swift"; sourceTree = "<group>"; };
+		F089F8C309B5DCC67B1C5AC5 /* FutureComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FutureComparisonView.swift"; path = "Moneyverse/Features/Ripple/Views/FutureComparisonView.swift"; sourceTree = "<group>"; };
+		36B4BDBC250B863C2C32A5C8 /* ReflectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReflectionView.swift"; path = "Moneyverse/Features/Ripple/Views/ReflectionView.swift"; sourceTree = "<group>"; };
+		BDF3436CCFEC0B9DB8DB137D /* ReplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReplayView.swift"; path = "Moneyverse/Features/Ripple/Views/ReplayView.swift"; sourceTree = "<group>"; };
+		113D010DD2F30F816C6E2116 /* RippleCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleCompletionView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleCompletionView.swift"; sourceTree = "<group>"; };
+		FA7C2FE650734A470DE6E494 /* RippleIntroductionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleIntroductionView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleIntroductionView.swift"; sourceTree = "<group>"; };
+		B92AC7DE8B4B345A30DD4031 /* RippleVisualizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleVisualizationView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleVisualizationView.swift"; sourceTree = "<group>"; };
+		3FF63246100310780E81280C /* RippleWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleWorldView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleWorldView.swift"; sourceTree = "<group>"; };
 		0DA1EB0723D2A4C505E64731 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "Moneyverse/Features/Settings/SettingsView.swift"; sourceTree = "<group>"; };
 		6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveEventData.swift"; path = "Moneyverse/Features/Survive/Data/SurviveEventData.swift"; sourceTree = "<group>"; };
 		9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveScenarioData.swift"; path = "Moneyverse/Features/Survive/Data/SurviveScenarioData.swift"; sourceTree = "<group>"; };
@@ -480,6 +525,7 @@
 		1FBDF521A14622424AAD4595 /* GrowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowTests.swift"; path = "Moneyverse/MoneyverseTests/GrowTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
+		7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleTests.swift"; path = "Moneyverse/MoneyverseTests/RippleTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
 		523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveTests.swift"; path = "Moneyverse/MoneyverseTests/SurviveTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -832,6 +878,7 @@
 				60A655228E35C938F23DE7DA /* Grow */,
 				2AF8A39E7E58B46B8E20A578 /* Insights */,
 				BF41B1DD53B63941B5537FCD /* Onboarding */,
+				27EC5EC3FF74C3B34D89F863 /* Ripple */,
 				CF776DD30828E17B8FCC80BB /* Settings */,
 				6C3E9F718D367BA2CA9D7A75 /* Survive */,
 				E186580DF58F688354FC3AEB /* Welcome */,
@@ -1090,6 +1137,75 @@
 			name = "Components";
 			sourceTree = "<group>";
 		};
+		27EC5EC3FF74C3B34D89F863 /* Ripple */ = {
+			isa = PBXGroup;
+			children = (
+				98F35EEDA979D18F7A2576AE /* Data */,
+				7AFF855040B3CEDA61B9410B /* Models */,
+				F4FF9708BBD9C4828B60652A /* Services */,
+				5407F8CB40BD40ED13FF5CC5 /* ViewModels */,
+				7C9C64D5108625AE4A223A3E /* Views */,
+			);
+			name = "Ripple";
+			sourceTree = "<group>";
+		};
+		98F35EEDA979D18F7A2576AE /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				CAF6FFF9709BD82AD50B1151 /* ConsequenceRuleLibrary.swift */,
+			);
+			name = "Data";
+			sourceTree = "<group>";
+		};
+		7AFF855040B3CEDA61B9410B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A039C1B0DC1C5BE248C42FBC /* Consequence.swift */,
+				1512D127944DBE7596BC5DB9 /* FutureComparison.swift */,
+				77D5D724D1C532E1DD95C6D7 /* ReflectionSummary.swift */,
+				CBBCBE9A3F2A09A016CC1922 /* ReplaySession.swift */,
+				CCE57FCBC1C46943384E2377 /* Timeline.swift */,
+				1C70D6BD2BBBF6DA71FA7464 /* TimelineBranch.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		F4FF9708BBD9C4828B60652A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C72126CFC249073377DC630F /* ConsequenceEngine.swift */,
+				A9F84E014D648864B8829F1F /* FutureComparisonService.swift */,
+				DCCE387C905FA43F8EFE2955 /* ReflectionService.swift */,
+				E34A60690DA8EBDCEDBCBE8E /* ReplayService.swift */,
+				2749BB8E32C7539857A637A1 /* TimelineBranchService.swift */,
+				DD1CCFFBB062A3B2434967EB /* TimelineService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		5407F8CB40BD40ED13FF5CC5 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				948F77294B240D40987FE2CE /* RippleViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		7C9C64D5108625AE4A223A3E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E03850146E9652ADFBED047B /* DecisionTimelineView.swift */,
+				F089F8C309B5DCC67B1C5AC5 /* FutureComparisonView.swift */,
+				36B4BDBC250B863C2C32A5C8 /* ReflectionView.swift */,
+				BDF3436CCFEC0B9DB8DB137D /* ReplayView.swift */,
+				113D010DD2F30F816C6E2116 /* RippleCompletionView.swift */,
+				FA7C2FE650734A470DE6E494 /* RippleIntroductionView.swift */,
+				B92AC7DE8B4B345A30DD4031 /* RippleVisualizationView.swift */,
+				3FF63246100310780E81280C /* RippleWorldView.swift */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
 		CF776DD30828E17B8FCC80BB /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -1217,6 +1333,7 @@
 				1FBDF521A14622424AAD4595 /* GrowTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
+				7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
 				523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */,
 			);
@@ -1499,6 +1616,28 @@
 				D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */,
 				A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */,
 				13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */,
+				4B3986C21CA20B6050BB754C /* ConsequenceRuleLibrary.swift in Sources */,
+				51CE67DC9D7E66C9AFD0D0B1 /* Consequence.swift in Sources */,
+				58B6C497DC3D9C3EF62CC077 /* FutureComparison.swift in Sources */,
+				75CF3DF18D19991CA2118E66 /* ReflectionSummary.swift in Sources */,
+				72F8F9F41AEDC282747CD347 /* ReplaySession.swift in Sources */,
+				F8CB067AAB6418F821A306D9 /* Timeline.swift in Sources */,
+				430D38BAD111C9C03CC91C11 /* TimelineBranch.swift in Sources */,
+				1BD4DC1C17963AB5BBD189FD /* ConsequenceEngine.swift in Sources */,
+				D3208FCE0294B29A4E25C5C2 /* FutureComparisonService.swift in Sources */,
+				8127FFB74C7E51D2C8662896 /* ReflectionService.swift in Sources */,
+				2D91DCBC7233CAB396559AA9 /* ReplayService.swift in Sources */,
+				35C06C8B6AE06A64D003DCA4 /* TimelineBranchService.swift in Sources */,
+				1E4998FA798BFC36377C8DC1 /* TimelineService.swift in Sources */,
+				C9A03EFA12684740DCF75B3B /* RippleViewModel.swift in Sources */,
+				55BC8A828E0134C3E89F4E15 /* DecisionTimelineView.swift in Sources */,
+				9081DFD1C215DF50B8943552 /* FutureComparisonView.swift in Sources */,
+				020B6B78DAB5A78AD61D3AE9 /* ReflectionView.swift in Sources */,
+				14C871B97591E91B9E349875 /* ReplayView.swift in Sources */,
+				D39767A615C6C360D499F1FD /* RippleCompletionView.swift in Sources */,
+				F2A9135E19E197131BCF7345 /* RippleIntroductionView.swift in Sources */,
+				D3B2FA57696948E214366296 /* RippleVisualizationView.swift in Sources */,
+				73BF51F7635C18E723B9F0A5 /* RippleWorldView.swift in Sources */,
 				5B6769722AC6DA85FF68A717 /* SettingsView.swift in Sources */,
 				DE1035CD9999F0B796DD3DB9 /* SurviveEventData.swift in Sources */,
 				71E87C77BA3FE8D4BC78D9EF /* SurviveScenarioData.swift in Sources */,
@@ -1560,6 +1699,7 @@
 				612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
+				A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
 				1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */,
 			);

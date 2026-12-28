@@ -26,9 +26,7 @@ public struct NavigationDestinationView: View {
             GrowWorldView(coordinator: coordinator)
 
         case .worldRipple:
-            WorldPlaceholderView(route: route) {
-                coordinator.returnToDashboard()
-            }
+            RippleWorldView(coordinator: coordinator)
 
         case .financialProfile:
             FinancialProfileView(store: coordinator.financialStore)
