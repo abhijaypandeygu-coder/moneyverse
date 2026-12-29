@@ -66,6 +66,9 @@ public struct NavigationDestinationView: View {
         case .finalReport:
             FinalReportView(coordinator: coordinator)
 
+        case .personalBudget:
+            PersonalBudgetView(coordinator: coordinator)
+
         case .designSystemPreview:
             DesignSystemPreviewView(appearanceManager: coordinator.dependencies.appearanceManager)
 

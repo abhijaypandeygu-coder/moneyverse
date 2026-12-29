@@ -22,6 +22,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
     case performance
     case scenarioHub
     case finalReport
+    case personalBudget
     case designSystemPreview
 
     public var id: String {
@@ -42,6 +43,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .performance: return "performance"
         case .scenarioHub: return "scenarioHub"
         case .finalReport: return "finalReport"
+        case .personalBudget: return "personalBudget"
         case .designSystemPreview: return "designSystemPreview"
         }
     }
@@ -51,7 +53,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         switch self {
         case .worldSurvive, .worldDetect, .worldGrow, .worldRipple:
             return true
-        case .welcome, .onboarding, .dashboard, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .scenarioHub, .finalReport, .designSystemPreview:
+        case .welcome, .onboarding, .dashboard, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .scenarioHub, .finalReport, .personalBudget, .designSystemPreview:
             return false
         }
     }
@@ -62,7 +64,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .welcome, .onboarding, .dashboard:
             return false
         case .worldSurvive, .worldDetect, .worldGrow, .worldRipple,
-             .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .scenarioHub, .finalReport, .designSystemPreview:
+             .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .scenarioHub, .finalReport, .personalBudget, .designSystemPreview:
             return true
         }
     }
@@ -85,6 +87,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .performance: return "PERFORMANCE"
         case .scenarioHub: return "STORIES"
         case .finalReport: return "FINAL REPORT"
+        case .personalBudget: return "MY BUDGET"
         case .designSystemPreview: return "Design System Lab"
         }
     }
@@ -107,6 +110,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .performance: return "Stability, awareness, planning scores, achievements, and final evaluation."
         case .scenarioHub: return "Interactive branching stories and character-driven simulations."
         case .finalReport: return "Final balance reconciliation, decision summary, alternative outcomes, and reflection."
+        case .personalBudget: return "Add your own monthly budget and track your personal expenses locally."
         case .designSystemPreview: return "Inspect colors, typography, components, motion, and themes."
         }
     }
@@ -129,6 +133,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .performance: return "chart.bar.doc.horizontal.fill"
         case .scenarioHub: return "text.book.closed.fill"
         case .finalReport: return "doc.richtext.fill"
+        case .personalBudget: return "wallet.pass.fill"
         case .designSystemPreview: return "paintpalette"
         }
     }
@@ -141,7 +146,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .worldDetect: return .worldDetect
         case .worldGrow: return .worldGrow
         case .worldRipple: return .worldRipple
-        case .welcome, .onboarding, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .scenarioHub, .finalReport, .designSystemPreview:
+        case .welcome, .onboarding, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .scenarioHub, .finalReport, .personalBudget, .designSystemPreview:
             return nil
         }
     }

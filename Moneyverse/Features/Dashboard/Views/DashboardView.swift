@@ -101,6 +101,14 @@ public struct DashboardView: View {
                         soundManager.play(.confirm)
                         viewModel.openFinalReport()
                     }
+
+                    WorldNavigationCard(
+                        route: .personalBudget,
+                        statusText: "Add Your Own Budget & Expenses"
+                    ) {
+                        soundManager.play(.confirm)
+                        viewModel.openPersonalBudget()
+                    }
                 }
                 .moneyverseAppear(delay: 0.21)
 

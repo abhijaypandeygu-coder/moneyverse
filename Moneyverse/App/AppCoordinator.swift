@@ -193,6 +193,7 @@ public final class AppCoordinator {
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
         FinalReportPersistenceService().clearAll()
+        PersonalBudgetStorage().clear()
         if dependencies.onboardingStorage.hasCompletedOnboarding {
             appState = .dashboard
         }
@@ -212,6 +213,7 @@ public final class AppCoordinator {
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
         FinalReportPersistenceService().clearAll()
+        PersonalBudgetStorage().clear()
 
         if let destination {
             appState = destination
@@ -232,6 +234,7 @@ public final class AppCoordinator {
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
         FinalReportPersistenceService().clearAll()
+        PersonalBudgetStorage().clear()
         localIdentityStorage.clear()
         localIdentity = nil
         dependencies.onboardingStorage.resetOnboarding()
