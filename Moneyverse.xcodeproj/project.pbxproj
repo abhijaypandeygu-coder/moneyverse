@@ -299,6 +299,10 @@
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E46E650D23925DB3DCE383A /* PerformanceTests.swift */; };
+		C2F4904B75A3324D6C6A8F4E /* DecisionAndInvariantReliabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B53FCC6AF3293C19B82958B /* DecisionAndInvariantReliabilityTests.swift */; };
+		8BBF37F801A922F11332E6FE /* FinancialInvariantAssertions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3C64AC50F773F288C3AAF7 /* FinancialInvariantAssertions.swift */; };
+		316EB47B22D3E2C7EB549911 /* GrowthReferenceValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB87A2017511F3E81C5778E8 /* GrowthReferenceValidationTests.swift */; };
+		782943B9C70B88B8F48B3847 /* RippleDeterminismAndEndToEndTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9C4016CA2DDBDC9CAC54C73 /* RippleDeterminismAndEndToEndTests.swift */; };
 		A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */; };
 		B40275B67D10A16787350E46 /* ScenarioEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C145239C92809D9175A52BD7 /* ScenarioEngineTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
@@ -610,6 +614,10 @@
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		6E46E650D23925DB3DCE383A /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceTests.swift"; path = "Moneyverse/MoneyverseTests/PerformanceTests.swift"; sourceTree = "<group>"; };
+		7B53FCC6AF3293C19B82958B /* DecisionAndInvariantReliabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DecisionAndInvariantReliabilityTests.swift"; path = "Moneyverse/MoneyverseTests/QA/DecisionAndInvariantReliabilityTests.swift"; sourceTree = "<group>"; };
+		6A3C64AC50F773F288C3AAF7 /* FinancialInvariantAssertions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialInvariantAssertions.swift"; path = "Moneyverse/MoneyverseTests/QA/FinancialInvariantAssertions.swift"; sourceTree = "<group>"; };
+		BB87A2017511F3E81C5778E8 /* GrowthReferenceValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowthReferenceValidationTests.swift"; path = "Moneyverse/MoneyverseTests/QA/GrowthReferenceValidationTests.swift"; sourceTree = "<group>"; };
+		E9C4016CA2DDBDC9CAC54C73 /* RippleDeterminismAndEndToEndTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleDeterminismAndEndToEndTests.swift"; path = "Moneyverse/MoneyverseTests/QA/RippleDeterminismAndEndToEndTests.swift"; sourceTree = "<group>"; };
 		7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleTests.swift"; path = "Moneyverse/MoneyverseTests/RippleTests.swift"; sourceTree = "<group>"; };
 		C145239C92809D9175A52BD7 /* ScenarioEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioEngineTests.swift"; path = "Moneyverse/MoneyverseTests/ScenarioEngineTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
@@ -1685,12 +1693,24 @@
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				6E46E650D23925DB3DCE383A /* PerformanceTests.swift */,
+				2D9533BC59E3F93920F4888B /* QA */,
 				7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */,
 				C145239C92809D9175A52BD7 /* ScenarioEngineTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
 				523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */,
 			);
 			name = "MoneyverseTests";
+			sourceTree = "<group>";
+		};
+		2D9533BC59E3F93920F4888B /* QA */ = {
+			isa = PBXGroup;
+			children = (
+				7B53FCC6AF3293C19B82958B /* DecisionAndInvariantReliabilityTests.swift */,
+				6A3C64AC50F773F288C3AAF7 /* FinancialInvariantAssertions.swift */,
+				BB87A2017511F3E81C5778E8 /* GrowthReferenceValidationTests.swift */,
+				E9C4016CA2DDBDC9CAC54C73 /* RippleDeterminismAndEndToEndTests.swift */,
+			);
+			name = "QA";
 			sourceTree = "<group>";
 		};
 		F8FF79F5D15B1E3BF5192686 /* Services */ = {
@@ -2094,6 +2114,10 @@
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */,
+				C2F4904B75A3324D6C6A8F4E /* DecisionAndInvariantReliabilityTests.swift in Sources */,
+				8BBF37F801A922F11332E6FE /* FinancialInvariantAssertions.swift in Sources */,
+				316EB47B22D3E2C7EB549911 /* GrowthReferenceValidationTests.swift in Sources */,
+				782943B9C70B88B8F48B3847 /* RippleDeterminismAndEndToEndTests.swift in Sources */,
 				A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */,
 				B40275B67D10A16787350E46 /* ScenarioEngineTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
