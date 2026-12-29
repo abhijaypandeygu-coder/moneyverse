@@ -128,7 +128,9 @@ final class RippleDeterminismAndEndToEndTests: XCTestCase {
 
         // 7. Reset simulation only -> preserves unrelated preferences & onboarding.
         let resetOutcome = try await resetService.performSimulationReset {
-            branchService.clearAllBranches()
+            await MainActor.run {
+                branchService.clearAllBranches()
+            }
         }
         XCTAssertTrue(resetOutcome.succeeded)
         XCTAssertTrue(resetOutcome.preservedCategories.contains(.appPreferences))
