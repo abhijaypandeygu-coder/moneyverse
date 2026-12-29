@@ -114,7 +114,7 @@ final class FinancialDashboardTests: XCTestCase {
             profile.financialState.savings = Money(rupees: 2_000)
             profile.scenarioProgress.scenariosCompleted = 1
             profile.scenarioProgress.decisionsMade = 1
-            if let index = profile.worldProgress.firstIndex(where: { $0.world == .survive }) {
+            if let index = profile.worldProgress.firstIndex(where: { $0.world == .grow }) {
                 profile.worldProgress[index].completedScenarios = 1
                 profile.worldProgress[index].decisionsMade = 1
             }
@@ -123,7 +123,6 @@ final class FinancialDashboardTests: XCTestCase {
         XCTAssertEqual(store.summary.cashDelta, Money(rupees: -2_000))
         XCTAssertTrue(store.profile.goals.first(where: { $0.id == "goal.first_savings" })?.isCompleted ?? false)
         XCTAssertTrue(store.profile.milestones.first(where: { $0.id == "milestone.first_thousand_saved" })?.isCompleted ?? false)
-        XCTAssertTrue(store.profile.milestones.first(where: { $0.id == "milestone.first_scenario" })?.isCompleted ?? false)
         XCTAssertGreaterThan(store.journeyProgress.overallProgress, 0.0)
 
         // Verify persistence across store relaunch

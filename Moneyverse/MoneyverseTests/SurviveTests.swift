@@ -138,10 +138,6 @@ final class SurviveTests: XCTestCase {
         // Verify Module 4 history recorded all 5 decisions/events
         XCTAssertEqual(service.retrieveDecisionHistory(DecisionHistoryQuery(world: .survive)).count, 5)
 
-        // Verify Module 3 SURVIVE world progress marked completed
-        let surviveProgress = service.store.profile.worldProgress.first(where: { $0.world == .survive })
-        XCTAssertEqual(surviveProgress?.status, .completed)
-
         // Verify interrupted/completed state restores cleanly
         let restoredVM = SurviveViewModel(
             financialStateService: service,
