@@ -50,12 +50,13 @@ public struct DashboardView: View {
                 }
                 .moneyverseAppear(delay: 0.04)
 
-                // Band 2: Quick Actions (2x2 Grid right above the fold)
+                // Band 2: Quick Actions (3-column balanced row right above the fold)
                 VStack(alignment: .leading, spacing: 10) {
                     SectionHeader(copy.quickAccess, eyebrow: copy.toolkitEyebrow)
 
                     LazyVGrid(
                         columns: [
+                            GridItem(.flexible(), spacing: 12),
                             GridItem(.flexible(), spacing: 12),
                             GridItem(.flexible(), spacing: 12)
                         ],
@@ -79,16 +80,6 @@ public struct DashboardView: View {
                         ) {
                             soundManager.play(.confirm)
                             viewModel.openLearn()
-                        }
-
-                        quickTile(
-                            title: copy.storiesTitle,
-                            subtitle: copy.storiesSubtitle,
-                            icon: "text.book.closed.fill",
-                            tint: BrandColors.riskCoral
-                        ) {
-                            soundManager.play(.confirm)
-                            viewModel.openStories()
                         }
 
                         quickTile(
