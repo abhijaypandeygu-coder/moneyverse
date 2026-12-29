@@ -5,6 +5,7 @@ public struct RippleVisualizationView: View {
     @Bindable var viewModel: RippleViewModel
     private let onCompare: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var pulse = false
 
     public init(viewModel: RippleViewModel, onCompare: @escaping () -> Void) {
         self.viewModel = viewModel
@@ -16,37 +17,110 @@ public struct RippleVisualizationView: View {
             SectionHeader("Ripple Branch Visualization", eyebrow: "One Origin • Divergent Futures")
 
             ZStack {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(BrandColors.navy)
-                    .frame(height: 240)
-
-                RippleEffectView(
-                    trigger: viewModel.rippleTriggerCount,
-                    style: .gold,
-                    ringCount: 4,
-                    maxDiameter: 210
-                )
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [BrandColors.navy, BrandColors.navyElevated],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .stroke(BrandColors.gold.opacity(0.28), lineWidth: 1)
+                    )
 
                 VStack(spacing: 18) {
                     Text("ORIGIN DECISION")
                         .moneyverseTypography(.metadataLabel)
                         .foregroundStyle(BrandColors.gold)
 
-                    HStack(spacing: 28) {
-                        branchNode(
-                            label: "Actual Path",
-                            color: BrandColors.gold,
-                            subtitle: viewModel.activeComparison?.primaryOutcome.netWorth.formatted() ?? "Baseline"
+                    // Branching vector diagram with zero text overlap
+                    ZStack {
+                        // Curved connecting branch paths
+                        Path { path in
+                            path.move(to: CGPoint(x: 150, y: 12))
+                            path.addCurve(
+                                to: CGPoint(x: 68, y: 98),
+                                control1: CGPoint(x: 150, y: 58),
+                                control2: CGPoint(x: 68, y: 48)
+                            )
+                            path.move(to: CGPoint(x: 150, y: 12))
+                            path.addCurve(
+                                to: CGPoint(x: 232, y: 98),
+                                control1: CGPoint(x: 150, y: 58),
+                                control2: CGPoint(x: 232, y: 48)
+                            )
+                        }
+                        .stroke(
+                            LinearGradient(colors: [BrandColors.gold, BrandColors.positiveGreen], startPoint: .top, endPoint: .bottom),
+                            style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [6, 5])
                         )
+                        .frame(width: 300, height: 112)
 
-                        branchNode(
-                            label: "Alternative",
-                            color: BrandColors.positiveGreen,
-                            subtitle: viewModel.selectedBranch?.resultingSnapshot.netWorth.formatted() ?? "Create Branch"
+                        // Origin glowing ripple node (top center)
+                        ZStack {
+                            Circle()
+                                .stroke(BrandColors.gold.opacity(pulse ? 0.12 : 0.45), lineWidth: 2)
+                                .frame(width: pulse ? 54 : 28, height: pulse ? 54 : 28)
+                            Circle()
+                                .fill(BrandColors.gold)
+                                .frame(width: 14, height: 14)
+                                .shadow(color: BrandColors.gold.opacity(0.8), radius: 8)
+                        }
+                        .offset(y: -44)
+
+                        // Divergent outcome nodes (bottom left & right)
+                        HStack(spacing: 84) {
+                            branchNode(
+                                label: "Actual Path",
+                                color: BrandColors.gold,
+                                subtitle: viewModel.activeComparison?.primaryOutcome.netWorth.formatted() ?? "Not Set"
+                            )
+
+                            branchNode(
+                                label: "Alternative",
+                                color: BrandColors.positiveGreen,
+                                subtitle: viewModel.selectedBranch?.resultingSnapshot.netWorth.formatted() ?? "—"
+                            )
+                        }
+                        .offset(y: 44)
+                    }
+                    .frame(height: 150)
+
+                    if let comp = viewModel.activeComparison {
+                        StatusBadge(
+                            "Difference: \(comp.netWorthDifference.formatted(showSign: true))",
+                            systemImage: "arrow.left.arrow.right",
+                            tone: comp.netWorthDifference.isNegative ? .negative : .positive
                         )
+                    } else {
+                        Button {
+                            viewModel.runGuidedExampleBranch()
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "sparkles")
+                                Text("Run ₹1,500 Guided What-If")
+                                    .font(.subheadline.weight(.bold))
+                            }
+                            .foregroundStyle(BrandColors.navy)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 12)
+                            .background(BrandColors.gold)
+                            .clipShape(Capsule())
+                        }
+                        .buttonStyle(PressFeedbackButtonStyle())
                     }
                 }
-                .padding(20)
+                .padding(.vertical, 24)
+                .padding(.horizontal, 20)
+            }
+            .frame(minHeight: 280)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 2.0).repeatForever(autoreverses: true)) {
+                    pulse = true
+                }
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Ripple branching timeline visualization")
