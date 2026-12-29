@@ -152,7 +152,6 @@ final class RippleTests: XCTestCase {
         )
 
         vm.goToStep(.completion)
-        let rippleProgress = financialService.store.profile.worldProgress.first(where: { $0.world == .ripple })
-        XCTAssertEqual(rippleProgress?.status, .completed)
+        XCTAssertTrue(limitedBranchService.isRippleCompleted())
     }
 }
