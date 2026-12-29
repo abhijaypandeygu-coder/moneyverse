@@ -252,7 +252,7 @@ public struct LearnDashboardView: View {
     }
 }
 
-// MARK: - Multi-Layer Animated Reel Card
+// MARK: - Multi-Layer Animated Reel Card (Clean 4-Zone Editorial Layout)
 
 private struct MultiLayerLearnReelCard: View {
     let item: LearnReelItem
@@ -275,200 +275,226 @@ private struct MultiLayerLearnReelCard: View {
         let lang = languageManager.selectedLanguage
 
         ZStack {
-            // Layer 1: Deep Cinematic World Gradient (shifts subtly per scene!)
+            // Layer 1: Deep Cinematic World Gradient
             LinearGradient(
                 colors: gradientColors(for: item.world),
                 startPoint: activeBeat == 1 ? .topTrailing : .topLeading,
                 endPoint: activeBeat == 2 ? .bottomLeading : .bottomTrailing
             )
             .ignoresSafeArea()
-            .animation(.easeInOut(duration: 0.8), value: activeBeat)
+            .animation(.easeInOut(duration: 0.7), value: activeBeat)
 
-            // Layer 2: Continuous Ambient Gold Stardust & Ripple Field
-            AmbientParticleFieldView(density: 24, accentColor: activeBeat == 2 ? BrandColors.positiveGreen : BrandColors.gold, showRipples: true)
+            // Layer 2: Subtle Ambient Stardust Field
+            AmbientParticleFieldView(
+                density: 18,
+                accentColor: activeBeat == 2 ? BrandColors.positiveGreen : BrandColors.gold,
+                showRipples: false
+            )
 
-            HStack(alignment: .bottom, spacing: 14) {
-                VStack(alignment: .leading, spacing: 14) {
-                    Spacer(minLength: 48)
+            VStack(spacing: 16) {
+                // Reserve space for floating topic strip
+                Spacer().frame(height: 52)
 
-                    // Top Story Progress Bars (3 scenes like Instagram Reels!)
+                // ZONE 1: Progress Bar + Meta Header
+                VStack(spacing: 10) {
                     HStack(spacing: 6) {
                         ForEach(0..<3, id: \.self) { seg in
                             Capsule()
-                                .fill(seg <= activeBeat ? BrandColors.gold : Color.white.opacity(0.22))
+                                .fill(seg <= activeBeat ? BrandColors.gold : Color.white.opacity(0.20))
                                 .frame(height: 3.5)
-                                .animation(.spring(response: 0.4, dampingFraction: 0.8), value: activeBeat)
+                                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: activeBeat)
                         }
                     }
 
-                    // Top Meta Badges
                     HStack {
-                        StatusBadge("\(item.eyebrow) · \(index + 1)/\(total)", tone: .informational)
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(BrandColors.gold)
+                                .frame(width: 6, height: 6)
+                            Text("\(item.eyebrow)  ·  \(index + 1)/\(total)")
+                                .font(.caption2.weight(.bold))
+                                .tracking(0.8)
+                                .foregroundStyle(BrandColors.ivory.opacity(0.92))
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Color.black.opacity(0.28))
+                        .clipShape(Capsule())
+
                         Spacer()
+
                         Button {
                             isAutoPlaying.toggle()
                         } label: {
-                            HStack(spacing: 4) {
+                            HStack(spacing: 5) {
                                 Image(systemName: isAutoPlaying ? "pause.fill" : "play.fill")
+                                    .font(.caption2)
                                 Text(item.badge)
+                                    .font(.caption2.weight(.bold))
                             }
-                            .font(.caption.weight(.bold))
                             .foregroundStyle(BrandColors.gold)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(Color.black.opacity(0.32))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Color.black.opacity(0.28))
                             .clipShape(Capsule())
                         }
                     }
+                }
+                .padding(.horizontal, 24)
 
-                    // Layer 3: 3 DISTINCT Animated Vector Scenes inside EVERY Reel!
-                    HStack {
-                        Spacer()
-                        sceneArtwork
-                            .id(activeBeat)
-                            .transition(.asymmetric(
-                                insertion: .scale(scale: 0.84).combined(with: .opacity),
-                                removal: .scale(scale: 1.08).combined(with: .opacity)
-                            ))
-                        Spacer()
-                    }
-                    .frame(height: 224)
-                    .animation(MotionManager.animation(.spring(response: 0.45, dampingFraction: 0.78), reduceMotion: reduceMotion), value: activeBeat)
+                Spacer(minLength: 8)
 
-                    // Layer 4: Interactive 3-Beat Concept Timeline Strip
-                    HStack(spacing: 8) {
-                        beatPill(step: 0, label: "1. CONCEPT")
-                        beatPill(step: 1, label: "2. EXAMPLE")
-                        beatPill(step: 2, label: "3. RULE")
-                    }
+                // ZONE 2: Centered Circular Hero Artwork Stage
+                ZStack {
+                    Circle()
+                        .fill(Color.white.opacity(0.05))
+                        .frame(width: 248, height: 248)
+                        .overlay(
+                            Circle()
+                                .stroke(
+                                    (activeBeat == 2 ? BrandColors.positiveGreen : BrandColors.gold).opacity(0.22),
+                                    lineWidth: 1.2
+                                )
+                        )
 
-                    // Dynamic Scene Content — ACTUALLY switches per beat!
-                    Group {
-                        if activeBeat == 0 {
-                            VStack(alignment: .leading, spacing: 10) {
-                                Text(item.title)
-                                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                                    .foregroundStyle(BrandColors.ivory)
-                                    .fixedSize(horizontal: false, vertical: true)
+                    sceneArtwork
+                        .id(activeBeat)
+                        .transition(.asymmetric(
+                            insertion: .scale(scale: 0.86).combined(with: .opacity),
+                            removal: .scale(scale: 1.06).combined(with: .opacity)
+                        ))
+                }
+                .frame(height: 256)
+                .animation(MotionManager.animation(.spring(response: 0.42, dampingFraction: 0.8), reduceMotion: reduceMotion), value: activeBeat)
 
-                                Text(item.primaryText)
-                                    .font(.system(size: 17, weight: .medium))
-                                    .foregroundStyle(BrandColors.ivory.opacity(0.92))
-                                    .lineSpacing(5)
-                            }
-                        } else if activeBeat == 1 {
-                            VStack(alignment: .leading, spacing: 10) {
-                                Text(item.visualStepTitle)
-                                    .font(.caption.weight(.bold))
-                                    .tracking(1.6)
-                                    .foregroundStyle(BrandColors.gold)
+                Spacer(minLength: 8)
 
-                                Text(item.visualStepBody)
-                                    .font(.system(size: 20, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(BrandColors.ivory)
-                                    .lineSpacing(5)
-                            }
-                            .padding(18)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.white.opacity(0.10))
-                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                            .moneyverseOrbitBorder(cornerRadius: 18, duration: 7, opacity: 0.5)
-                        } else {
-                            VStack(alignment: .leading, spacing: 10) {
-                                HStack(spacing: 8) {
-                                    Image(systemName: "sparkles")
-                                        .foregroundStyle(BrandColors.gold)
-                                        .moneyverseBreathing(minScale: 0.9, maxScale: 1.2, duration: 1.4)
-                                    Text("GOLDEN RULE TO REMEMBER")
-                                        .font(.caption.weight(.bold))
-                                        .tracking(1.4)
-                                        .foregroundStyle(BrandColors.gold)
+                // ZONE 3: Bottom Frosted Editorial Card + Right Action Rail
+                HStack(alignment: .bottom, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        // Clean inside-card segmented tabs
+                        HStack(spacing: 6) {
+                            beatPill(step: 0, label: "Concept")
+                            beatPill(step: 1, label: "Example")
+                            beatPill(step: 2, label: "Rule")
+                        }
+
+                        // Fixed minimum height prevents vertical jumping between scenes
+                        Group {
+                            if activeBeat == 0 {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text(item.title)
+                                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                                        .foregroundStyle(BrandColors.ivory)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Text(item.primaryText)
+                                        .font(.subheadline)
+                                        .foregroundStyle(BrandColors.ivory.opacity(0.86))
+                                        .lineSpacing(4)
                                 }
-
-                                Text(item.takeaway)
-                                    .font(.system(size: 22, weight: .bold, design: .rounded))
-                                    .foregroundStyle(BrandColors.ivory)
-                                    .lineSpacing(5)
+                            } else if activeBeat == 1 {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text(item.visualStepTitle)
+                                        .font(.caption.weight(.bold))
+                                        .tracking(1.2)
+                                        .foregroundStyle(BrandColors.gold)
+                                    Text(item.visualStepBody)
+                                        .font(.system(size: 18, weight: .semibold, design: .rounded))
+                                        .foregroundStyle(BrandColors.ivory)
+                                        .lineSpacing(4)
+                                }
+                            } else {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: "sparkles")
+                                            .foregroundStyle(BrandColors.positiveGreen)
+                                        Text("KEY TAKEAWAY")
+                                            .font(.caption.weight(.bold))
+                                            .tracking(1.2)
+                                            .foregroundStyle(BrandColors.positiveGreen)
+                                    }
+                                    Text(item.takeaway)
+                                        .font(.system(size: 19, weight: .bold, design: .rounded))
+                                        .foregroundStyle(BrandColors.ivory)
+                                        .lineSpacing(4)
+                                }
                             }
-                            .padding(18)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(BrandColors.gold.opacity(0.16))
-                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                            .moneyverseShimmer(duration: 2.8, opacity: 0.24)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 132, alignment: .topLeading)
+                        .id("content.\(activeBeat)")
+                        .transition(.opacity.combined(with: .move(edge: .trailing)))
+                        .animation(MotionManager.animation(.spring(response: 0.36, dampingFraction: 0.85), reduceMotion: reduceMotion), value: activeBeat)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.black.opacity(0.32))
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                    )
+
+                    // Clean Right-Side Action Rail
+                    VStack(spacing: 18) {
+                        railButton(
+                            icon: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2.fill",
+                            label: isNarrating ? languageManager.copy.stop : languageManager.copy.listen,
+                            tint: isNarrating ? BrandColors.gold : BrandColors.ivory,
+                            pulseActive: isNarrating,
+                            action: onToggleAudio
+                        )
+
+                        railButton(
+                            icon: isLiked ? "heart.fill" : "heart",
+                            label: isLiked ? ReelContentLocalizer.actionLabel("saved", for: lang) : ReelContentLocalizer.actionLabel("save", for: lang),
+                            tint: isLiked ? BrandColors.riskCoral : BrandColors.ivory,
+                            pulseActive: false,
+                            action: onToggleLike
+                        )
+
+                        railButton(
+                            icon: isCompleted ? "checkmark.circle.fill" : "checkmark.circle",
+                            label: isCompleted ? ReelContentLocalizer.actionLabel("done", for: lang) : ReelContentLocalizer.actionLabel("mark", for: lang),
+                            tint: isCompleted ? BrandColors.positiveGreen : BrandColors.ivory,
+                            pulseActive: false,
+                            action: onToggleComplete
+                        )
+
+                        if item.sourceLesson != nil {
+                            railButton(
+                                icon: "book.fill",
+                                label: ReelContentLocalizer.actionLabel("read", for: lang),
+                                tint: BrandColors.gold,
+                                pulseActive: false,
+                                action: onReadFull
+                            )
                         }
                     }
-                    .frame(minHeight: 145, alignment: .topLeading)
-                    .id("content.\(activeBeat)")
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .trailing).combined(with: .opacity),
-                        removal: .move(edge: .leading).combined(with: .opacity)
-                    ))
-                    .animation(MotionManager.animation(.spring(response: 0.42, dampingFraction: 0.84), reduceMotion: reduceMotion), value: activeBeat)
-
-                    // Swipe Hint
-                    HStack(spacing: 6) {
-                        Image(systemName: "chevron.up")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(BrandColors.ivory.opacity(0.6))
-                            .moneyverseFloating(amplitude: 3, duration: 1.4)
-                        Text(index < total - 1 ? languageManager.copy.swipeNext : ReelContentLocalizer.actionLabel("end", for: lang))
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(BrandColors.ivory.opacity(0.65))
-                    }
-                    .padding(.top, 2)
+                    .padding(.bottom, 8)
                 }
-                .padding(.vertical, 22)
-                .padding(.leading, 22)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 22)
 
-                // Right-Side Reels Action Rail
-                VStack(spacing: 22) {
-                    railButton(
-                        icon: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2.fill",
-                        label: isNarrating ? languageManager.copy.stop : languageManager.copy.listen,
-                        tint: isNarrating ? BrandColors.gold : BrandColors.ivory,
-                        pulseActive: isNarrating,
-                        action: onToggleAudio
-                    )
-
-                    railButton(
-                        icon: isLiked ? "heart.fill" : "heart",
-                        label: isLiked ? ReelContentLocalizer.actionLabel("saved", for: lang) : ReelContentLocalizer.actionLabel("save", for: lang),
-                        tint: isLiked ? BrandColors.riskCoral : BrandColors.ivory,
-                        pulseActive: false,
-                        action: onToggleLike
-                    )
-
-                    railButton(
-                        icon: isCompleted ? "checkmark.circle.fill" : "checkmark.circle",
-                        label: isCompleted ? ReelContentLocalizer.actionLabel("done", for: lang) : ReelContentLocalizer.actionLabel("mark", for: lang),
-                        tint: isCompleted ? BrandColors.positiveGreen : BrandColors.ivory,
-                        pulseActive: false,
-                        action: onToggleComplete
-                    )
-
-                    if item.sourceLesson != nil {
-                        railButton(
-                            icon: "book.fill",
-                            label: ReelContentLocalizer.actionLabel("read", for: lang),
-                            tint: BrandColors.gold,
-                            pulseActive: false,
-                            action: onReadFull
-                        )
-                    }
+                // ZONE 4: Minimal Swipe Footer
+                HStack(spacing: 6) {
+                    Image(systemName: "chevron.up")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(BrandColors.ivory.opacity(0.55))
+                        .moneyverseFloating(amplitude: 2.5, duration: 1.5)
+                    Text(index < total - 1 ? languageManager.copy.swipeNext : ReelContentLocalizer.actionLabel("end", for: lang))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(BrandColors.ivory.opacity(0.60))
                 }
-                .padding(.trailing, 18)
-                .padding(.bottom, 34)
+                .padding(.bottom, 18)
             }
-            .frame(maxWidth: 920)
+            .frame(maxWidth: 760)
         }
         .onAppear {
             guard !reduceMotion else { return }
             Task {
                 while !Task.isCancelled {
-                    try? await Task.sleep(for: .milliseconds(3600))
+                    try? await Task.sleep(for: .milliseconds(4000))
                     if isAutoPlaying {
-                        withAnimation(.spring(response: 0.45, dampingFraction: 0.82)) {
+                        withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
                             activeBeat = (activeBeat + 1) % 3
                         }
                     }
@@ -481,37 +507,37 @@ private struct MultiLayerLearnReelCard: View {
     private var sceneArtwork: some View {
         if activeBeat == 0 {
             ReelVectorArtworkView(id: item.id, world: item.world, index: index)
-                .moneyverseFloating(amplitude: 5, duration: 3.0)
+                .moneyverseFloating(amplitude: 4, duration: 3.0)
         } else if activeBeat == 1 {
             ZStack {
                 ForEach(0..<3, id: \.self) { ring in
                     Circle()
                         .stroke(BrandColors.gold.opacity(0.28 - Double(ring) * 0.07), lineWidth: 2)
-                        .frame(width: CGFloat(100 + ring * 44), height: CGFloat(100 + ring * 44))
-                        .moneyverseBreathing(minScale: 0.92, maxScale: 1.08, duration: 1.8 + Double(ring) * 0.35)
+                        .frame(width: CGFloat(92 + ring * 44), height: CGFloat(92 + ring * 44))
+                        .moneyverseBreathing(minScale: 0.92, maxScale: 1.07, duration: 1.8 + Double(ring) * 0.35)
                 }
                 Circle()
                     .fill(BrandColors.gold.opacity(0.18))
-                    .frame(width: 108, height: 108)
+                    .frame(width: 98, height: 98)
                 Image(systemName: "magnifyingglass.circle.fill")
-                    .font(.system(size: 62, weight: .semibold))
+                    .font(.system(size: 56, weight: .semibold))
                     .foregroundStyle(BrandColors.gold)
-                    .moneyverseFloating(amplitude: 4, duration: 2.1)
+                    .moneyverseFloating(amplitude: 3, duration: 2.1)
             }
         } else {
             ZStack {
                 Circle()
-                    .stroke(BrandColors.positiveGreen.opacity(0.42), style: StrokeStyle(lineWidth: 3, dash: [10, 8]))
-                    .frame(width: 184, height: 184)
-                    .moneyverseOrbitBorder(cornerRadius: 999, duration: 5.5, opacity: 0.7)
+                    .stroke(BrandColors.positiveGreen.opacity(0.45), style: StrokeStyle(lineWidth: 2.5, dash: [8, 7]))
+                    .frame(width: 176, height: 176)
+                    .moneyverseOrbitBorder(cornerRadius: 999, duration: 6.0, opacity: 0.65)
                 Circle()
-                    .fill(BrandColors.positiveGreen.opacity(0.18))
-                    .frame(width: 126, height: 126)
-                    .moneyverseBreathing(minScale: 0.92, maxScale: 1.12, duration: 1.7)
+                    .fill(BrandColors.positiveGreen.opacity(0.16))
+                    .frame(width: 118, height: 118)
+                    .moneyverseBreathing(minScale: 0.92, maxScale: 1.10, duration: 1.8)
                 Image(systemName: "checkmark.seal.fill")
-                    .font(.system(size: 66, weight: .semibold))
+                    .font(.system(size: 60, weight: .semibold))
                     .foregroundStyle(BrandColors.positiveGreen)
-                    .shadow(color: BrandColors.positiveGreen.opacity(0.55), radius: 14)
+                    .shadow(color: BrandColors.positiveGreen.opacity(0.5), radius: 12)
             }
         }
     }
@@ -519,19 +545,17 @@ private struct MultiLayerLearnReelCard: View {
     private func beatPill(step: Int, label: String) -> some View {
         let isActive = activeBeat == step
         return Button {
-            withAnimation(MotionManager.animation(.spring(response: 0.38, dampingFraction: 0.8), reduceMotion: reduceMotion)) {
+            withAnimation(MotionManager.animation(.spring(response: 0.35, dampingFraction: 0.8), reduceMotion: reduceMotion)) {
                 activeBeat = step
             }
         } label: {
             Text(label)
-                .font(.caption2.weight(.bold))
-                .tracking(0.8)
-                .foregroundStyle(isActive ? BrandColors.navy : BrandColors.ivory.opacity(0.75))
-                .padding(.horizontal, 12)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(isActive ? BrandColors.navy : BrandColors.ivory.opacity(0.72))
+                .padding(.horizontal, 14)
                 .padding(.vertical, 7)
-                .background(isActive ? BrandColors.gold : Color.white.opacity(0.10))
+                .background(isActive ? BrandColors.gold : Color.white.opacity(0.08))
                 .clipShape(Capsule())
-                .scaleEffect(isActive ? 1.06 : 1.0)
         }
         .buttonStyle(PressFeedbackButtonStyle())
     }
