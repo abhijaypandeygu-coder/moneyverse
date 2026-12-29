@@ -255,6 +255,7 @@ public struct FinalTakeaway: Identifiable, Codable, Equatable, Sendable {
 public struct ReportHistoryRecord: Identifiable, Codable, Equatable, Sendable {
     public let reportID: UUID
     public let schemaVersion: Int
+    public var id: UUID { reportID }
     public let sessionID: String
     public let generatedAt: Date
     public let totalDecisions: Int
@@ -267,6 +268,7 @@ public struct FinalFinancialReport: Identifiable, Equatable, Sendable {
     public static let currentSchemaVersion = 1
 
     public let reportID: UUID
+    public var id: UUID { reportID }
     public let schemaVersion: Int
     public let sessionID: String
     public let generatedAt: Date

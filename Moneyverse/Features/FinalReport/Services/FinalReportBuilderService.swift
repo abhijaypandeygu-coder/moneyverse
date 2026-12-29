@@ -103,9 +103,9 @@ public struct FinalReportBuilderService: Sendable {
             initialSavings = first.beforeSnapshot.savingsBalance
             initialDebt = first.beforeSnapshot.debtBalance
         } else {
-            initialCash = Money(rupees: Int64(configuration.startingCash.rounded()))
-            initialSavings = Money(rupees: Int64(configuration.startingSavings.rounded()))
-            initialDebt = Money(rupees: Int64(configuration.startingDebt.rounded()))
+            initialCash = configuration.initialAvailableCash
+            initialSavings = configuration.initialSavings
+            initialDebt = configuration.initialDebt
         }
 
         var cashInflows = Money.zeroINR
