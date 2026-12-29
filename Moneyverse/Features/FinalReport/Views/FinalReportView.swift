@@ -97,7 +97,7 @@ public struct FinalReportView: View {
                                 .font(FontStyles.caption)
                                 .foregroundStyle(SemanticColors.textSecondary)
                             Text(report.balanceSummary.finalNetWorth.formatted())
-                                .moneyverseTypography(.financialLarge)
+                                .moneyverseTypography(.balanceLarge)
                                 .foregroundStyle(SemanticColors.textPrimary)
                         }
                         Spacer()
@@ -106,7 +106,7 @@ public struct FinalReportView: View {
                                 .font(FontStyles.caption)
                                 .foregroundStyle(SemanticColors.textSecondary)
                             Text("\(report.decisionSummary.totalDecisions)")
-                                .moneyverseTypography(.financialLarge)
+                                .moneyverseTypography(.balanceLarge)
                                 .foregroundStyle(SemanticColors.accent)
                         }
                     }
@@ -137,10 +137,10 @@ public struct FinalReportView: View {
 
     private func balanceSection(_ summary: FinalBalanceSummary) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeader(
-                "Final Balance Reconciliation",
-                subtitle: "Authoritative Module 4 balances in integer paise. Internal transfers are never double-counted."
-            )
+            SectionHeader("Final Balance Reconciliation", eyebrow: "Module 12.1")
+            Text("Authoritative Module 4 balances in integer paise. Internal transfers are never double-counted.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             StandardCard {
                 VStack(alignment: .leading, spacing: 10) {
@@ -155,15 +155,15 @@ public struct FinalReportView: View {
                         )
                         Spacer()
                         Text(FinalBalanceSummary.formattedPercentage(summary.netWorthChangePercent))
-                            .moneyverseTypography(.financialMetadata)
+                            .moneyverseTypography(.metadataLabel)
                             .foregroundStyle(SemanticColors.textSecondary)
                     }
 
                     Divider().overlay(SemanticColors.divider)
 
-                    AccessibleFinancialRow(label: "Initial Net Worth", value: summary.initialNetWorth.formatted())
-                    AccessibleFinancialRow(label: "Final Assets (Cash + Savings)", value: summary.finalAssets.formatted())
-                    AccessibleFinancialRow(label: "Final Liabilities (Debt)", value: summary.finalLiabilities.formatted())
+                    AccessibleFinancialRow(title: "Initial Net Worth", value: summary.initialNetWorth.formatted())
+                    AccessibleFinancialRow(title: "Final Assets (Cash + Savings)", value: summary.finalAssets.formatted())
+                    AccessibleFinancialRow(title: "Final Liabilities (Debt)", value: summary.finalLiabilities.formatted())
                 }
             }
 
@@ -171,10 +171,10 @@ public struct FinalReportView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Available Cash")
                         .moneyverseTypography(.cardTitle)
-                    AccessibleFinancialRow(label: "Initial Cash", value: summary.initialCash.formatted())
-                    AccessibleFinancialRow(label: "External Inflows", value: summary.cashInflows.formatted(showSign: true))
-                    AccessibleFinancialRow(label: "External Outflows", value: summary.cashOutflows.formatted())
-                    AccessibleFinancialRow(label: "Final Cash", value: summary.finalCash.formatted())
+                    AccessibleFinancialRow(title: "Initial Cash", value: summary.initialCash.formatted())
+                    AccessibleFinancialRow(title: "External Inflows", value: summary.cashInflows.formatted(showSign: true))
+                    AccessibleFinancialRow(title: "External Outflows", value: summary.cashOutflows.formatted())
+                    AccessibleFinancialRow(title: "Final Cash", value: summary.finalCash.formatted())
                 }
             }
 
@@ -182,12 +182,12 @@ public struct FinalReportView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Savings & Internal Transfers")
                         .moneyverseTypography(.cardTitle)
-                    AccessibleFinancialRow(label: "Initial Savings", value: summary.initialSavings.formatted())
-                    AccessibleFinancialRow(label: "Contributions", value: summary.savingsContributions.formatted())
-                    AccessibleFinancialRow(label: "Withdrawals", value: summary.savingsWithdrawals.formatted())
-                    AccessibleFinancialRow(label: "Internal Cash → Savings", value: summary.internalTransfersToSavings.formatted())
-                    AccessibleFinancialRow(label: "Internal Savings → Cash", value: summary.internalTransfersToCash.formatted())
-                    AccessibleFinancialRow(label: "Final Savings", value: summary.finalSavings.formatted())
+                    AccessibleFinancialRow(title: "Initial Savings", value: summary.initialSavings.formatted())
+                    AccessibleFinancialRow(title: "Contributions", value: summary.savingsContributions.formatted())
+                    AccessibleFinancialRow(title: "Withdrawals", value: summary.savingsWithdrawals.formatted())
+                    AccessibleFinancialRow(title: "Internal Cash → Savings", value: summary.internalTransfersToSavings.formatted())
+                    AccessibleFinancialRow(title: "Internal Savings → Cash", value: summary.internalTransfersToCash.formatted())
+                    AccessibleFinancialRow(title: "Final Savings", value: summary.finalSavings.formatted())
                 }
             }
 
@@ -203,11 +203,11 @@ public struct FinalReportView: View {
                             SuccessBadge("Debt-Free")
                         }
                     }
-                    AccessibleFinancialRow(label: "Initial Debt", value: summary.initialDebt.formatted())
-                    AccessibleFinancialRow(label: "Borrowed", value: summary.debtBorrowed.formatted())
-                    AccessibleFinancialRow(label: "Repaid", value: summary.debtRepaid.formatted())
-                    AccessibleFinancialRow(label: "Interest Applied", value: summary.debtInterestApplied.formatted())
-                    AccessibleFinancialRow(label: "Final Debt", value: summary.finalDebt.formatted())
+                    AccessibleFinancialRow(title: "Initial Debt", value: summary.initialDebt.formatted())
+                    AccessibleFinancialRow(title: "Borrowed", value: summary.debtBorrowed.formatted())
+                    AccessibleFinancialRow(title: "Repaid", value: summary.debtRepaid.formatted())
+                    AccessibleFinancialRow(title: "Interest Applied", value: summary.debtInterestApplied.formatted())
+                    AccessibleFinancialRow(title: "Final Debt", value: summary.finalDebt.formatted())
                 }
             }
         }
@@ -217,10 +217,10 @@ public struct FinalReportView: View {
 
     private func decisionsSection(_ summary: DecisionSummaryReport) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeader(
-                "Decision Summary",
-                subtitle: "Immutable chronological record across your simulation worlds."
-            )
+            SectionHeader("Decision Summary", eyebrow: "Module 12.2")
+            Text("Immutable chronological record across your simulation worlds.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             if summary.entries.isEmpty {
                 InformationCard(
@@ -310,10 +310,10 @@ public struct FinalReportView: View {
     private func reportOutcomeSection(_ report: FinalFinancialReport) -> some View {
         let outcome = report.reportOutcome
         return VStack(alignment: .leading, spacing: 14) {
-            SectionHeader(
-                "Financial Report",
-                subtitle: "Composition and net-worth progression distinguishing assets from liabilities."
-            )
+            SectionHeader("Financial Report", eyebrow: "Module 12.3")
+            Text("Composition and net-worth progression distinguishing assets from liabilities.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             ElevatedCard {
                 VStack(alignment: .leading, spacing: 8) {
@@ -322,7 +322,7 @@ public struct FinalReportView: View {
                             .moneyverseTypography(.cardTitle)
                             .foregroundStyle(SemanticColors.textPrimary)
                         Spacer()
-                        StatusBadge("\(outcome.stabilityScore)/100 · \(outcome.stabilityClassification)", tone: outcome.stabilityScore >= 60 ? .positive : .risk)
+                        StatusBadge("\(outcome.stabilityScore)/100 · \(outcome.stabilityClassification)", tone: outcome.stabilityScore >= 60 ? .positive : .negative)
                     }
                     Text(outcome.outcomeExplanation)
                         .moneyverseTypography(.bodySecondary)
@@ -379,10 +379,10 @@ public struct FinalReportView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("External Cash Flow")
                         .moneyverseTypography(.cardTitle)
-                    AccessibleFinancialRow(label: "External Inflows", value: outcome.externalInflows.formatted())
-                    AccessibleFinancialRow(label: "External Outflows", value: outcome.externalOutflows.formatted())
-                    AccessibleFinancialRow(label: "Net External Flow", value: outcome.netExternalCashFlow.formatted(showSign: true))
-                    AccessibleFinancialRow(label: "Internal Transfers (Excluded from wealth change)", value: outcome.internalTransfers.formatted())
+                    AccessibleFinancialRow(title: "External Inflows", value: outcome.externalInflows.formatted())
+                    AccessibleFinancialRow(title: "External Outflows", value: outcome.externalOutflows.formatted())
+                    AccessibleFinancialRow(title: "Net External Flow", value: outcome.netExternalCashFlow.formatted(showSign: true))
+                    AccessibleFinancialRow(title: "Internal Transfers (Excluded from wealth change)", value: outcome.internalTransfers.formatted())
                 }
             }
 
@@ -397,10 +397,10 @@ public struct FinalReportView: View {
 
     private func insightsSection(_ report: FinalFinancialReport) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeader(
-                "Strengths & Areas to Improve",
-                subtitle: "Evidence-backed insights distinguishing decision quality from outcome quality."
-            )
+            SectionHeader("Strengths & Areas to Improve", eyebrow: "Module 12.4")
+            Text("Evidence-backed insights distinguishing decision quality from outcome quality.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             if !report.hasSufficientInsightData {
                 InformationCard(
@@ -450,10 +450,10 @@ public struct FinalReportView: View {
 
     private func alternativeSection(_ report: FinalFinancialReport) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeader(
-                "Alternative Outcome Comparison",
-                subtitle: "Powered by Module 8 RIPPLE isolated branches. Actual history is never modified."
-            )
+            SectionHeader("Alternative Outcome Comparison", eyebrow: "Module 12.5")
+            Text("Powered by Module 8 RIPPLE isolated branches. Actual history is never modified.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             if report.alternativeOutcomes.isEmpty {
                 InformationCard(
@@ -501,19 +501,19 @@ public struct FinalReportView: View {
                             Divider().overlay(SemanticColors.divider)
 
                             AccessibleFinancialRow(
-                                label: "Actual Net Worth",
+                                title: "Actual Net Worth",
                                 value: selected.comparison.primaryOutcome.netWorth.formatted()
                             )
                             AccessibleFinancialRow(
-                                label: "Hypothetical Net Worth",
+                                title: "Hypothetical Net Worth",
                                 value: selected.comparison.alternativeOutcome.netWorth.formatted()
                             )
                             AccessibleFinancialRow(
-                                label: "Net Worth Difference",
+                                title: "Net Worth Difference",
                                 value: selected.comparison.netWorthDifference.formatted(showSign: true)
                             )
                             AccessibleFinancialRow(
-                                label: "Stability Difference",
+                                title: "Stability Difference",
                                 value: "\(selected.comparison.stabilityDifference >= 0 ? "+\(selected.comparison.stabilityDifference)" : "\(selected.comparison.stabilityDifference)") pts"
                             )
 
@@ -536,22 +536,24 @@ public struct FinalReportView: View {
 
     private func takeawaysSection(_ report: FinalFinancialReport) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            SectionHeader(
-                "Final Takeaways & Reflection",
-                subtitle: "Turn your simulation results into lasting financial habits."
-            )
+            SectionHeader("Final Takeaways & Reflection", eyebrow: "Module 12.6")
+            Text("Turn your simulation results into lasting financial habits.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             ForEach(report.takeaways) { item in
                 InsightCard(
+                    category: item.world.title,
                     title: item.title,
-                    message: "\(item.summary)\n\nAction tip: \(item.actionTip)"
+                    explanation: "\(item.summary)\n\nAction tip: \(item.actionTip)",
+                    sentiment: .positive
                 )
             }
 
-            SectionHeader(
-                "Personal Reflection (Optional)",
-                subtitle: "Notes are stored locally on your device and cleared on simulation reset."
-            )
+            SectionHeader("Personal Reflection (Optional)", eyebrow: "Local Notes")
+            Text("Notes are stored locally on your device and cleared on simulation reset.")
+                .moneyverseTypography(.bodySecondary)
+                .foregroundStyle(SemanticColors.textSecondary)
 
             ForEach(report.reflectionPrompts) { prompt in
                 StandardCard {
@@ -619,14 +621,14 @@ public struct FinalReportView: View {
 
                     StandardCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            AccessibleFinancialRow(label: "Before Net Worth", value: entry.beforeNetWorth.formatted())
-                            AccessibleFinancialRow(label: "After Net Worth", value: entry.afterNetWorth.formatted())
-                            AccessibleFinancialRow(label: "Net Worth Delta", value: entry.netWorthDelta.formatted(showSign: true))
-                            AccessibleFinancialRow(label: "Stability", value: "\(entry.beforeStability) → \(entry.afterStability)")
+                            AccessibleFinancialRow(title: "Before Net Worth", value: entry.beforeNetWorth.formatted())
+                            AccessibleFinancialRow(title: "After Net Worth", value: entry.afterNetWorth.formatted())
+                            AccessibleFinancialRow(title: "Net Worth Delta", value: entry.netWorthDelta.formatted(showSign: true))
+                            AccessibleFinancialRow(title: "Stability", value: "\(entry.beforeStability) → \(entry.afterStability)")
                         }
                     }
 
-                    InsightCard(title: "Outcome", message: entry.outcomeNarrative)
+                    InsightCard(category: "Outcome", title: entry.decisionTitle, explanation: entry.outcomeNarrative)
                     InformationCard(title: "Lesson", message: entry.educationalLesson)
                 }
                 .padding(20)
