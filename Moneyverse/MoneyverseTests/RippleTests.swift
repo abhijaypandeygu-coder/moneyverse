@@ -127,9 +127,29 @@ final class RippleTests: XCTestCase {
         vm.runGuidedExampleBranch()
         XCTAssertEqual(vm.branches.count, 1)
 
+        // Calling the guided example again reuses the existing branch without duplicating it.
         vm.runGuidedExampleBranch()
-        XCTAssertNotNil(vm.errorMessage)
+        XCTAssertNil(vm.errorMessage)
         XCTAssertEqual(vm.branches.count, 1)
+
+        // Creating a distinct second branch still enforces the configured maxBranchCount limit.
+        let snapshot = FinancialStateSnapshot(
+            state: financialService.currentFinancialState(),
+            stabilityScore: 60
+        )
+        XCTAssertThrowsError(
+            try limitedBranchService.createBranch(
+                name: "Second Branch",
+                parentTimelineID: TimelineService.originalTimelineID,
+                branchingDecisionID: "decision.second",
+                startingCheckpointID: "cp.second",
+                startingSnapshot: snapshot,
+                alternativeActionTitle: "Save ₹500",
+                alternativeEffects: [.transferCashToSavings(Money(rupees: 500))],
+                world: .grow,
+                existingBranches: vm.branches
+            )
+        )
 
         vm.goToStep(.completion)
         let rippleProgress = financialService.store.profile.worldProgress.first(where: { $0.world == .ripple })
