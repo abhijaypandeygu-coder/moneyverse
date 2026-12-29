@@ -134,6 +134,7 @@ public struct LearnDashboardView: View {
                                 isLiked: likedIDs.contains(item.id),
                                 isCompleted: isItemCompleted(item),
                                 isNarrating: narrator.activeCardID == item.id && narrator.isSpeaking,
+                                isActive: visibleReelID == item.id || (visibleReelID == nil && index == 0),
                                 languageManager: languageManager,
                                 onToggleLike: {
                                     soundManager.play(.tap)
@@ -261,6 +262,7 @@ private struct MultiLayerLearnReelCard: View {
     let isLiked: Bool
     let isCompleted: Bool
     let isNarrating: Bool
+    let isActive: Bool
     let languageManager: LanguageManager
     let onToggleLike: () -> Void
     let onToggleComplete: () -> Void
@@ -268,6 +270,7 @@ private struct MultiLayerLearnReelCard: View {
     let onReadFull: () -> Void
 
     @State private var activeBeat = 0
+    @State private var playbackEpoch = 0
     @State private var isAutoPlaying = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -358,7 +361,7 @@ private struct MultiLayerLearnReelCard: View {
                         )
 
                     sceneArtwork
-                        .id(activeBeat)
+                        .id("\(activeBeat)-\(playbackEpoch)")
                         .transition(.asymmetric(
                             insertion: .scale(scale: 0.86).combined(with: .opacity),
                             removal: .scale(scale: 1.06).combined(with: .opacity)
@@ -488,11 +491,17 @@ private struct MultiLayerLearnReelCard: View {
             }
             .frame(maxWidth: 760)
         }
-        .task(id: "\(isAutoPlaying)-\(activeBeat)-\(reduceMotion)") {
-            guard !reduceMotion && isAutoPlaying else { return }
+        .onChange(of: isActive) { _, nowActive in
+            activeBeat = 0
+            if nowActive {
+                playbackEpoch += 1
+            }
+        }
+        .task(id: "\(isActive)-\(isAutoPlaying)-\(activeBeat)-\(playbackEpoch)-\(reduceMotion)") {
+            guard isActive && !reduceMotion && isAutoPlaying else { return }
             do {
                 try await Task.sleep(for: .milliseconds(4000))
-                guard !Task.isCancelled, !reduceMotion, isAutoPlaying else { return }
+                guard !Task.isCancelled, isActive, !reduceMotion, isAutoPlaying else { return }
                 withAnimation(MotionManager.animation(.spring(response: 0.42, dampingFraction: 0.84), reduceMotion: reduceMotion)) {
                     activeBeat = (activeBeat + 1) % 3
                 }
