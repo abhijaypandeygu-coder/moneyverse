@@ -16,7 +16,7 @@ public struct WorldNavigationSection: View {
     }
 
     private var visibleWorlds: [WorldProgress] {
-        worldProgress.filter { $0.world != .survive }
+        worldProgress.filter { $0.world != .survive && $0.world != .ripple }
     }
 
     public var body: some View {
@@ -36,7 +36,6 @@ public struct WorldNavigationSection: View {
     private var gridColumns: [GridItem] {
         if horizontalSizeClass == .regular {
             return [
-                GridItem(.flexible(), spacing: 16),
                 GridItem(.flexible(), spacing: 16),
                 GridItem(.flexible(), spacing: 16)
             ]

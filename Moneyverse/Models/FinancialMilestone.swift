@@ -56,12 +56,6 @@ public struct FinancialMilestone: Identifiable, Codable, Equatable, Sendable {
                 title: "Deliberate Decision Maker",
                 description: "Complete five financial decisions across the simulation.",
                 associatedWorld: nil
-            ),
-            FinancialMilestone(
-                id: "milestone.first_ripple",
-                title: "Ripple Observer",
-                description: "Finish your first Ripple timeline comparison.",
-                associatedWorld: .ripple
             )
         ]
     }

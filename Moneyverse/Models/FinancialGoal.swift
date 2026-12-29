@@ -103,17 +103,6 @@ public struct FinancialGoal: Identifiable, Codable, Equatable, Sendable {
                 currentValue: 0,
                 unit: .count,
                 learningOutcome: "Every choice carries an opportunity cost."
-            ),
-            FinancialGoal(
-                id: "goal.ripple_comparison",
-                title: "Compare Two Alternative Futures",
-                description: "Complete your first Ripple Effect timeline comparison.",
-                category: .learning,
-                associatedWorld: .ripple,
-                targetValue: 1,
-                currentValue: 0,
-                unit: .count,
-                learningOutcome: "Small present decisions compound into divergent long-term timelines."
             )
         ]
     }
