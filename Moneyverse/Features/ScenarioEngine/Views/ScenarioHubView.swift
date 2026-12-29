@@ -79,18 +79,40 @@ public struct ScenarioHubView: View {
 
     private var storyReelsFeed: some View {
         let stories = viewModel.filteredScenarios
-        return GeometryReader { geo in
-            ScrollView(.vertical, showsIndicators: false) {
-                LazyVStack(spacing: 0) {
-                    ForEach(Array(stories.enumerated()), id: \.element.id) { index, scenario in
-                        storyReelCard(scenario: scenario, index: index, total: stories.count)
-                            .frame(width: geo.size.width, height: geo.size.height)
-                            .containerRelativeFrame(.vertical)
+        return ZStack(alignment: .top) {
+            GeometryReader { geo in
+                ScrollView(.vertical, showsIndicators: false) {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(stories.enumerated()), id: \.element.id) { index, scenario in
+                            storyReelCard(scenario: scenario, index: index, total: stories.count)
+                                .frame(width: geo.size.width, height: geo.size.height)
+                                .containerRelativeFrame(.vertical)
+                        }
+                    }
+                    .scrollTargetLayout()
+                }
+                .scrollTargetBehavior(.paging)
+            }
+
+            if let errorMessage = viewModel.errorMessage {
+                StandardCard(borderColor: SemanticColors.negative.opacity(0.8)) {
+                    HStack(spacing: 10) {
+                        RiskBadge("Locked")
+                        Text(errorMessage)
+                            .moneyverseTypography(.bodySecondary)
+                            .foregroundStyle(SemanticColors.textPrimary)
+                        Spacer()
+                        Button {
+                            viewModel.errorMessage = nil
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(SemanticColors.textSecondary)
+                        }
                     }
                 }
-                .scrollTargetLayout()
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
             }
-            .scrollTargetBehavior(.paging)
         }
     }
 
@@ -139,14 +161,15 @@ public struct ScenarioHubView: View {
                     .lineSpacing(5)
 
                 let isNarrating = narrator.activeCardID == scenario.id && narrator.isSpeaking
+                let isLocked = status == .locked
                 HStack(spacing: 12) {
                     PrimaryButton(
-                        status == .inProgress ? "Resume Story" : "Play Interactive Story",
-                        systemImage: "play.fill",
+                        isLocked ? "Locked Story" : (status == .inProgress ? "Resume Story" : "Play Interactive Story"),
+                        systemImage: isLocked ? "lock.fill" : "play.fill",
                         style: .goldOnDark
                     ) {
                         narrator.stop()
-                        soundManager.play(status == .locked ? .warning : .confirm)
+                        soundManager.play(isLocked ? .warning : .confirm)
                         viewModel.startOrResumeScenario(scenario)
                     }
                     .frame(maxWidth: 300)
