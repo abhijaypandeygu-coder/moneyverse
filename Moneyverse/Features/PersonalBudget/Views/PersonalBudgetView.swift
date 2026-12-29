@@ -4,6 +4,7 @@ import SwiftUI
 /// Interactive screen where users set their own monthly budget and add/track their own expenses.
 /// Saved strictly on the local device with exact integer-paise `Money` math.
 public struct PersonalBudgetView: View {
+    private let coordinator: AppCoordinator
     private let soundManager: SoundManager
     private let storage: PersonalBudgetStorage
 
@@ -13,6 +14,7 @@ public struct PersonalBudgetView: View {
 
     public init(coordinator: AppCoordinator) {
         let store = PersonalBudgetStorage()
+        self.coordinator = coordinator
         self.storage = store
         self.soundManager = coordinator.dependencies.soundManager
         self._snapshot = State(initialValue: store.load())
@@ -58,15 +60,32 @@ public struct PersonalBudgetView: View {
             EditBudgetSheet(currentBudget: snapshot.monthlyBudget) { newBudget in
                 soundManager.play(.confirm)
                 snapshot.monthlyBudget = newBudget
-                storage.save(snapshot)
+                persistAndSyncDashboard()
             }
         }
         .sheet(isPresented: $isShowingAddExpense) {
             AddExpenseSheet { entry in
                 soundManager.play(.coinTransfer)
                 snapshot.expenses.insert(entry, at: 0)
-                storage.save(snapshot)
+                persistAndSyncDashboard()
             }
+        }
+    }
+
+    /// Saves the local budget/expense snapshot and immediately syncs Dashboard
+    /// Available Cash, Net Worth, Income, Expenses, and Stability.
+    private func persistAndSyncDashboard() {
+        storage.save(snapshot)
+        let remainingCash = Money(minorUnits: max(0, snapshot.remaining.minorUnits))
+        let totalSpent = snapshot.totalSpent
+        let budget = snapshot.monthlyBudget
+
+        coordinator.financialStore.applyProfileUpdate { profile in
+            profile.financialState.previousAvailableCash = profile.financialState.availableCash
+            profile.financialState.availableCash = remainingCash
+            profile.financialState.income = budget
+            profile.financialState.expenses = totalSpent
+            profile.financialState.updatedAt = Date()
         }
     }
 
@@ -187,7 +206,7 @@ public struct PersonalBudgetView: View {
                                 Button {
                                     soundManager.play(.tap)
                                     snapshot.expenses.removeAll { $0.id == entry.id }
-                                    storage.save(snapshot)
+                                    persistAndSyncDashboard()
                                 } label: {
                                     Image(systemName: "trash")
                                         .font(.caption)
