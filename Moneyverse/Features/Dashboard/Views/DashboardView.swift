@@ -20,7 +20,7 @@ public struct DashboardView: View {
 
     public var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 26) {
+            VStack(alignment: .leading, spacing: 24) {
                 if let errorMessage = viewModel.persistenceErrorMessage {
                     errorBanner(message: errorMessage)
                 }
@@ -38,7 +38,7 @@ public struct DashboardView: View {
                 )
                 .moneyverseAppear(delay: 0.00)
 
-                // Band 1: Financial Position
+                // Band 1: Financial Snapshot
                 VStack(alignment: .leading, spacing: 14) {
                     CashBalanceCard(summary: viewModel.summary)
                         .moneyverseShimmer(duration: 4.6, opacity: 0.14)
@@ -46,19 +46,63 @@ public struct DashboardView: View {
                         .moneyverseOrbitBorder(duration: 14.0, opacity: 0.24)
                     SavingsDebtOverview(summary: viewModel.summary)
                 }
-                .moneyverseAppear(delay: 0.06)
+                .moneyverseAppear(delay: 0.05)
 
-                // Band 2: Stability & Journey Progress
-                VStack(alignment: .leading, spacing: 14) {
-                    StabilityOverviewCard(stability: viewModel.stability) {
-                        soundManager.play(.tap)
-                        viewModel.isShowingStabilityExplanation = true
+                // Band 2: Quick Actions (2x2 Grid right above the fold)
+                VStack(alignment: .leading, spacing: 12) {
+                    SectionHeader("Quick Access", eyebrow: "Your Financial Toolkit")
+
+                    LazyVGrid(
+                        columns: [
+                            GridItem(.flexible(), spacing: 12),
+                            GridItem(.flexible(), spacing: 12)
+                        ],
+                        spacing: 12
+                    ) {
+                        quickTile(
+                            title: "MY BUDGET",
+                            subtitle: "Budget & Expenses",
+                            icon: "wallet.pass.fill",
+                            tint: BrandColors.gold
+                        ) {
+                            soundManager.play(.confirm)
+                            viewModel.openPersonalBudget()
+                        }
+
+                        quickTile(
+                            title: "LEARN",
+                            subtitle: "Reels & Audio",
+                            icon: "play.rectangle.fill",
+                            tint: BrandColors.positiveGreen
+                        ) {
+                            soundManager.play(.confirm)
+                            viewModel.openLearn()
+                        }
+
+                        quickTile(
+                            title: "STORIES",
+                            subtitle: "Branching Narratives",
+                            icon: "text.book.closed.fill",
+                            tint: BrandColors.riskCoral
+                        ) {
+                            soundManager.play(.confirm)
+                            viewModel.openStories()
+                        }
+
+                        quickTile(
+                            title: "FINAL REPORT",
+                            subtitle: "Charts & Reflection",
+                            icon: "doc.richtext.fill",
+                            tint: Color(hex: "6B9BD1")
+                        ) {
+                            soundManager.play(.confirm)
+                            viewModel.openFinalReport()
+                        }
                     }
-                    JourneyProgressView(progress: viewModel.journeyProgress)
                 }
-                .moneyverseAppear(delay: 0.12)
+                .moneyverseAppear(delay: 0.10)
 
-                // Band 3: Worlds (Primary Navigation)
+                // Band 3: 3 Interconnected Worlds (DETECT · GROW · RIPPLE)
                 WorldNavigationSection(
                     worldProgress: viewModel.profile.worldProgress,
                     onSelectWorld: { world in
@@ -66,54 +110,28 @@ public struct DashboardView: View {
                         viewModel.openWorld(world)
                     }
                 )
-                .moneyverseAppear(delay: 0.18)
+                .moneyverseAppear(delay: 0.15)
 
-                // Band 3.5: LEARN & PERFORMANCE Hubs
-                VStack(spacing: 12) {
-                    WorldNavigationCard(
-                        route: .learn,
-                        statusText: "Knowledge & Reflection"
-                    ) {
-                        soundManager.play(.confirm)
-                        viewModel.openLearn()
+                // Band 4: Stability & Journey Progress
+                VStack(alignment: .leading, spacing: 14) {
+                    StabilityOverviewCard(stability: viewModel.stability) {
+                        soundManager.play(.tap)
+                        viewModel.isShowingStabilityExplanation = true
                     }
+                    JourneyProgressView(progress: viewModel.journeyProgress)
+                }
+                .moneyverseAppear(delay: 0.20)
 
+                // Band 5: Performance, Daily Prompt, Goals & Insights
+                VStack(alignment: .leading, spacing: 18) {
                     WorldNavigationCard(
                         route: .performance,
-                        statusText: "Scores, Badges & Report"
+                        statusText: "Scores, Badges & Evaluation"
                     ) {
                         soundManager.play(.confirm)
                         viewModel.openPerformance()
                     }
 
-                    WorldNavigationCard(
-                        route: .scenarioHub,
-                        statusText: "Branching Narratives"
-                    ) {
-                        soundManager.play(.confirm)
-                        viewModel.openStories()
-                    }
-
-                    WorldNavigationCard(
-                        route: .finalReport,
-                        statusText: "Summary, Charts & Reflection"
-                    ) {
-                        soundManager.play(.confirm)
-                        viewModel.openFinalReport()
-                    }
-
-                    WorldNavigationCard(
-                        route: .personalBudget,
-                        statusText: "Add Your Own Budget & Expenses"
-                    ) {
-                        soundManager.play(.confirm)
-                        viewModel.openPersonalBudget()
-                    }
-                }
-                .moneyverseAppear(delay: 0.21)
-
-                // Band 4: Daily Prompt, Goals & Insights
-                VStack(alignment: .leading, spacing: 20) {
                     DecisionOfTheDayCard(
                         decision: viewModel.dailyDecision,
                         onExplore: {
@@ -169,6 +187,45 @@ public struct DashboardView: View {
         .sheet(isPresented: $viewModel.isShowingStabilityExplanation) {
             StabilityExplanationSheet(stability: viewModel.stability)
         }
+    }
+
+    private func quickTile(
+        title: String,
+        subtitle: String,
+        icon: String,
+        tint: Color,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            ElevatedCard(padding: 16) {
+                HStack(spacing: 12) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(tint.opacity(0.16))
+                            .frame(width: 44, height: 44)
+                        Image(systemName: icon)
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(tint)
+                            .moneyverseBreathing(minScale: 0.94, maxScale: 1.07, duration: 2.8)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .moneyverseTypography(.cardTitle)
+                            .foregroundStyle(SemanticColors.textPrimary)
+                            .lineLimit(1)
+                        Text(subtitle)
+                            .font(FontStyles.caption)
+                            .foregroundStyle(SemanticColors.textSecondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(SemanticColors.textTertiary)
+                }
+            }
+        }
+        .buttonStyle(PressFeedbackButtonStyle())
     }
 
     private func errorBanner(message: String) -> some View {
