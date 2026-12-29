@@ -115,6 +115,7 @@ public final class AppCoordinator {
         LearningProgressService().clearAll()
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
+        FinalReportPersistenceService().clearAll()
         if dependencies.onboardingStorage.hasCompletedOnboarding {
             appState = .dashboard
         }
@@ -133,6 +134,7 @@ public final class AppCoordinator {
         LearningProgressService().clearAll()
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
+        FinalReportPersistenceService().clearAll()
 
         if let destination {
             appState = destination
@@ -152,6 +154,7 @@ public final class AppCoordinator {
         LearningProgressService().clearAll()
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
+        FinalReportPersistenceService().clearAll()
         dependencies.onboardingStorage.resetOnboarding()
         appState = .welcome
     }

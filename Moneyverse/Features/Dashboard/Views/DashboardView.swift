@@ -91,6 +91,14 @@ public struct DashboardView: View {
                         soundManager.play(.confirm)
                         viewModel.openStories()
                     }
+
+                    WorldNavigationCard(
+                        route: .finalReport,
+                        statusText: "Summary, Charts & Reflection"
+                    ) {
+                        soundManager.play(.confirm)
+                        viewModel.openFinalReport()
+                    }
                 }
                 .moneyverseAppear(delay: 0.21)
 
