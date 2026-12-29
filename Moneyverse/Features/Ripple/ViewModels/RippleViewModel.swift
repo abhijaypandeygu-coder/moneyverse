@@ -84,7 +84,7 @@ public final class RippleViewModel {
         self.branches = savedBranches
         self.selectedBranch = savedBranches.last
         self.replaySession = replayService.makeSession(for: timeline)
-        self.currentStep = resolvedBranchService.isRippleCompleted() ? .completion : .introduction
+        self.currentStep = .introduction
 
         if let lastBranch = savedBranches.last {
             refreshComparisonAndReflection(for: lastBranch)
@@ -142,10 +142,33 @@ public final class RippleViewModel {
 
         let validator = FinancialValidationEngine()
         guard let originalAfterState = try? validator.applyEffects(example.originalEffects, to: example.baseState) else {
+            errorMessage = "Could not simulate the guided ₹1,500 example with the current configuration."
             return
         }
         let origStability = financialStateService.calculateStability(for: originalAfterState).score
         let originalAfterSnapshot = FinancialStateSnapshot(state: originalAfterState, stabilityScore: origStability)
+
+        // If a guided branch already exists, reuse it instead of hitting the branch limit.
+        if let existing = branches.first(where: { $0.branchingDecisionID == "guided.discretionary_1500" }) {
+            selectedBranch = existing
+            rippleTriggerCount += 1
+            let comparison = comparisonService.compare(
+                primaryLabel: "Actual Path (Illustrative)",
+                primarySnapshot: originalAfterSnapshot,
+                alternativeLabel: "Alternative Path (\(existing.name))",
+                alternativeSnapshot: existing.resultingSnapshot,
+                causeDecisionTitle: example.decisionTitle
+            )
+            activeComparison = comparison
+            activeReflection = reflectionService.buildReflection(
+                decisionTitle: example.decisionTitle,
+                originalActionTitle: example.originalActionTitle,
+                alternativeActionTitle: existing.alternativeActionTitle,
+                comparison: comparison
+            )
+            currentStep = .visualization
+            return
+        }
 
         do {
             let branch = try branchService.createBranch(
@@ -156,7 +179,7 @@ public final class RippleViewModel {
                 startingSnapshot: startSnapshot,
                 alternativeActionTitle: example.alternativeActionTitle,
                 alternativeEffects: example.alternativeEffects,
-                world: .survive,
+                world: .grow,
                 existingBranches: branches
             )
             branches.append(branch)
@@ -237,6 +260,31 @@ public final class RippleViewModel {
         for branch: TimelineBranch,
         originalEvent: TimelineEvent? = nil
     ) {
+        // Guided example has no recorded history entry; reconstruct its illustrative spent path accurately.
+        if branch.branchingDecisionID == "guided.discretionary_1500", originalEvent == nil {
+            let example = ConsequenceRuleLibrary.makeGuidedExample(configuration: financialStateService.store.configuration)
+            let validator = FinancialValidationEngine()
+            let spentState = (try? validator.applyEffects(example.originalEffects, to: example.baseState)) ?? example.baseState
+            let spentStability = financialStateService.calculateStability(for: spentState).score
+            let primarySnapshot = FinancialStateSnapshot(state: spentState, stabilityScore: spentStability)
+
+            let comparison = comparisonService.compare(
+                primaryLabel: "Actual Path (Illustrative)",
+                primarySnapshot: primarySnapshot,
+                alternativeLabel: "Alternative Path (\(branch.name))",
+                alternativeSnapshot: branch.resultingSnapshot,
+                causeDecisionTitle: example.decisionTitle
+            )
+            activeComparison = comparison
+            activeReflection = reflectionService.buildReflection(
+                decisionTitle: example.decisionTitle,
+                originalActionTitle: example.originalActionTitle,
+                alternativeActionTitle: branch.alternativeActionTitle,
+                comparison: comparison
+            )
+            return
+        }
+
         let matchedEvent = originalEvent ?? originalTimeline.events.first {
             $0.decisionID == branch.branchingDecisionID
         }
