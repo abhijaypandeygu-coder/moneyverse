@@ -6,6 +6,7 @@ public struct SettingsView: View {
     @Bindable var coordinator: AppCoordinator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShowingFullResetConfirmation = false
+    @State private var isShowingEditLocalProfile = false
 
     public init(coordinator: AppCoordinator) {
         self.coordinator = coordinator
@@ -14,6 +15,7 @@ public struct SettingsView: View {
     public var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 24) {
+                localProfileSection
                 appearanceSection
                 soundAndHapticsSection
                 accessibilitySection
@@ -41,6 +43,57 @@ public struct SettingsView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This clears your onboarding completion, simulation session, and financial profile, returning to the Welcome screen.")
+        }
+        .sheet(isPresented: $isShowingEditLocalProfile) {
+            JourneyIntroCardView(
+                existingIdentity: coordinator.localIdentity,
+                isModalEdit: true,
+                soundManager: coordinator.dependencies.soundManager
+            ) { identity in
+                coordinator.saveLocalIdentity(identity)
+            }
+        }
+    }
+
+    private var localProfileSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("My Local Profile", eyebrow: "Private On-Device")
+
+            StandardCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    if let identity = coordinator.localIdentity {
+                        HStack(spacing: 12) {
+                            Image(systemName: identity.avatarSymbol)
+                                .font(.title2.weight(.semibold))
+                                .foregroundStyle(SemanticColors.accent)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(identity.displayName)
+                                    .moneyverseTypography(.cardTitle)
+                                    .foregroundStyle(SemanticColors.textPrimary)
+                                Text("\(identity.jobRole) · \(identity.ageGroup)")
+                                    .moneyverseTypography(.bodySecondary)
+                                    .foregroundStyle(SemanticColors.textSecondary)
+                            }
+                            Spacer()
+                            SuccessBadge("On Device")
+                        }
+                        Text("Goal: \(identity.primaryGoal)")
+                            .moneyverseTypography(.caption)
+                            .foregroundStyle(SemanticColors.textSecondary)
+                    } else {
+                        Text("No local profile saved yet on this device.")
+                            .moneyverseTypography(.bodySecondary)
+                            .foregroundStyle(SemanticColors.textSecondary)
+                    }
+
+                    SecondaryButton(
+                        coordinator.localIdentity == nil ? "Set Up Local Profile" : "Edit Local Profile",
+                        systemImage: "person.crop.circle.badge.plus"
+                    ) {
+                        isShowingEditLocalProfile = true
+                    }
+                }
+            }
         }
     }
 

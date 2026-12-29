@@ -30,13 +30,13 @@ struct RootCoordinatorView: View {
         Group {
             switch coordinator.appState {
             case .welcome:
-                WelcomeView(
-                    viewModel: WelcomeViewModel(
-                        onEnterUniverse: {
-                            coordinator.enterUniverse()
-                        }
-                    )
-                )
+                JourneyIntroCardView(
+                    existingIdentity: coordinator.localIdentity,
+                    soundManager: coordinator.dependencies.soundManager
+                ) { identity in
+                    coordinator.saveLocalIdentity(identity)
+                    coordinator.enterUniverse()
+                }
                 .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
 
             case .onboarding:

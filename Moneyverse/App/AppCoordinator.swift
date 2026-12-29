@@ -11,6 +11,8 @@ public final class AppCoordinator {
     public private(set) var lastRecoveryLevel: RecoveryLevel = .normal
     public private(set) var lastRecoveryMessage: String = "Local storage ready."
     public private(set) var lastPersistedAt: Date?
+    public private(set) var localIdentity: LocalUserIdentity?
+    private let localIdentityStorage = LocalUserIdentityStorage()
 
     public var navigationManager: NavigationManager {
         dependencies.navigationManager
@@ -35,9 +37,24 @@ public final class AppCoordinator {
     public init(dependencies: AppDependencies) {
         self.dependencies = dependencies
         self.appState = Self.resolveInitialState(from: dependencies.onboardingStorage)
+        self.localIdentity = localIdentityStorage.load()
+        if let localIdentity {
+            dependencies.financialStore.applyProfileUpdate { profile in
+                profile.displayName = localIdentity.displayName
+            }
+        }
 
         if appState == .dashboard {
             dependencies.sessionManager.startSession()
+        }
+    }
+
+    /// Saves the user's private profile strictly to this local device and syncs display name.
+    public func saveLocalIdentity(_ identity: LocalUserIdentity) {
+        localIdentityStorage.save(identity)
+        localIdentity = identity
+        dependencies.financialStore.applyProfileUpdate { profile in
+            profile.displayName = identity.displayName
         }
     }
 
@@ -215,6 +232,8 @@ public final class AppCoordinator {
         PerformancePersistenceService().clearAll()
         ScenarioSessionService().clearAll()
         FinalReportPersistenceService().clearAll()
+        localIdentityStorage.clear()
+        localIdentity = nil
         dependencies.onboardingStorage.resetOnboarding()
         appState = .welcome
     }

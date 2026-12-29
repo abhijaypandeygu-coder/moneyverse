@@ -269,7 +269,9 @@
 		B1361BFC21D67348A6CDC14B /* ScenarioIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E260C1E9DD61BC974110911A /* ScenarioIntroductionView.swift */; };
 		122DBBF4BE47F788F5C17F43 /* SurviveCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7EC61CB9E0A7DAEE28014D /* SurviveCompletionView.swift */; };
 		A170875CA3CB010CCCA57CEC /* SurviveWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C49054FE70CAE20731DE2E /* SurviveWorldView.swift */; };
+		7466BE637F6607152C900BEA /* JourneyIntroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88FB1ADF890A6367C7565A54 /* JourneyIntroCardView.swift */; };
 		344220F3AD6B1E7643353384 /* WelcomeOrbitalBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */; };
+		271D23F02589FB57FBC3B22B /* LocalUserIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3898527D4C72E25DD96AE49 /* LocalUserIdentity.swift */; };
 		AEFE2AE1DD19A04E76FC00AD /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */; };
 		213849D453314E1383199153 /* WelcomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */; };
 		C813631BBBDCDC5F5F08F3A4 /* DailyDecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E9B2BF799DEF476A10E21D /* DailyDecision.swift */; };
@@ -298,6 +300,7 @@
 		B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */; };
 		612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDF521A14622424AAD4595 /* GrowTests.swift */; };
 		1FE9B9AA2586CE012D72A7C4 /* LearnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */; };
+		4604F8C341551418A9EE58A5 /* LocalUserIdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD1C623D7A5E739350F5955 /* LocalUserIdentityTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E46E650D23925DB3DCE383A /* PerformanceTests.swift */; };
@@ -586,7 +589,9 @@
 		E260C1E9DD61BC974110911A /* ScenarioIntroductionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioIntroductionView.swift"; path = "Moneyverse/Features/Survive/Views/ScenarioIntroductionView.swift"; sourceTree = "<group>"; };
 		1F7EC61CB9E0A7DAEE28014D /* SurviveCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveCompletionView.swift"; path = "Moneyverse/Features/Survive/Views/SurviveCompletionView.swift"; sourceTree = "<group>"; };
 		92C49054FE70CAE20731DE2E /* SurviveWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveWorldView.swift"; path = "Moneyverse/Features/Survive/Views/SurviveWorldView.swift"; sourceTree = "<group>"; };
+		88FB1ADF890A6367C7565A54 /* JourneyIntroCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JourneyIntroCardView.swift"; path = "Moneyverse/Features/Welcome/Components/JourneyIntroCardView.swift"; sourceTree = "<group>"; };
 		792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeOrbitalBackdrop.swift"; path = "Moneyverse/Features/Welcome/Components/WelcomeOrbitalBackdrop.swift"; sourceTree = "<group>"; };
+		D3898527D4C72E25DD96AE49 /* LocalUserIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalUserIdentity.swift"; path = "Moneyverse/Features/Welcome/LocalIdentity/LocalUserIdentity.swift"; sourceTree = "<group>"; };
 		1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeView.swift"; path = "Moneyverse/Features/Welcome/WelcomeView.swift"; sourceTree = "<group>"; };
 		5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WelcomeViewModel.swift"; path = "Moneyverse/Features/Welcome/WelcomeViewModel.swift"; sourceTree = "<group>"; };
 		44E9B2BF799DEF476A10E21D /* DailyDecision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DailyDecision.swift"; path = "Moneyverse/Models/DailyDecision.swift"; sourceTree = "<group>"; };
@@ -615,6 +620,7 @@
 		F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialEngineTests.swift"; path = "Moneyverse/MoneyverseTests/FinancialEngineTests.swift"; sourceTree = "<group>"; };
 		1FBDF521A14622424AAD4595 /* GrowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GrowTests.swift"; path = "Moneyverse/MoneyverseTests/GrowTests.swift"; sourceTree = "<group>"; };
 		468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearnTests.swift"; path = "Moneyverse/MoneyverseTests/LearnTests.swift"; sourceTree = "<group>"; };
+		3AD1C623D7A5E739350F5955 /* LocalUserIdentityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalUserIdentityTests.swift"; path = "Moneyverse/MoneyverseTests/LocalUserIdentityTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		6E46E650D23925DB3DCE383A /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceTests.swift"; path = "Moneyverse/MoneyverseTests/PerformanceTests.swift"; sourceTree = "<group>"; };
@@ -1652,6 +1658,7 @@
 			isa = PBXGroup;
 			children = (
 				4718DEDCA1CEE4EBC80193E5 /* Components */,
+				FCEBD839B950115A9D8DFA4A /* LocalIdentity */,
 				1C8D6FE4130B66959C12E3BD /* WelcomeView.swift */,
 				5F0B1F10378DFB87F489A145 /* WelcomeViewModel.swift */,
 			);
@@ -1661,9 +1668,18 @@
 		4718DEDCA1CEE4EBC80193E5 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				88FB1ADF890A6367C7565A54 /* JourneyIntroCardView.swift */,
 				792FA47DC0F27FDA164EB293 /* WelcomeOrbitalBackdrop.swift */,
 			);
 			name = "Components";
+			sourceTree = "<group>";
+		};
+		FCEBD839B950115A9D8DFA4A /* LocalIdentity */ = {
+			isa = PBXGroup;
+			children = (
+				D3898527D4C72E25DD96AE49 /* LocalUserIdentity.swift */,
+			);
+			name = "LocalIdentity";
 			sourceTree = "<group>";
 		};
 		16FA70D5029284AC210C35B2 /* Models */ = {
@@ -1696,6 +1712,7 @@
 				F17175EE95E9B0CA1F1050B6 /* FinancialEngineTests.swift */,
 				1FBDF521A14622424AAD4595 /* GrowTests.swift */,
 				468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */,
+				3AD1C623D7A5E739350F5955 /* LocalUserIdentityTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				6E46E650D23925DB3DCE383A /* PerformanceTests.swift */,
@@ -2083,7 +2100,9 @@
 				B1361BFC21D67348A6CDC14B /* ScenarioIntroductionView.swift in Sources */,
 				122DBBF4BE47F788F5C17F43 /* SurviveCompletionView.swift in Sources */,
 				A170875CA3CB010CCCA57CEC /* SurviveWorldView.swift in Sources */,
+				7466BE637F6607152C900BEA /* JourneyIntroCardView.swift in Sources */,
 				344220F3AD6B1E7643353384 /* WelcomeOrbitalBackdrop.swift in Sources */,
+				271D23F02589FB57FBC3B22B /* LocalUserIdentity.swift in Sources */,
 				AEFE2AE1DD19A04E76FC00AD /* WelcomeView.swift in Sources */,
 				213849D453314E1383199153 /* WelcomeViewModel.swift in Sources */,
 				C813631BBBDCDC5F5F08F3A4 /* DailyDecision.swift in Sources */,
@@ -2119,6 +2138,7 @@
 				B53C96B03D5E3C79EBBDB094 /* FinancialEngineTests.swift in Sources */,
 				612AC77F7957C58CB504B86C /* GrowTests.swift in Sources */,
 				1FE9B9AA2586CE012D72A7C4 /* LearnTests.swift in Sources */,
+				4604F8C341551418A9EE58A5 /* LocalUserIdentityTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */,
