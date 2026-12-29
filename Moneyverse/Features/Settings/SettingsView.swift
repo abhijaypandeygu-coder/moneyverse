@@ -30,7 +30,7 @@ public struct SettingsView: View {
             .frame(maxWidth: .infinity)
         }
         .moneyverseBackground(.dashboard)
-        .navigationTitle("Settings")
+        .navigationTitle(coordinator.dependencies.languageManager.copy.settingsTitle)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -76,7 +76,7 @@ public struct SettingsView: View {
                             .foregroundStyle(SemanticColors.textSecondary)
                     }
                     Spacer()
-                    SecondaryButton("Change", systemImage: "globe") {
+                    SecondaryButton(coordinator.dependencies.languageManager.copy.changeButton, systemImage: "globe") {
                         isShowingLanguagePicker = true
                     }
                     .frame(maxWidth: 140)
@@ -87,7 +87,7 @@ public struct SettingsView: View {
 
     private var localProfileSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader("My Local Profile", eyebrow: "Private On-Device")
+            SectionHeader(coordinator.dependencies.languageManager.copy.myLocalProfile, eyebrow: "Private On-Device")
 
             StandardCard {
                 VStack(alignment: .leading, spacing: 10) {
@@ -129,7 +129,7 @@ public struct SettingsView: View {
 
     private var appearanceSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader("Appearance", eyebrow: "Module 2 Theme System")
+            SectionHeader(coordinator.dependencies.languageManager.copy.appearanceTitle, eyebrow: "Module 2 Theme System")
 
             StandardCard {
                 VStack(alignment: .leading, spacing: 12) {
@@ -151,7 +151,7 @@ public struct SettingsView: View {
 
     private var soundAndHapticsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader("Sound & Haptics", eyebrow: "Interactive Feedback")
+            SectionHeader(coordinator.dependencies.languageManager.copy.soundAndHapticsTitle, eyebrow: "Interactive Feedback")
 
             StandardCard {
                 VStack(alignment: .leading, spacing: 14) {

@@ -53,7 +53,7 @@ public struct ScenarioHubView: View {
             }
         }
         .moneyverseBackground(.simulation)
-        .navigationTitle("STORIES")
+        .navigationTitle(languageManager.copy.storiesTitle)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

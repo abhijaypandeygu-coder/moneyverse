@@ -79,7 +79,7 @@ public struct PersonalBudgetView: View {
             .frame(maxWidth: .infinity)
         }
         .moneyverseBackground(.dashboard)
-        .navigationTitle("MY BUDGET")
+        .navigationTitle(coordinator.dependencies.languageManager.copy.myBudgetTitle)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -153,7 +153,7 @@ public struct PersonalBudgetView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Money left this month")
+                    Text(coordinator.dependencies.languageManager.copy.moneyLeftThisMonth)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(BrandColors.ivory.opacity(0.72))
                     Text(snapshot.remaining.formatted())
@@ -216,7 +216,7 @@ public struct PersonalBudgetView: View {
             } label: {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("Add Expense")
+                        Text(coordinator.dependencies.languageManager.copy.addExpense)
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(BrandColors.navy)
                         Spacer()
@@ -241,7 +241,7 @@ public struct PersonalBudgetView: View {
             } label: {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("Can I afford it?")
+                        Text(coordinator.dependencies.languageManager.copy.canIAffordIt)
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(BrandColors.navy)
                         Spacer()
@@ -268,7 +268,7 @@ public struct PersonalBudgetView: View {
         StandardCard {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Spending Overview")
+                    Text(coordinator.dependencies.languageManager.copy.spendingOverview)
                         .moneyverseTypography(.cardTitle)
                         .foregroundStyle(SemanticColors.textPrimary)
                     Spacer()
@@ -414,7 +414,7 @@ public struct PersonalBudgetView: View {
 
     private var expenseHistorySection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader("Recent Expenses", eyebrow: "\(snapshot.expenses.count) recorded")
+            SectionHeader(coordinator.dependencies.languageManager.copy.recentExpenses, eyebrow: "\(snapshot.expenses.count) recorded")
 
             if snapshot.expenses.isEmpty {
                 InformationCard(

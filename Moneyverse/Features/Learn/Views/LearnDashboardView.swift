@@ -27,7 +27,7 @@ public struct LearnDashboardView: View {
             }
         }
         .moneyverseBackground(.dashboard)
-        .navigationTitle("LEARN")
+        .navigationTitle(languageManager.copy.learnTitle)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

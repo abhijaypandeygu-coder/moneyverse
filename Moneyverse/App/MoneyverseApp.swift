@@ -63,6 +63,7 @@ struct RootCoordinatorView: View {
         }
         .moneyverseTheme(coordinator.dependencies.appearanceManager)
         .environment(\.layoutDirection, coordinator.dependencies.languageManager.selectedLanguage.layoutDirection)
+        .id(coordinator.dependencies.languageManager.selectedLanguage)
         .animation(
             MotionManager.animation(AnimationPresets.editorialEaseOut, reduceMotion: reduceMotion),
             value: coordinator.appState

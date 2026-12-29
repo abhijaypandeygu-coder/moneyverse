@@ -249,6 +249,211 @@ public struct LocalizedCopy: Sendable {
         default: return "Hi, \(name) 👋"
         }
     }
+
+    public var settingsTitle: String {
+        switch language {
+        case .hindi: return "सेटिंग्स"
+        case .bengali: return "সেটিংস"
+        case .tamil: return "அமைப்புகள்"
+        case .telugu: return "సెట్టింగ్‌లు"
+        case .marathi: return "सेटिंग्ज"
+        case .gujarati: return "સેટિંગ્સ"
+        case .kannada: return "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+        case .malayalam: return "ക്രമീകരണങ്ങൾ"
+        case .punjabi: return "ਸੈਟਿੰਗਾਂ"
+        case .odia: return "ସେଟିଂସ୍"
+        case .urdu: return "ترتیبات"
+        default: return "Settings"
+        }
+    }
+
+    public var changeButton: String {
+        switch language {
+        case .hindi: return "बदलें"
+        case .bengali: return "পরিবর্তন করুন"
+        case .tamil: return "மாற்று"
+        case .telugu: return "మార్చు"
+        case .marathi: return "बदला"
+        case .gujarati: return "બદલો"
+        case .kannada: return "ಬದಲಾಯಿಸಿ"
+        case .malayalam: return "മാറ്റുക"
+        case .punjabi: return "ਬਦਲੋ"
+        case .odia: return "ବଦଳାନ୍ତୁ"
+        case .urdu: return "تبدیل کریں"
+        default: return "Change"
+        }
+    }
+
+    public var myLocalProfile: String {
+        switch language {
+        case .hindi: return "मेरी स्थानीय प्रोफ़ाइल"
+        case .bengali: return "আমার লোকাল প্রোফাইল"
+        case .tamil: return "எனது உள்ளூர் சுயவிவரம்"
+        case .telugu: return "నా లోకల్ ప్రొఫైల్"
+        case .marathi: return "माझे स्थानिक प्रोफाइल"
+        case .gujarati: return "મારી સ્થાનિક પ્રોફાઇલ"
+        case .kannada: return "ನನ್ನ ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್"
+        case .malayalam: return "എന്റെ പ്രാദേശിക പ്രൊഫൈൽ"
+        case .punjabi: return "ਮੇਰਾ ਲੋਕਲ ਪ੍ਰੋਫਾਈਲ"
+        case .odia: return "ମୋର ସ୍ଥାନୀୟ ପ୍ରୋଫାଇଲ୍"
+        case .urdu: return "میرا مقامی پروفائل"
+        default: return "My Local Profile"
+        }
+    }
+
+    public var appearanceTitle: String {
+        switch language {
+        case .hindi: return "थीम / दिखावट"
+        case .bengali: return "থিম / চেহারা"
+        case .tamil: return "தோற்றம்"
+        case .telugu: return "రూపం"
+        case .marathi: return "दिसणे / थीम"
+        case .gujarati: return "દેખાવ / થીમ"
+        case .kannada: return "ನೋಟ"
+        case .malayalam: return "രൂപം"
+        case .punjabi: return "ਦਿੱਖ"
+        case .odia: return "ଥିମ୍"
+        case .urdu: return "ظاہری شکل"
+        default: return "Appearance"
+        }
+    }
+
+    public var soundAndHapticsTitle: String {
+        switch language {
+        case .hindi: return "ध्वनि और हैप्टिक्स"
+        case .bengali: return "শব্দ ও হ্যাপটিক্স"
+        case .tamil: return "ஒலி & அதிர்வு"
+        case .telugu: return "ధ్వని & హాప్టిక్స్"
+        case .marathi: return "आवाज आणि हॅप्टिक्स"
+        case .gujarati: return "અવાજ અને હેપ્ટિક્સ"
+        case .urdu: return "آواز اور ہیپٹکس"
+        default: return "Sound & Haptics"
+        }
+    }
+
+    public var learnTitle: String {
+        switch language {
+        case .hindi: return "सीखें (LEARN)"
+        case .bengali: return "শিখুন (LEARN)"
+        case .tamil: return "கற்க (LEARN)"
+        case .telugu: return "నేర్చుకోండి (LEARN)"
+        case .marathi: return "शिका (LEARN)"
+        case .gujarati: return "શીખો (LEARN)"
+        case .kannada: return "ಕಲಿಯಿರಿ (LEARN)"
+        case .malayalam: return "പഠിക്കുക (LEARN)"
+        case .punjabi: return "ਸਿੱਖੋ (LEARN)"
+        case .odia: return "ଶିଖନ୍ତୁ (LEARN)"
+        case .urdu: return "سیکھیں (LEARN)"
+        default: return "LEARN"
+        }
+    }
+
+    public var storiesTitle: String {
+        switch language {
+        case .hindi: return "कहानियाँ (STORIES)"
+        case .bengali: return "গল্প (STORIES)"
+        case .tamil: return "கதைகள் (STORIES)"
+        case .telugu: return "కథలు (STORIES)"
+        case .marathi: return "गोष्टी (STORIES)"
+        case .gujarati: return "વાર્તાઓ (STORIES)"
+        case .kannada: return "ಕಥೆಗಳು (STORIES)"
+        case .malayalam: return "കഥകൾ (STORIES)"
+        case .punjabi: return "ਕਹਾਣੀਆਂ (STORIES)"
+        case .odia: return "ଗଳ୍ପ (STORIES)"
+        case .urdu: return "کہانیاں (STORIES)"
+        default: return "STORIES"
+        }
+    }
+
+    public var myBudgetTitle: String {
+        switch language {
+        case .hindi: return "मेरा बजट"
+        case .bengali: return "আমার বাজেট"
+        case .tamil: return "எனது பட்ஜெட்"
+        case .telugu: return "నా బడ్జెట్"
+        case .marathi: return "माझे बजेट"
+        case .gujarati: return "મારું બજેટ"
+        case .kannada: return "ನನ್ನ ಬಜೆಟ್"
+        case .malayalam: return "എന്റെ ബജറ്റ്"
+        case .punjabi: return "ਮੇਰਾ ਬਜਟ"
+        case .odia: return "ମୋର ବଜେଟ୍"
+        case .urdu: return "میرا بجٹ"
+        default: return "MY BUDGET"
+        }
+    }
+
+    public var moneyLeftThisMonth: String {
+        switch language {
+        case .hindi: return "इस महीने बचा हुआ पैसा"
+        case .bengali: return "এই মাসে বাকি টাকা"
+        case .tamil: return "இந்த மாதம் மீதமுள்ள பணம்"
+        case .telugu: return "ఈ నెల మిగిలిన డబ్బు"
+        case .marathi: return "या महिन्यात उरलेले पैसे"
+        case .gujarati: return "આ મહિને બાકી રહેલા પૈસા"
+        case .kannada: return "ಈ ತಿಂಗಳು ಉಳಿದ ಹಣ"
+        case .malayalam: return "ഈ മാസം ബാക്കിയുള്ള തുക"
+        case .punjabi: return "ਇਸ ਮਹੀਨੇ ਬਚੇ ਪੈਸੇ"
+        case .odia: return "ଏହି ମାସରେ ବାକି ଟଙ୍କା"
+        case .urdu: return "اس مہینے باقی رقم"
+        default: return "Money left this month"
+        }
+    }
+
+    public var addExpense: String {
+        switch language {
+        case .hindi: return "खर्च जोड़ें"
+        case .bengali: return "খরচ যোগ করুন"
+        case .tamil: return "செலவு சேர்"
+        case .telugu: return "ఖర్చు జోడించండి"
+        case .marathi: return "खर्च जोडा"
+        case .gujarati: return "ખર્ચ ઉમેરો"
+        case .kannada: return "ಖರ್ಚು ಸೇರಿಸಿ"
+        case .malayalam: return "ചെലവ് ചേർക്കുക"
+        case .punjabi: return "ਖਰਚਾ ਜੋੜੋ"
+        case .odia: return "ଖର୍ଚ୍ଚ ଯୋଡ଼ନ୍ତୁ"
+        case .urdu: return "خرچ شامل کریں"
+        default: return "Add Expense"
+        }
+    }
+
+    public var canIAffordIt: String {
+        switch language {
+        case .hindi: return "क्या मैं खरीद सकता हूँ?"
+        case .bengali: return "আমি কি এটি কিনতে পারি?"
+        case .tamil: return "இதை வாங்க முடியுமா?"
+        case .telugu: return "నేను దీన్ని కొనగలనా?"
+        case .marathi: return "मी हे घेऊ शकतो का?"
+        case .gujarati: return "શું હું ખરીદી શકું?"
+        case .urdu: return "کیا میں خرید سکتا ہوں؟"
+        default: return "Can I afford it?"
+        }
+    }
+
+    public var spendingOverview: String {
+        switch language {
+        case .hindi: return "खर्च का विवरण"
+        case .bengali: return "ব্যয়ের বিবরণ"
+        case .tamil: return "செலவு சுருக்கம்"
+        case .telugu: return "ఖర్చుల వివరాలు"
+        case .marathi: return "खर्चाचा आढावा"
+        case .gujarati: return "ખર્ચની વિગત"
+        case .urdu: return "اخراجات کا جائزہ"
+        default: return "Spending Overview"
+        }
+    }
+
+    public var recentExpenses: String {
+        switch language {
+        case .hindi: return "हाल के खर्च"
+        case .bengali: return "সাম্প্রতিক খরচ"
+        case .tamil: return "சமீபத்திய செலவுகள்"
+        case .telugu: return "ఇటీవలి ఖర్చులు"
+        case .marathi: return "अलीकडील खर्च"
+        case .gujarati: return "તાજેતરના ખર્ચ"
+        case .urdu: return "حالیہ اخراجات"
+        default: return "Recent Expenses"
+        }
+    }
 }
 
 /// Manages the user's preferred Indian language privately on the local device.
