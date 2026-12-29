@@ -6,7 +6,9 @@ import SwiftUI
 /// numeric transitions, Light/Dark quick toggle, and subtle sound/haptic feedback.
 public struct DashboardView: View {
     @State private var viewModel: DashboardViewModel
+    @State private var showMoreSection = false
     private let soundManager: SoundManager
+    private let languageManager: LanguageManager
     @Environment(\.colorScheme) private var colorScheme
 
     public init(coordinator: AppCoordinator) {
@@ -16,11 +18,13 @@ public struct DashboardView: View {
         )
         self._viewModel = State(initialValue: vm)
         self.soundManager = coordinator.dependencies.soundManager
+        self.languageManager = coordinator.dependencies.languageManager
     }
 
     public var body: some View {
+        let copy = languageManager.copy
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 18) {
                 if let errorMessage = viewModel.persistenceErrorMessage {
                     errorBanner(message: errorMessage)
                 }
@@ -38,19 +42,17 @@ public struct DashboardView: View {
                 )
                 .moneyverseAppear(delay: 0.00)
 
-                // Band 1: Financial Snapshot
-                VStack(alignment: .leading, spacing: 14) {
+                // Band 1: Compact Financial Snapshot
+                VStack(alignment: .leading, spacing: 12) {
                     CashBalanceCard(summary: viewModel.summary)
                         .moneyverseShimmer(duration: 4.6, opacity: 0.14)
-                    NetWorthCard(summary: viewModel.summary)
-                        .moneyverseOrbitBorder(duration: 14.0, opacity: 0.24)
                     SavingsDebtOverview(summary: viewModel.summary)
                 }
-                .moneyverseAppear(delay: 0.05)
+                .moneyverseAppear(delay: 0.04)
 
                 // Band 2: Quick Actions (2x2 Grid right above the fold)
-                VStack(alignment: .leading, spacing: 12) {
-                    SectionHeader("Quick Access", eyebrow: "Your Financial Toolkit")
+                VStack(alignment: .leading, spacing: 10) {
+                    SectionHeader(copy.quickAccess, eyebrow: copy.toolkitEyebrow)
 
                     LazyVGrid(
                         columns: [
@@ -60,8 +62,8 @@ public struct DashboardView: View {
                         spacing: 12
                     ) {
                         quickTile(
-                            title: "MY BUDGET",
-                            subtitle: "Budget & Expenses",
+                            title: copy.myBudgetTitle,
+                            subtitle: copy.budgetSubtitle,
                             icon: "wallet.pass.fill",
                             tint: BrandColors.gold
                         ) {
@@ -70,8 +72,8 @@ public struct DashboardView: View {
                         }
 
                         quickTile(
-                            title: "LEARN",
-                            subtitle: "Reels & Audio",
+                            title: copy.learnTitle,
+                            subtitle: copy.reelsSubtitle,
                             icon: "play.rectangle.fill",
                             tint: BrandColors.positiveGreen
                         ) {
@@ -80,8 +82,8 @@ public struct DashboardView: View {
                         }
 
                         quickTile(
-                            title: "STORIES",
-                            subtitle: "Branching Narratives",
+                            title: copy.storiesTitle,
+                            subtitle: copy.storiesSubtitle,
                             icon: "text.book.closed.fill",
                             tint: BrandColors.riskCoral
                         ) {
@@ -90,8 +92,8 @@ public struct DashboardView: View {
                         }
 
                         quickTile(
-                            title: "FINAL REPORT",
-                            subtitle: "Charts & Reflection",
+                            title: copy.finalReportTitle,
+                            subtitle: copy.reportSubtitle,
                             icon: "doc.richtext.fill",
                             tint: Color(hex: "6B9BD1")
                         ) {
@@ -100,7 +102,7 @@ public struct DashboardView: View {
                         }
                     }
                 }
-                .moneyverseAppear(delay: 0.10)
+                .moneyverseAppear(delay: 0.08)
 
                 // Band 3: 3 Interconnected Worlds (DETECT · GROW · RIPPLE)
                 WorldNavigationSection(
@@ -110,61 +112,73 @@ public struct DashboardView: View {
                         viewModel.openWorld(world)
                     }
                 )
-                .moneyverseAppear(delay: 0.15)
+                .moneyverseAppear(delay: 0.12)
 
-                // Band 4: Stability & Journey Progress
-                VStack(alignment: .leading, spacing: 14) {
+                // Band 4: Compact Stability + Performance Row
+                VStack(spacing: 12) {
                     StabilityOverviewCard(stability: viewModel.stability) {
                         soundManager.play(.tap)
                         viewModel.isShowingStabilityExplanation = true
                     }
-                    JourneyProgressView(progress: viewModel.journeyProgress)
-                }
-                .moneyverseAppear(delay: 0.20)
 
-                // Band 5: Performance, Daily Prompt, Goals & Insights
-                VStack(alignment: .leading, spacing: 18) {
-                    WorldNavigationCard(
-                        route: .performance,
-                        statusText: "Scores, Badges & Evaluation"
+                    quickTile(
+                        title: copy.performanceTitle,
+                        subtitle: copy.performanceSubtitle,
+                        icon: "chart.bar.doc.horizontal.fill",
+                        tint: BrandColors.gold
                     ) {
                         soundManager.play(.confirm)
                         viewModel.openPerformance()
                     }
-
-                    DecisionOfTheDayCard(
-                        decision: viewModel.dailyDecision,
-                        onExplore: {
-                            soundManager.play(.ripple)
-                            viewModel.openDailyDecisionWorld()
-                        }
-                    )
-
-                    GoalsOverviewView(
-                        goals: viewModel.topGoals,
-                        completedMilestonesCount: viewModel.completedMilestonesCount,
-                        totalMilestonesCount: viewModel.profile.milestones.count,
-                        onSelectGoal: { goal in
-                            soundManager.play(.tap)
-                            viewModel.openGoalDetail(goal)
-                        },
-                        onViewAll: {
-                            soundManager.play(.tap)
-                            viewModel.openGoals()
-                        }
-                    )
-
-                    InsightsEntryView(
-                        insights: viewModel.recentInsights,
-                        onOpenInsights: {
-                            soundManager.play(.tap)
-                            viewModel.openInsights()
-                        }
-                    )
                 }
-                .moneyverseAppear(delay: 0.24)
+                .moneyverseAppear(delay: 0.16)
+
+                // Band 5: Collapsible Secondary Details (keeps Home short!)
+                DisclosureGroup(isExpanded: $showMoreSection) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        NetWorthCard(summary: viewModel.summary)
+                            .moneyverseOrbitBorder(duration: 14.0, opacity: 0.24)
+                        JourneyProgressView(progress: viewModel.journeyProgress)
+                        DecisionOfTheDayCard(
+                            decision: viewModel.dailyDecision,
+                            onExplore: {
+                                soundManager.play(.ripple)
+                                viewModel.openDailyDecisionWorld()
+                            }
+                        )
+                        GoalsOverviewView(
+                            goals: viewModel.topGoals,
+                            completedMilestonesCount: viewModel.completedMilestonesCount,
+                            totalMilestonesCount: viewModel.profile.milestones.count,
+                            onSelectGoal: { goal in
+                                soundManager.play(.tap)
+                                viewModel.openGoalDetail(goal)
+                            },
+                            onViewAll: {
+                                soundManager.play(.tap)
+                                viewModel.openGoals()
+                            }
+                        )
+                        InsightsEntryView(
+                            insights: viewModel.recentInsights,
+                            onOpenInsights: {
+                                soundManager.play(.tap)
+                                viewModel.openInsights()
+                            }
+                        )
+                    }
+                    .padding(.top, 12)
+                } label: {
+                    Text(copy.moreSectionTitle)
+                        .moneyverseTypography(.cardTitle)
+                        .foregroundStyle(SemanticColors.textPrimary)
+                }
+                .tint(SemanticColors.accent)
+                .padding(16)
+                .background(SemanticColors.surface)
+                .clipShape(RoundedRectangle(cornerRadius: AccessibilityConstants.cardCornerRadius, style: .continuous))
             }
-            .padding(20)
+            .padding(18)
             .frame(maxWidth: 960)
             .frame(maxWidth: .infinity)
         }

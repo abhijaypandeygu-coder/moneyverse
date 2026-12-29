@@ -454,6 +454,136 @@ public struct LocalizedCopy: Sendable {
         default: return "Recent Expenses"
         }
     }
+
+    public var quickAccess: String {
+        switch language {
+        case .hindi: return "त्वरित पहुँच"
+        case .bengali: return "দ্রুত প্রবেশ"
+        case .tamil: return "விரைவு அணுகல்"
+        case .telugu: return "త్వరిత యాక్సెస్"
+        case .marathi: return "त्वरित प्रवेश"
+        case .gujarati: return "ઝડપી ઍક્સેસ"
+        case .urdu: return "فوری رسائی"
+        default: return "Quick Access"
+        }
+    }
+
+    public var toolkitEyebrow: String {
+        switch language {
+        case .hindi: return "आपके वित्तीय उपकरण"
+        case .bengali: return "আপনার আর্থিক টুলকিট"
+        case .tamil: return "உங்கள் நிதி கருவிகள்"
+        case .telugu: return "మీ ఆర్థిక సాధనాలు"
+        case .marathi: return "तुमचे आर्थिक साधने"
+        case .gujarati: return "તમારા નાણાકીય સાધનો"
+        case .urdu: return "آپ کے مالی اوزار"
+        default: return "Your Financial Toolkit"
+        }
+    }
+
+    public var budgetSubtitle: String {
+        switch language {
+        case .hindi: return "बजट और खर्च"
+        case .bengali: return "বাজেট ও খরচ"
+        case .tamil: return "பட்ஜெட் & செலவுகள்"
+        case .telugu: return "బడ్జెట్ & ఖర్చులు"
+        case .marathi: return "बजेट आणि खर्च"
+        case .gujarati: return "બજેટ અને ખર્ચ"
+        case .urdu: return "بجٹ اور اخراجات"
+        default: return "Budget & Expenses"
+        }
+    }
+
+    public var reelsSubtitle: String {
+        switch language {
+        case .hindi: return "रील्स और ऑडियो"
+        case .bengali: return "রিলস ও অডিও"
+        case .tamil: return "ரீல்ஸ் & ஆடியோ"
+        case .telugu: return "రీల్స్ & ఆడియో"
+        case .marathi: return "रील्स आणि ऑडिओ"
+        case .gujarati: return "રીલ્સ અને ઓડિયો"
+        case .urdu: return "ریلز اور آڈیو"
+        default: return "Reels & Audio"
+        }
+    }
+
+    public var storiesSubtitle: String {
+        switch language {
+        case .hindi: return "इंटरैक्टिव कहानियाँ"
+        case .bengali: return "ইন্টারেক্টিভ গল্প"
+        case .tamil: return "கதைகள்"
+        case .telugu: return "కథలు"
+        case .marathi: return "इंटरअ‍ॅक्टिव्ह गोष्टी"
+        case .gujarati: return "વાર્તાઓ"
+        case .urdu: return "کہانیاں"
+        default: return "Branching Narratives"
+        }
+    }
+
+    public var finalReportTitle: String {
+        switch language {
+        case .hindi: return "अंतिम रिपोर्ट"
+        case .bengali: return "চূড়ান্ত রিপোর্ট"
+        case .tamil: return "இறுதி அறிக்கை"
+        case .telugu: return "తుది నివేదిక"
+        case .marathi: return "अंतिम अहवाल"
+        case .gujarati: return "અંતિમ અહેવાલ"
+        case .urdu: return "حتمی رپورٹ"
+        default: return "FINAL REPORT"
+        }
+    }
+
+    public var reportSubtitle: String {
+        switch language {
+        case .hindi: return "चार्ट और समीक्षा"
+        case .bengali: return "চার্ট ও পর্যালোচনা"
+        case .tamil: return "வரைபடங்கள்"
+        case .telugu: return "చార్ట్‌లు"
+        case .marathi: return "तक्ते आणि आढावा"
+        case .gujarati: return "ચાર્ટ અને સમીક્ષા"
+        case .urdu: return "چارٹ اور جائزہ"
+        default: return "Charts & Reflection"
+        }
+    }
+
+    public var performanceTitle: String {
+        switch language {
+        case .hindi: return "प्रदर्शन"
+        case .bengali: return "পারফরম্যান্স"
+        case .tamil: return "செயல்திறன்"
+        case .telugu: return "పనితీరు"
+        case .marathi: return "कामगिरी"
+        case .gujarati: return "પ્રદર્શન"
+        case .urdu: return "کارکردگی"
+        default: return "PERFORMANCE"
+        }
+    }
+
+    public var performanceSubtitle: String {
+        switch language {
+        case .hindi: return "स्कोर और बैज"
+        case .bengali: return "স্কোর ও ব্যাজ"
+        case .tamil: return "மதிப்பெண் & பேட்ஜ்கள்"
+        case .telugu: return "స్కోర్లు & బ్యాడ్జ్‌లు"
+        case .marathi: return "गुण आणि बॅजेस"
+        case .gujarati: return "સ્કોર અને બેજ"
+        case .urdu: return "اسکور اور بیجز"
+        default: return "Scores, Badges & Evaluation"
+        }
+    }
+
+    public var moreSectionTitle: String {
+        switch language {
+        case .hindi: return "दैनिक प्रश्न, लक्ष्य और सुझाव"
+        case .bengali: return "দৈনিক প্রশ্ন, লক্ষ্য ও পরামর্শ"
+        case .tamil: return "இலக்குகள் & ஆலோசனைகள்"
+        case .telugu: return "లక్ష్యాలు & సూచనలు"
+        case .marathi: return "दैनंदिन प्रश्न आणि उद्दिष्टे"
+        case .gujarati: return "લક્ષ્યો અને સૂચનો"
+        case .urdu: return "روزانہ سوالات اور اہداف"
+        default: return "Daily Prompt, Goals & Insights"
+        }
+    }
 }
 
 /// Manages the user's preferred Indian language privately on the local device.
