@@ -32,14 +32,6 @@ public struct CashBalanceCard: View {
                 .foregroundStyle(BrandColors.ivory)
                 .contentTransition(reduceMotion ? .identity : .numericText())
 
-            HStack(spacing: 16) {
-                Text("Starting balance: \(summary.initialBalance.formatted())")
-                    .moneyverseTypography(.caption)
-                    .foregroundStyle(BrandColors.mistNeutral)
-
-                Spacer(minLength: 0)
-            }
-
             if let movement = summary.recentMovementSummary {
                 Text(movement)
                     .moneyverseTypography(.bodySecondary)
@@ -64,7 +56,7 @@ public struct CashBalanceCard: View {
         .shadow(color: BrandColors.navy.opacity(0.18), radius: 16, x: 0, y: 8)
         .accessibleCardElement(
             label: "Available Cash",
-            value: "\(summary.availableCash.formatted()), starting balance \(summary.initialBalance.formatted())"
+            value: summary.availableCash.formatted()
         )
     }
 }
