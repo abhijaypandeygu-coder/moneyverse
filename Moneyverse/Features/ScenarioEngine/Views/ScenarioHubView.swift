@@ -5,6 +5,7 @@ import SwiftUI
 public struct ScenarioHubView: View {
     @State private var viewModel: ScenarioHubViewModel
     @State private var isReelsMode = true
+    @State private var narrator = ReelSpeechNarrator()
     private let soundManager: SoundManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -69,6 +70,9 @@ public struct ScenarioHubView: View {
                 }
             }
         }
+        .onDisappear {
+            narrator.stop()
+        }
     }
 
     private var storyReelsFeed: some View {
@@ -110,6 +114,13 @@ public struct ScenarioHubView: View {
 
                 Spacer()
 
+                HStack {
+                    Spacer()
+                    ReelVectorArtworkView(world: scenario.world)
+                    Spacer()
+                }
+                .padding(.vertical, 6)
+
                 Text(scenario.difficulty.rawValue.uppercased())
                     .font(.caption.weight(.bold))
                     .tracking(2.0)
@@ -125,15 +136,38 @@ public struct ScenarioHubView: View {
                     .foregroundStyle(BrandColors.ivory.opacity(0.9))
                     .lineSpacing(5)
 
-                PrimaryButton(
-                    status == .inProgress ? "Resume Story" : "Play Interactive Story",
-                    systemImage: "play.fill",
-                    style: .goldOnDark
-                ) {
-                    soundManager.play(status == .locked ? .warning : .confirm)
-                    viewModel.startOrResumeScenario(scenario)
+                let isNarrating = narrator.activeCardID == scenario.id && narrator.isSpeaking
+                HStack(spacing: 12) {
+                    PrimaryButton(
+                        status == .inProgress ? "Resume Story" : "Play Interactive Story",
+                        systemImage: "play.fill",
+                        style: .goldOnDark
+                    ) {
+                        narrator.stop()
+                        soundManager.play(status == .locked ? .warning : .confirm)
+                        viewModel.startOrResumeScenario(scenario)
+                    }
+                    .frame(maxWidth: 300)
+
+                    Button {
+                        soundManager.play(.tap)
+                        let script = "\(scenario.title). \(scenario.summary)"
+                        narrator.toggle(cardID: scenario.id, text: script)
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2.fill")
+                                .symbolEffect(.pulse, isActive: isNarrating)
+                            Text(isNarrating ? "Stop" : "Listen")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .foregroundStyle(isNarrating ? BrandColors.navy : BrandColors.gold)
+                        .padding(.horizontal, 18)
+                        .frame(minHeight: 52)
+                        .background(isNarrating ? BrandColors.gold : Color.white.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .accessibilityLabel(isNarrating ? "Stop story narration" : "Listen to story summary")
                 }
-                .frame(maxWidth: 320)
                 .padding(.top, 6)
 
                 HStack {

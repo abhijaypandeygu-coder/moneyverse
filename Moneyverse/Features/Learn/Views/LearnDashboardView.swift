@@ -6,6 +6,7 @@ public struct LearnDashboardView: View {
     @State private var viewModel: LearnViewModel
     @State private var isReelsMode = true
     @State private var likedLessonIDs: Set<String> = []
+    @State private var narrator = ReelSpeechNarrator()
     private let soundManager: SoundManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -58,6 +59,9 @@ public struct LearnDashboardView: View {
                 soundManager.play(.tap)
                 viewModel.openConcept(related)
             }
+        }
+        .onDisappear {
+            narrator.stop()
         }
     }
 
@@ -112,6 +116,13 @@ public struct LearnDashboardView: View {
 
                     Spacer()
 
+                    HStack {
+                        Spacer()
+                        ReelVectorArtworkView(world: lesson.world)
+                        Spacer()
+                    }
+                    .padding(.vertical, 4)
+
                     Text(lesson.title)
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .foregroundStyle(BrandColors.ivory)
@@ -165,6 +176,24 @@ public struct LearnDashboardView: View {
 
                 // Right-side Reels Action Rail
                 VStack(spacing: 22) {
+                    let isNarrating = narrator.activeCardID == lesson.id && narrator.isSpeaking
+                    Button {
+                        soundManager.play(.tap)
+                        let script = "\(lesson.title). \(lesson.shortExplanation) Example: \(lesson.example) Key takeaway: \(lesson.keyTakeaway)"
+                        narrator.toggle(cardID: lesson.id, text: script)
+                    } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2")
+                                .font(.title2.weight(.semibold))
+                                .foregroundStyle(isNarrating ? BrandColors.gold : BrandColors.ivory)
+                                .symbolEffect(.pulse, isActive: isNarrating)
+                            Text(isNarrating ? "Stop" : "Listen")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BrandColors.ivory.opacity(0.85))
+                        }
+                    }
+                    .accessibilityLabel(isNarrating ? "Stop audio narration" : "Listen to lesson audio")
+
                     Button {
                         soundManager.play(.tap)
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) {
