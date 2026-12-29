@@ -82,6 +82,10 @@ public final class DashboardViewModel {
         coordinator.openRoute(.learn)
     }
 
+    public func openPerformance() {
+        coordinator.openRoute(.performance)
+    }
+
     public func toggleAppearance(currentColorScheme: ColorScheme) {
         let target: ThemeMode = currentColorScheme == .dark ? .light : .dark
         coordinator.dependencies.appearanceManager.setThemeMode(target)

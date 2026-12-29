@@ -113,6 +113,7 @@ public final class AppCoordinator {
         SavingsService().clearGrowProgress()
         TimelineBranchService().clearAllBranches()
         LearningProgressService().clearAll()
+        PerformancePersistenceService().clearAll()
         if dependencies.onboardingStorage.hasCompletedOnboarding {
             appState = .dashboard
         }
@@ -129,6 +130,7 @@ public final class AppCoordinator {
         SavingsService().clearGrowProgress()
         TimelineBranchService().clearAllBranches()
         LearningProgressService().clearAll()
+        PerformancePersistenceService().clearAll()
 
         if let destination {
             appState = destination
@@ -146,6 +148,7 @@ public final class AppCoordinator {
         SavingsService().clearGrowProgress()
         TimelineBranchService().clearAllBranches()
         LearningProgressService().clearAll()
+        PerformancePersistenceService().clearAll()
         dependencies.onboardingStorage.resetOnboarding()
         appState = .welcome
     }

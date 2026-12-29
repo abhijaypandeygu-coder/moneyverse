@@ -57,6 +57,9 @@ public struct NavigationDestinationView: View {
         case .learn:
             LearnDashboardView(coordinator: coordinator)
 
+        case .performance:
+            PerformanceDashboardView(coordinator: coordinator)
+
         case .designSystemPreview:
             DesignSystemPreviewView(appearanceManager: coordinator.dependencies.appearanceManager)
 

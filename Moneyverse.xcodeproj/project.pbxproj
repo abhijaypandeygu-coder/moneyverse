@@ -194,6 +194,13 @@
 		D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */; };
 		A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */; };
 		13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */; };
+		7461571B84ACD2A8F5BB792B /* AchievementDefinitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 053FE9D27303DFB4B6C105B4 /* AchievementDefinitions.swift */; };
+		F37BC8EF5F07CA76F9AF61B0 /* AchievementEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09197AB74CD150608C062BCC /* AchievementEngine.swift */; };
+		15D8C487B0B3407C09C06C32 /* PerformanceScoringEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0539FE036D58E5140A06EAD4 /* PerformanceScoringEngines.swift */; };
+		FD46CF72B1F5DD71FB9E39CA /* PerformanceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D9A8358AE53DB193EA6FAD /* PerformanceModels.swift */; };
+		151FCC3523A54213D5C3EDC4 /* PerformancePersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DB04CD4503C4C330B8B1E0 /* PerformancePersistenceService.swift */; };
+		7FFE9C86CAF44E81A910D911 /* PerformanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C50E25B87F2CF1EB11BE6A8 /* PerformanceViewModel.swift */; };
+		6C17CB75C82FC4087C03DF2D /* PerformanceDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2353037335669FA97C10F59C /* PerformanceDashboardView.swift */; };
 		4B3986C21CA20B6050BB754C /* ConsequenceRuleLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF6FFF9709BD82AD50B1151 /* ConsequenceRuleLibrary.swift */; };
 		51CE67DC9D7E66C9AFD0D0B1 /* Consequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A039C1B0DC1C5BE248C42FBC /* Consequence.swift */; };
 		58B6C497DC3D9C3EF62CC077 /* FutureComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1512D127944DBE7596BC5DB9 /* FutureComparison.swift */; };
@@ -271,6 +278,7 @@
 		1FE9B9AA2586CE012D72A7C4 /* LearnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */; };
 		6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04A351EB5957375ACAF71F /* NavigationTests.swift */; };
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
+		97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E46E650D23925DB3DCE383A /* PerformanceTests.swift */; };
 		A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
 		1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */; };
@@ -476,6 +484,13 @@
 		BF3837901EE7FE1AE0F3B894 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingPage.swift"; path = "Moneyverse/Features/Onboarding/OnboardingPage.swift"; sourceTree = "<group>"; };
 		202D3FF1E4819A61D2C0EEE3 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "Moneyverse/Features/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
 		7087DD52CE1318CC05231887 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingViewModel.swift"; path = "Moneyverse/Features/Onboarding/OnboardingViewModel.swift"; sourceTree = "<group>"; };
+		053FE9D27303DFB4B6C105B4 /* AchievementDefinitions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AchievementDefinitions.swift"; path = "Moneyverse/Features/Performance/Data/AchievementDefinitions.swift"; sourceTree = "<group>"; };
+		09197AB74CD150608C062BCC /* AchievementEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AchievementEngine.swift"; path = "Moneyverse/Features/Performance/Engines/AchievementEngine.swift"; sourceTree = "<group>"; };
+		0539FE036D58E5140A06EAD4 /* PerformanceScoringEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceScoringEngines.swift"; path = "Moneyverse/Features/Performance/Engines/PerformanceScoringEngines.swift"; sourceTree = "<group>"; };
+		91D9A8358AE53DB193EA6FAD /* PerformanceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceModels.swift"; path = "Moneyverse/Features/Performance/Models/PerformanceModels.swift"; sourceTree = "<group>"; };
+		09DB04CD4503C4C330B8B1E0 /* PerformancePersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformancePersistenceService.swift"; path = "Moneyverse/Features/Performance/Services/PerformancePersistenceService.swift"; sourceTree = "<group>"; };
+		6C50E25B87F2CF1EB11BE6A8 /* PerformanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceViewModel.swift"; path = "Moneyverse/Features/Performance/ViewModels/PerformanceViewModel.swift"; sourceTree = "<group>"; };
+		2353037335669FA97C10F59C /* PerformanceDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceDashboardView.swift"; path = "Moneyverse/Features/Performance/Views/PerformanceDashboardView.swift"; sourceTree = "<group>"; };
 		CAF6FFF9709BD82AD50B1151 /* ConsequenceRuleLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ConsequenceRuleLibrary.swift"; path = "Moneyverse/Features/Ripple/Data/ConsequenceRuleLibrary.swift"; sourceTree = "<group>"; };
 		A039C1B0DC1C5BE248C42FBC /* Consequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Consequence.swift"; path = "Moneyverse/Features/Ripple/Models/Consequence.swift"; sourceTree = "<group>"; };
 		1512D127944DBE7596BC5DB9 /* FutureComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FutureComparison.swift"; path = "Moneyverse/Features/Ripple/Models/FutureComparison.swift"; sourceTree = "<group>"; };
@@ -553,6 +568,7 @@
 		468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LearnTests.swift"; path = "Moneyverse/MoneyverseTests/LearnTests.swift"; sourceTree = "<group>"; };
 		0B04A351EB5957375ACAF71F /* NavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationTests.swift"; path = "Moneyverse/MoneyverseTests/NavigationTests.swift"; sourceTree = "<group>"; };
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
+		6E46E650D23925DB3DCE383A /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceTests.swift"; path = "Moneyverse/MoneyverseTests/PerformanceTests.swift"; sourceTree = "<group>"; };
 		7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleTests.swift"; path = "Moneyverse/MoneyverseTests/RippleTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
 		523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveTests.swift"; path = "Moneyverse/MoneyverseTests/SurviveTests.swift"; sourceTree = "<group>"; };
@@ -907,6 +923,7 @@
 				2AF8A39E7E58B46B8E20A578 /* Insights */,
 				8483330CE62F514C39267E6C /* Learn */,
 				BF41B1DD53B63941B5537FCD /* Onboarding */,
+				4B0C1690A562E8F9212FE691 /* Performance */,
 				27EC5EC3FF74C3B34D89F863 /* Ripple */,
 				CF776DD30828E17B8FCC80BB /* Settings */,
 				6C3E9F718D367BA2CA9D7A75 /* Survive */,
@@ -1226,6 +1243,68 @@
 			name = "Components";
 			sourceTree = "<group>";
 		};
+		4B0C1690A562E8F9212FE691 /* Performance */ = {
+			isa = PBXGroup;
+			children = (
+				58A1FC386A85225D857E4B53 /* Data */,
+				213DAC17073F7E549467D823 /* Engines */,
+				0790446F9B81676CE40D7C1B /* Models */,
+				42AA8EE53924822A2C1D989C /* Services */,
+				756950A9A767DCAA99F4188A /* ViewModels */,
+				99593CD1ECBE581566AA3E9D /* Views */,
+			);
+			name = "Performance";
+			sourceTree = "<group>";
+		};
+		58A1FC386A85225D857E4B53 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				053FE9D27303DFB4B6C105B4 /* AchievementDefinitions.swift */,
+			);
+			name = "Data";
+			sourceTree = "<group>";
+		};
+		213DAC17073F7E549467D823 /* Engines */ = {
+			isa = PBXGroup;
+			children = (
+				09197AB74CD150608C062BCC /* AchievementEngine.swift */,
+				0539FE036D58E5140A06EAD4 /* PerformanceScoringEngines.swift */,
+			);
+			name = "Engines";
+			sourceTree = "<group>";
+		};
+		0790446F9B81676CE40D7C1B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				91D9A8358AE53DB193EA6FAD /* PerformanceModels.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		42AA8EE53924822A2C1D989C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				09DB04CD4503C4C330B8B1E0 /* PerformancePersistenceService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		756950A9A767DCAA99F4188A /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				6C50E25B87F2CF1EB11BE6A8 /* PerformanceViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		99593CD1ECBE581566AA3E9D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2353037335669FA97C10F59C /* PerformanceDashboardView.swift */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
 		27EC5EC3FF74C3B34D89F863 /* Ripple */ = {
 			isa = PBXGroup;
 			children = (
@@ -1423,6 +1502,7 @@
 				468DBDBCFA039F1DA3AB3DCC /* LearnTests.swift */,
 				0B04A351EB5957375ACAF71F /* NavigationTests.swift */,
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
+				6E46E650D23925DB3DCE383A /* PerformanceTests.swift */,
 				7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
 				523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */,
@@ -1719,6 +1799,13 @@
 				D2AC8945E6BC2D531A5DA2AA /* OnboardingPage.swift in Sources */,
 				A09BFF5FB07F1FF13F379C6A /* OnboardingView.swift in Sources */,
 				13CF72625E4181E9BA68EFA2 /* OnboardingViewModel.swift in Sources */,
+				7461571B84ACD2A8F5BB792B /* AchievementDefinitions.swift in Sources */,
+				F37BC8EF5F07CA76F9AF61B0 /* AchievementEngine.swift in Sources */,
+				15D8C487B0B3407C09C06C32 /* PerformanceScoringEngines.swift in Sources */,
+				FD46CF72B1F5DD71FB9E39CA /* PerformanceModels.swift in Sources */,
+				151FCC3523A54213D5C3EDC4 /* PerformancePersistenceService.swift in Sources */,
+				7FFE9C86CAF44E81A910D911 /* PerformanceViewModel.swift in Sources */,
+				6C17CB75C82FC4087C03DF2D /* PerformanceDashboardView.swift in Sources */,
 				4B3986C21CA20B6050BB754C /* ConsequenceRuleLibrary.swift in Sources */,
 				51CE67DC9D7E66C9AFD0D0B1 /* Consequence.swift in Sources */,
 				58B6C497DC3D9C3EF62CC077 /* FutureComparison.swift in Sources */,
@@ -1803,6 +1890,7 @@
 				1FE9B9AA2586CE012D72A7C4 /* LearnTests.swift in Sources */,
 				6CA22A887811F770872FBA06 /* NavigationTests.swift in Sources */,
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
+				97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */,
 				A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
 				1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */,

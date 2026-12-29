@@ -66,13 +66,23 @@ public struct DashboardView: View {
                 )
                 .moneyverseAppear(delay: 0.18)
 
-                // Band 3.5: LEARN Knowledge Hub
-                WorldNavigationCard(
-                    route: .learn,
-                    statusText: "Knowledge & Reflection"
-                ) {
-                    soundManager.play(.confirm)
-                    viewModel.openLearn()
+                // Band 3.5: LEARN & PERFORMANCE Hubs
+                VStack(spacing: 12) {
+                    WorldNavigationCard(
+                        route: .learn,
+                        statusText: "Knowledge & Reflection"
+                    ) {
+                        soundManager.play(.confirm)
+                        viewModel.openLearn()
+                    }
+
+                    WorldNavigationCard(
+                        route: .performance,
+                        statusText: "Scores, Badges & Report"
+                    ) {
+                        soundManager.play(.confirm)
+                        viewModel.openPerformance()
+                    }
                 }
                 .moneyverseAppear(delay: 0.21)
 

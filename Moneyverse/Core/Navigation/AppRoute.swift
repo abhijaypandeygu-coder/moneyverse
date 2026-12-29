@@ -19,6 +19,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
     case goals
     case goalDetail(String)
     case learn
+    case performance
     case designSystemPreview
 
     public var id: String {
@@ -36,6 +37,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .goals: return "goals"
         case .goalDetail(let goalID): return "goalDetail.\(goalID)"
         case .learn: return "learn"
+        case .performance: return "performance"
         case .designSystemPreview: return "designSystemPreview"
         }
     }
@@ -45,7 +47,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         switch self {
         case .worldSurvive, .worldDetect, .worldGrow, .worldRipple:
             return true
-        case .welcome, .onboarding, .dashboard, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .designSystemPreview:
+        case .welcome, .onboarding, .dashboard, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .designSystemPreview:
             return false
         }
     }
@@ -56,7 +58,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .welcome, .onboarding, .dashboard:
             return false
         case .worldSurvive, .worldDetect, .worldGrow, .worldRipple,
-             .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .designSystemPreview:
+             .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .designSystemPreview:
             return true
         }
     }
@@ -76,6 +78,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .goals: return "Goals & Milestones"
         case .goalDetail: return "Goal Details"
         case .learn: return "LEARN"
+        case .performance: return "PERFORMANCE"
         case .designSystemPreview: return "Design System Lab"
         }
     }
@@ -95,6 +98,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .goals: return "Track financial goals, objectives, and achievements."
         case .goalDetail: return "Inspect progress and learning outcomes."
         case .learn: return "Financial lessons, concept library, scam safety, and personalized reflection."
+        case .performance: return "Stability, awareness, planning scores, achievements, and final evaluation."
         case .designSystemPreview: return "Inspect colors, typography, components, motion, and themes."
         }
     }
@@ -114,6 +118,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .goals: return "target"
         case .goalDetail: return "flag.checkered"
         case .learn: return "book.pages.fill"
+        case .performance: return "chart.bar.doc.horizontal.fill"
         case .designSystemPreview: return "paintpalette"
         }
     }
@@ -126,7 +131,7 @@ public enum AppRoute: Hashable, Identifiable, Codable, Sendable {
         case .worldDetect: return .worldDetect
         case .worldGrow: return .worldGrow
         case .worldRipple: return .worldRipple
-        case .welcome, .onboarding, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .designSystemPreview:
+        case .welcome, .onboarding, .financialProfile, .insights, .settings, .goals, .goalDetail, .learn, .performance, .designSystemPreview:
             return nil
         }
     }
