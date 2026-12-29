@@ -37,6 +37,7 @@
 		5E5752ACBF3BC4220A618D31 /* MoneyRoundingPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11EDF5F9181A6C903B8025E /* MoneyRoundingPolicy.swift */; };
 		D5621CC554CA17F3AEEF77C2 /* FinancialStateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E29C84E7388E7B64350FFA /* FinancialStateService.swift */; };
 		320BB0D4AB8A8C466CD0DC04 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDF4715C1E7DA4A9791BFF05 /* AppLanguage.swift */; };
+		7C225C954C5501CDC26EB4FD /* ReelContentLocalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39228C31ABD4BC5C0FCA170 /* ReelContentLocalizer.swift */; };
 		7F8EA8FF10DE211277E5DA18 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28641977C158EBB9E4F95E7E /* AppRoute.swift */; };
 		127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */; };
 		E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7883886E3CD072BA221C9F84 /* NavigationManager.swift */; };
@@ -364,6 +365,7 @@
 		D11EDF5F9181A6C903B8025E /* MoneyRoundingPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MoneyRoundingPolicy.swift"; path = "Moneyverse/Core/FinancialEngine/Money/MoneyRoundingPolicy.swift"; sourceTree = "<group>"; };
 		63E29C84E7388E7B64350FFA /* FinancialStateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialStateService.swift"; path = "Moneyverse/Core/FinancialEngine/Services/FinancialStateService.swift"; sourceTree = "<group>"; };
 		DDF4715C1E7DA4A9791BFF05 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppLanguage.swift"; path = "Moneyverse/Core/Localization/AppLanguage.swift"; sourceTree = "<group>"; };
+		C39228C31ABD4BC5C0FCA170 /* ReelContentLocalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReelContentLocalizer.swift"; path = "Moneyverse/Core/Localization/ReelContentLocalizer.swift"; sourceTree = "<group>"; };
 		28641977C158EBB9E4F95E7E /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppRoute.swift"; path = "Moneyverse/Core/Navigation/AppRoute.swift"; sourceTree = "<group>"; };
 		B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationDestinationView.swift"; path = "Moneyverse/Core/Navigation/NavigationDestinationView.swift"; sourceTree = "<group>"; };
 		7883886E3CD072BA221C9F84 /* NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationManager.swift"; path = "Moneyverse/Core/Navigation/NavigationManager.swift"; sourceTree = "<group>"; };
@@ -804,6 +806,7 @@
 			isa = PBXGroup;
 			children = (
 				DDF4715C1E7DA4A9791BFF05 /* AppLanguage.swift */,
+				C39228C31ABD4BC5C0FCA170 /* ReelContentLocalizer.swift */,
 			);
 			name = "Localization";
 			sourceTree = "<group>";
@@ -1929,6 +1932,7 @@
 				5E5752ACBF3BC4220A618D31 /* MoneyRoundingPolicy.swift in Sources */,
 				D5621CC554CA17F3AEEF77C2 /* FinancialStateService.swift in Sources */,
 				320BB0D4AB8A8C466CD0DC04 /* AppLanguage.swift in Sources */,
+				7C225C954C5501CDC26EB4FD /* ReelContentLocalizer.swift in Sources */,
 				7F8EA8FF10DE211277E5DA18 /* AppRoute.swift in Sources */,
 				127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */,
 				E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */,

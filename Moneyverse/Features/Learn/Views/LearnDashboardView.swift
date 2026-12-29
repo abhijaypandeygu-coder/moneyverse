@@ -90,6 +90,8 @@ public struct LearnDashboardView: View {
     private func learnReelCard(lesson: Lesson, index: Int, total: Int) -> some View {
         let isCompleted = viewModel.status(for: lesson) == .completed
         let isLiked = likedLessonIDs.contains(lesson.id)
+        let activeLang = languageManager.selectedLanguage
+        let reelText = ReelContentLocalizer.localize(lesson: lesson, for: activeLang)
 
         return ZStack {
             LinearGradient(
@@ -125,22 +127,22 @@ public struct LearnDashboardView: View {
                     }
                     .padding(.vertical, 4)
 
-                    Text(lesson.title)
+                    Text(reelText.title)
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .foregroundStyle(BrandColors.ivory)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text(lesson.shortExplanation)
+                    Text(reelText.explanation)
                         .font(.system(size: 18, weight: .medium))
                         .foregroundStyle(BrandColors.ivory.opacity(0.92))
                         .lineSpacing(5)
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("REAL EXAMPLE")
+                        Text(ReelContentLocalizer.realExampleLabel(for: activeLang))
                             .font(.caption2.weight(.bold))
                             .tracking(1.2)
                             .foregroundStyle(BrandColors.gold)
-                        Text(lesson.example)
+                        Text(reelText.example)
                             .font(.subheadline)
                             .foregroundStyle(BrandColors.ivory.opacity(0.88))
                     }
@@ -156,7 +158,7 @@ public struct LearnDashboardView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "sparkles")
                             .foregroundStyle(BrandColors.gold)
-                        Text(lesson.keyTakeaway)
+                        Text(reelText.takeaway)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(BrandColors.gold)
                     }
@@ -166,7 +168,7 @@ public struct LearnDashboardView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(BrandColors.ivory.opacity(0.55))
                             .moneyverseFloating(amplitude: 3, duration: 1.6)
-                        Text(index < total - 1 ? languageManager.copy.swipeNext : "End of Learn Reels")
+                        Text(index < total - 1 ? languageManager.copy.swipeNext : ReelContentLocalizer.actionLabel("end", for: activeLang))
                             .font(.caption.weight(.medium))
                             .foregroundStyle(BrandColors.ivory.opacity(0.6))
                     }
@@ -181,8 +183,8 @@ public struct LearnDashboardView: View {
                     let isNarrating = narrator.activeCardID == lesson.id && narrator.isSpeaking
                     Button {
                         soundManager.play(.tap)
-                        let script = "\(lesson.title). \(lesson.shortExplanation) Example: \(lesson.example) Key takeaway: \(lesson.keyTakeaway)"
-                        narrator.toggle(cardID: lesson.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
+                        let script = "\(reelText.title). \(reelText.explanation) \(reelText.example) \(reelText.takeaway)"
+                        narrator.toggle(cardID: lesson.id, text: script, speechLocale: activeLang.speechLocale)
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2")
@@ -211,7 +213,7 @@ public struct LearnDashboardView: View {
                                 .font(.title2.weight(.semibold))
                                 .foregroundStyle(isLiked ? BrandColors.riskCoral : BrandColors.ivory)
                                 .scaleEffect(isLiked ? 1.18 : 1.0)
-                            Text(isLiked ? "Saved" : "Save")
+                            Text(isLiked ? ReelContentLocalizer.actionLabel("saved", for: activeLang) : ReelContentLocalizer.actionLabel("save", for: activeLang))
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(BrandColors.ivory.opacity(0.85))
                         }
@@ -226,7 +228,7 @@ public struct LearnDashboardView: View {
                             Image(systemName: isCompleted ? "checkmark.circle.fill" : "checkmark.circle")
                                 .font(.title2.weight(.semibold))
                                 .foregroundStyle(isCompleted ? BrandColors.positiveGreen : BrandColors.ivory)
-                            Text(isCompleted ? "Done" : "Mark")
+                            Text(isCompleted ? ReelContentLocalizer.actionLabel("done", for: activeLang) : ReelContentLocalizer.actionLabel("mark", for: activeLang))
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(BrandColors.ivory.opacity(0.85))
                         }
@@ -241,7 +243,7 @@ public struct LearnDashboardView: View {
                             Image(systemName: "book.fill")
                                 .font(.title2.weight(.semibold))
                                 .foregroundStyle(BrandColors.gold)
-                            Text("Read")
+                            Text(ReelContentLocalizer.actionLabel("read", for: activeLang))
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(BrandColors.ivory.opacity(0.85))
                         }
