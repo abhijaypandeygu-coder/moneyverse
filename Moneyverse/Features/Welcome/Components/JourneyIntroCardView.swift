@@ -59,22 +59,40 @@ public struct JourneyIntroCardView: View {
     }
 
     public var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack {
             BrandColors.ivory.ignoresSafeArea()
+            AmbientParticleFieldView(density: 22, accentColor: BrandColors.gold, showRipples: true)
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
+                if step == .intro {
+                    Spacer(minLength: 24)
+
+                    Text("MONEYVERSE")
+                        .font(.caption.weight(.bold))
+                        .tracking(4.5)
+                        .foregroundStyle(BrandColors.navy.opacity(0.5))
+                        .padding(.bottom, 12)
+                } else {
+                    Spacer(minLength: 12)
+                }
+
                 heroArcSection
                     .frame(maxWidth: .infinity)
-                    .frame(height: step == .intro ? 360 : 190)
+                    .frame(height: step == .intro ? 350 : 200)
+                    .padding(.bottom, step == .intro ? 28 : 16)
                     .animation(
                         MotionManager.animation(AnimationPresets.editorialEaseOut, reduceMotion: reduceMotion),
                         value: step
                     )
 
                 bottomSheetCard
+
+                Spacer(minLength: step == .intro ? 28 : 16)
             }
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            .padding(.horizontal, 24)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .onAppear {
             withAnimation(MotionManager.animation(.spring(response: 0.65, dampingFraction: 0.78), reduceMotion: reduceMotion)) {
@@ -132,7 +150,7 @@ public struct JourneyIntroCardView: View {
             .opacity(heroPopped ? 1.0 : 0.0)
             .moneyverseFloating(amplitude: 4, duration: 3.4)
         }
-        .padding(.top, 24)
+        .padding(.top, 8)
     }
 
     private func arcRing(
@@ -176,7 +194,7 @@ public struct JourneyIntroCardView: View {
         .frame(maxWidth: .infinity)
         .background(Color.white)
         .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
-        .shadow(color: BrandColors.navy.opacity(0.08), radius: 24, y: -4)
+        .shadow(color: BrandColors.navy.opacity(0.08), radius: 24, y: 10)
         .offset(y: cardVisible || reduceMotion ? 0 : 48)
         .opacity(cardVisible ? 1 : 0)
     }
@@ -226,20 +244,22 @@ public struct JourneyIntroCardView: View {
                     .fill(BrandColors.gold.opacity(0.28))
                     .frame(width: min(geo.size.width, 72 + dragOffset))
 
-                HStack {
-                    Spacer()
+                ZStack {
                     Text("Continue")
                         .font(.system(size: 16, weight: .semibold, design: .rounded))
                         .foregroundStyle(BrandColors.navy)
-                    Spacer()
-                    HStack(spacing: 2) {
-                        ForEach(0..<3, id: \.self) { index in
-                            Image(systemName: "chevron.right")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(BrandColors.navy.opacity(chevronPhase == index ? 0.95 : 0.25))
+
+                    HStack {
+                        Spacer()
+                        HStack(spacing: 3) {
+                            ForEach(0..<3, id: \.self) { index in
+                                Image(systemName: "chevron.right")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BrandColors.navy.opacity(chevronPhase == index ? 0.95 : 0.25))
+                            }
                         }
+                        .padding(.trailing, 22)
                     }
-                    .padding(.trailing, 20)
                 }
 
                 // Draggable circular checkmark thumb
