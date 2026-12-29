@@ -39,8 +39,16 @@ public struct LearnDashboardView: View {
                         isReelsMode.toggle()
                     }
                 } label: {
-                    Label(isReelsMode ? "Library" : "Reels", systemImage: isReelsMode ? "list.bullet.rectangle" : "play.rectangle.fill")
-                        .font(.caption.weight(.semibold))
+                    HStack(spacing: 5) {
+                        Image(systemName: isReelsMode ? "list.bullet.rectangle" : "play.rectangle.fill")
+                        Text(isReelsMode ? "Library" : "Reels")
+                    }
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(BrandColors.gold)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(BrandColors.navy)
+                    .clipShape(Capsule())
                 }
             }
         }
@@ -176,7 +184,7 @@ public struct LearnDashboardView: View {
                 }
                 .padding(.vertical, 28)
                 .padding(.leading, 24)
-                .frame(maxWidth: 680, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
                 // Right-side Reels Action Rail
                 VStack(spacing: 22) {
@@ -253,7 +261,8 @@ public struct LearnDashboardView: View {
                 .padding(.trailing, 20)
                 .padding(.bottom, 42)
             }
-            .frame(maxWidth: 820)
+            .frame(maxWidth: 900)
+            .padding(.horizontal, 8)
         }
     }
 
