@@ -12,6 +12,14 @@ public enum PersonalExpenseCategory: String, Codable, CaseIterable, Identifiable
 
     public var id: String { rawValue }
 
+    public var group: String {
+        switch self {
+        case .housing, .utilities, .health: return "Essentials"
+        case .food, .transport: return "Daily Life"
+        case .shopping, .entertainment, .other: return "Fun"
+        }
+    }
+
     public var systemImage: String {
         switch self {
         case .food: return "fork.knife"
@@ -32,6 +40,7 @@ public struct PersonalExpenseEntry: Identifiable, Codable, Equatable, Sendable {
     public var category: PersonalExpenseCategory
     public var amount: Money
     public var date: Date
+    public var paymentMethod: String
     public var note: String
 
     public init(
@@ -40,6 +49,7 @@ public struct PersonalExpenseEntry: Identifiable, Codable, Equatable, Sendable {
         category: PersonalExpenseCategory,
         amount: Money,
         date: Date = Date(),
+        paymentMethod: String = "UPI",
         note: String = ""
     ) {
         self.id = id
@@ -47,8 +57,11 @@ public struct PersonalExpenseEntry: Identifiable, Codable, Equatable, Sendable {
         self.category = category
         self.amount = amount
         self.date = date
+        self.paymentMethod = paymentMethod
         self.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
     }
+
+    public static let paymentMethods = ["Cash", "UPI", "Card", "Savings"]
 }
 
 public struct PersonalCategoryTotal: Identifiable, Equatable, Sendable {

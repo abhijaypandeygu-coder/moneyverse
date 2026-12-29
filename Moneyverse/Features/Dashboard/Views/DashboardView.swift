@@ -29,7 +29,7 @@ public struct DashboardView: View {
                     profile: viewModel.profile,
                     onOpenProfile: {
                         soundManager.play(.tap)
-                        viewModel.openProfile()
+                        viewModel.openPersonalBudget()
                     },
                     onOpenSettings: {
                         soundManager.play(.tap)
