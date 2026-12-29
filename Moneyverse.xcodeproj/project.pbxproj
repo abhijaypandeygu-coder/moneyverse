@@ -39,7 +39,14 @@
 		127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */; };
 		E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7883886E3CD072BA221C9F84 /* NavigationManager.swift */; };
 		0824892E422EDCB651E40EA9 /* AppStorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650A460391CD14FA8DDD2994 /* AppStorageManager.swift */; };
+		A22E50A6EFBA488477582E47 /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDC57B37AC565EF2E514AC0 /* PersistenceModels.swift */; };
 		9F11E1D001E4C330DBB60C33 /* OnboardingStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBAC2C6C7B0477834D42A60 /* OnboardingStorage.swift */; };
+		F14566FBAC899BC841DB443F /* SampleDataFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE7A5ABCFE4992D39E598C5 /* SampleDataFactory.swift */; };
+		9F48A3CA4E058A894402A075 /* FinancialStatePersistenceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C119FF338464241AFF6F81 /* FinancialStatePersistenceCoordinator.swift */; };
+		2B2C7F26AD606C2BA4BC282C /* ResetManagementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4AD7E0F1988AA1CD563A2A3 /* ResetManagementService.swift */; };
+		E4F08F1B47996995A8278C75 /* ScenarioJSONService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DD317403F7F86199131ACF2 /* ScenarioJSONService.swift */; };
+		A8C977F09BD3F42D858CD0C9 /* SessionPersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8269E9F44386725233160FD4 /* SessionPersistenceService.swift */; };
+		05EE155C72D7AE1542C44821 /* PersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC007B36BF789607079FDEDE /* PersistenceStore.swift */; };
 		7CD4F7BB8FB2A7E96ACB2988 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF93BF62D8FD63794B97AE17 /* SessionManager.swift */; };
 		E957901A1F64944544CA4A8D /* SessionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA8D3E87E4480668D7DE23A /* SessionStatus.swift */; };
 		4AA9F8D0CB2B025B85D950B5 /* SimulationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651BB46880B429B52035CC8A /* SimulationSession.swift */; };
@@ -281,6 +288,7 @@
 		2351C7E3CC5734713E3A084B /* ProgressTrackingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D93A28BBCD8E323291E60CF /* ProgressTrackingService.swift */; };
 		FFD634DA90F532291CF850BB /* StabilityScoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD7D1EB970500A5CACDE207 /* StabilityScoreService.swift */; };
 		6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1269B58752438482568AB3F /* AppCoordinatorTests.swift */; };
+		28637DA52A8E8CB607E4E990 /* DataPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EB5A1B350F4F0946C24BE3 /* DataPersistenceTests.swift */; };
 		4ACD0A5DEFAED62799FCEE55 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */; };
 		3CA8CD655DD6301D875E224B /* DetectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4F3F540614397C2029C526 /* DetectTests.swift */; };
 		C70F66644C3CB14F2510389A /* FinalReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44BDA6D568D8A0DCCDF768A4 /* FinalReportTests.swift */; };
@@ -342,7 +350,14 @@
 		B2977C0FEB2E62F33164AB18 /* NavigationDestinationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationDestinationView.swift"; path = "Moneyverse/Core/Navigation/NavigationDestinationView.swift"; sourceTree = "<group>"; };
 		7883886E3CD072BA221C9F84 /* NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationManager.swift"; path = "Moneyverse/Core/Navigation/NavigationManager.swift"; sourceTree = "<group>"; };
 		650A460391CD14FA8DDD2994 /* AppStorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppStorageManager.swift"; path = "Moneyverse/Core/Persistence/AppStorageManager.swift"; sourceTree = "<group>"; };
+		0FDC57B37AC565EF2E514AC0 /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PersistenceModels.swift"; path = "Moneyverse/Core/Persistence/Models/PersistenceModels.swift"; sourceTree = "<group>"; };
 		1FBAC2C6C7B0477834D42A60 /* OnboardingStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingStorage.swift"; path = "Moneyverse/Core/Persistence/OnboardingStorage.swift"; sourceTree = "<group>"; };
+		CBE7A5ABCFE4992D39E598C5 /* SampleDataFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SampleDataFactory.swift"; path = "Moneyverse/Core/Persistence/SampleData/SampleDataFactory.swift"; sourceTree = "<group>"; };
+		C4C119FF338464241AFF6F81 /* FinancialStatePersistenceCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinancialStatePersistenceCoordinator.swift"; path = "Moneyverse/Core/Persistence/Services/FinancialStatePersistenceCoordinator.swift"; sourceTree = "<group>"; };
+		E4AD7E0F1988AA1CD563A2A3 /* ResetManagementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ResetManagementService.swift"; path = "Moneyverse/Core/Persistence/Services/ResetManagementService.swift"; sourceTree = "<group>"; };
+		9DD317403F7F86199131ACF2 /* ScenarioJSONService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioJSONService.swift"; path = "Moneyverse/Core/Persistence/Services/ScenarioJSONService.swift"; sourceTree = "<group>"; };
+		8269E9F44386725233160FD4 /* SessionPersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionPersistenceService.swift"; path = "Moneyverse/Core/Persistence/Services/SessionPersistenceService.swift"; sourceTree = "<group>"; };
+		BC007B36BF789607079FDEDE /* PersistenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PersistenceStore.swift"; path = "Moneyverse/Core/Persistence/Storage/PersistenceStore.swift"; sourceTree = "<group>"; };
 		FF93BF62D8FD63794B97AE17 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManager.swift"; path = "Moneyverse/Core/Session/SessionManager.swift"; sourceTree = "<group>"; };
 		9BA8D3E87E4480668D7DE23A /* SessionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionStatus.swift"; path = "Moneyverse/Core/Session/SessionStatus.swift"; sourceTree = "<group>"; };
 		651BB46880B429B52035CC8A /* SimulationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SimulationSession.swift"; path = "Moneyverse/Core/Session/SimulationSession.swift"; sourceTree = "<group>"; };
@@ -584,6 +599,7 @@
 		0D93A28BBCD8E323291E60CF /* ProgressTrackingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProgressTrackingService.swift"; path = "Moneyverse/Services/ProgressTrackingService.swift"; sourceTree = "<group>"; };
 		2FD7D1EB970500A5CACDE207 /* StabilityScoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StabilityScoreService.swift"; path = "Moneyverse/Services/StabilityScoreService.swift"; sourceTree = "<group>"; };
 		D1269B58752438482568AB3F /* AppCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinatorTests.swift"; path = "Moneyverse/MoneyverseTests/AppCoordinatorTests.swift"; sourceTree = "<group>"; };
+		C1EB5A1B350F4F0946C24BE3 /* DataPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DataPersistenceTests.swift"; path = "Moneyverse/MoneyverseTests/DataPersistenceTests.swift"; sourceTree = "<group>"; };
 		5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DesignSystemTests.swift"; path = "Moneyverse/MoneyverseTests/DesignSystemTests.swift"; sourceTree = "<group>"; };
 		4A4F3F540614397C2029C526 /* DetectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DetectTests.swift"; path = "Moneyverse/MoneyverseTests/DetectTests.swift"; sourceTree = "<group>"; };
 		44BDA6D568D8A0DCCDF768A4 /* FinalReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FinalReportTests.swift"; path = "Moneyverse/MoneyverseTests/FinalReportTests.swift"; sourceTree = "<group>"; };
@@ -764,9 +780,48 @@
 			isa = PBXGroup;
 			children = (
 				650A460391CD14FA8DDD2994 /* AppStorageManager.swift */,
+				E77079F9460B5712FA1DD3B5 /* Models */,
 				1FBAC2C6C7B0477834D42A60 /* OnboardingStorage.swift */,
+				400B8A21863C47D246B93E24 /* SampleData */,
+				B72D5C737D6B24B84CDC8FF4 /* Services */,
+				A9D7A021F95B1F9FFFD1A772 /* Storage */,
 			);
 			name = "Persistence";
+			sourceTree = "<group>";
+		};
+		E77079F9460B5712FA1DD3B5 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0FDC57B37AC565EF2E514AC0 /* PersistenceModels.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		400B8A21863C47D246B93E24 /* SampleData */ = {
+			isa = PBXGroup;
+			children = (
+				CBE7A5ABCFE4992D39E598C5 /* SampleDataFactory.swift */,
+			);
+			name = "SampleData";
+			sourceTree = "<group>";
+		};
+		B72D5C737D6B24B84CDC8FF4 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C4C119FF338464241AFF6F81 /* FinancialStatePersistenceCoordinator.swift */,
+				E4AD7E0F1988AA1CD563A2A3 /* ResetManagementService.swift */,
+				9DD317403F7F86199131ACF2 /* ScenarioJSONService.swift */,
+				8269E9F44386725233160FD4 /* SessionPersistenceService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		A9D7A021F95B1F9FFFD1A772 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				BC007B36BF789607079FDEDE /* PersistenceStore.swift */,
+			);
+			name = "Storage";
 			sourceTree = "<group>";
 		};
 		E8E877060FFA575D86CDE6CC /* Session */ = {
@@ -1619,6 +1674,7 @@
 			isa = PBXGroup;
 			children = (
 				D1269B58752438482568AB3F /* AppCoordinatorTests.swift */,
+				C1EB5A1B350F4F0946C24BE3 /* DataPersistenceTests.swift */,
 				5F2524D74521057ABC8AF806 /* DesignSystemTests.swift */,
 				4A4F3F540614397C2029C526 /* DetectTests.swift */,
 				44BDA6D568D8A0DCCDF768A4 /* FinalReportTests.swift */,
@@ -1771,7 +1827,14 @@
 				127ABC91DA14A55386CC427F /* NavigationDestinationView.swift in Sources */,
 				E437FF92AA65B9470FD9DC87 /* NavigationManager.swift in Sources */,
 				0824892E422EDCB651E40EA9 /* AppStorageManager.swift in Sources */,
+				A22E50A6EFBA488477582E47 /* PersistenceModels.swift in Sources */,
 				9F11E1D001E4C330DBB60C33 /* OnboardingStorage.swift in Sources */,
+				F14566FBAC899BC841DB443F /* SampleDataFactory.swift in Sources */,
+				9F48A3CA4E058A894402A075 /* FinancialStatePersistenceCoordinator.swift in Sources */,
+				2B2C7F26AD606C2BA4BC282C /* ResetManagementService.swift in Sources */,
+				E4F08F1B47996995A8278C75 /* ScenarioJSONService.swift in Sources */,
+				A8C977F09BD3F42D858CD0C9 /* SessionPersistenceService.swift in Sources */,
+				05EE155C72D7AE1542C44821 /* PersistenceStore.swift in Sources */,
 				7CD4F7BB8FB2A7E96ACB2988 /* SessionManager.swift in Sources */,
 				E957901A1F64944544CA4A8D /* SessionStatus.swift in Sources */,
 				4AA9F8D0CB2B025B85D950B5 /* SimulationSession.swift in Sources */,
@@ -2020,6 +2083,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6FD041DD935B62B57E93AE92 /* AppCoordinatorTests.swift in Sources */,
+				28637DA52A8E8CB607E4E990 /* DataPersistenceTests.swift in Sources */,
 				4ACD0A5DEFAED62799FCEE55 /* DesignSystemTests.swift in Sources */,
 				3CA8CD655DD6301D875E224B /* DetectTests.swift in Sources */,
 				C70F66644C3CB14F2510389A /* FinalReportTests.swift in Sources */,

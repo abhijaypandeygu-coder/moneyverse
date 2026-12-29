@@ -14,6 +14,10 @@ public final class AppDependencies {
     public let soundManager: SoundManager
     public let financialStore: FinancialSimulationStore
     public let financialStateService: FinancialStateService
+    public let filePersistenceStore: ActorFilePersistenceStore
+    public let financialPersistence: FinancialStatePersistenceCoordinator
+    public let sessionPersistence: SessionPersistenceService
+    public let resetService: ResetManagementService
 
     public init(
         storageManager: AppStorageManager,
@@ -23,9 +27,11 @@ public final class AppDependencies {
         appearanceManager: AppearanceManager? = nil,
         soundManager: SoundManager? = nil,
         financialStore: FinancialSimulationStore? = nil,
-        financialStateService: FinancialStateService? = nil
+        financialStateService: FinancialStateService? = nil,
+        filePersistenceStore: ActorFilePersistenceStore? = nil
     ) {
         let resolvedStore = financialStore ?? FinancialSimulationStore()
+        let resolvedFileStore = filePersistenceStore ?? ActorFilePersistenceStore()
         self.storageManager = storageManager
         self.onboardingStorage = onboardingStorage
         self.sessionManager = sessionManager
@@ -34,6 +40,10 @@ public final class AppDependencies {
         self.soundManager = soundManager ?? SoundManager(storage: storageManager)
         self.financialStore = resolvedStore
         self.financialStateService = financialStateService ?? FinancialStateService(store: resolvedStore)
+        self.filePersistenceStore = resolvedFileStore
+        self.financialPersistence = FinancialStatePersistenceCoordinator(store: resolvedFileStore)
+        self.sessionPersistence = SessionPersistenceService(store: resolvedFileStore)
+        self.resetService = ResetManagementService(fileStore: resolvedFileStore)
     }
 
     public static func makeDefault(userDefaults: UserDefaults = .standard) -> AppDependencies {

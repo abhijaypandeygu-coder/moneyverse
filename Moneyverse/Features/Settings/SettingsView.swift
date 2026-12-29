@@ -17,6 +17,7 @@ public struct SettingsView: View {
                 appearanceSection
                 soundAndHapticsSection
                 accessibilitySection
+                dataAndRecoverySection
                 simulationControlsSection
                 aboutSection
             }
@@ -115,6 +116,43 @@ public struct SettingsView: View {
                     Text("MONEYVERSE automatically adapts animations, Dynamic Type scaling, and VoiceOver descriptions to your iOS Settings.")
                         .moneyverseTypography(.bodySecondary)
                         .foregroundStyle(SemanticColors.textSecondary)
+                }
+            }
+        }
+    }
+
+    private var dataAndRecoverySection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("Data & Recovery", eyebrow: "Module 13 Persistence")
+
+            StandardCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text("Storage Status")
+                            .moneyverseTypography(.bodyPrimary)
+                            .foregroundStyle(SemanticColors.textPrimary)
+                        Spacer()
+                        StatusBadge(
+                            coordinator.lastRecoveryLevel.rawValue,
+                            tone: coordinator.lastRecoveryLevel == .normal ? .positive : .informational
+                        )
+                    }
+
+                    Text(coordinator.lastRecoveryMessage)
+                        .moneyverseTypography(.bodySecondary)
+                        .foregroundStyle(SemanticColors.textSecondary)
+
+                    if let savedAt = coordinator.lastPersistedAt {
+                        Text("Last saved: \(savedAt.formatted(date: .abbreviated, time: .shortened))")
+                            .moneyverseTypography(.caption)
+                            .foregroundStyle(SemanticColors.textTertiary)
+                    }
+
+                    SecondaryButton("Save Checkpoint Now", systemImage: "externaldrive.badge.checkmark") {
+                        Task {
+                            await coordinator.persistSimulationCheckpoint(saveAsCheckpoint: true)
+                        }
+                    }
                 }
             }
         }

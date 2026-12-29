@@ -8,6 +8,9 @@ import Observation
 public final class AppCoordinator {
     public private(set) var appState: AppState
     public let dependencies: AppDependencies
+    public private(set) var lastRecoveryLevel: RecoveryLevel = .normal
+    public private(set) var lastRecoveryMessage: String = "Local storage ready."
+    public private(set) var lastPersistedAt: Date?
 
     public var navigationManager: NavigationManager {
         dependencies.navigationManager
@@ -35,6 +38,63 @@ public final class AppCoordinator {
 
         if appState == .dashboard {
             dependencies.sessionManager.startSession()
+        }
+    }
+
+    // MARK: - Module 13 Persistence & Recovery
+
+    /// Persists the authoritative Module 4 state and active session snapshot atomically.
+    public func persistSimulationCheckpoint(saveAsCheckpoint: Bool = true) async {
+        let state = dependencies.financialStateService.currentFinancialState()
+        let history = dependencies.financialStateService.retrieveDecisionHistory(.all)
+        let now = Date()
+
+        do {
+            try await dependencies.financialPersistence.saveState(
+                state,
+                revision: history.count,
+                decisionHistoryCount: history.count,
+                saveAsCheckpoint: saveAsCheckpoint,
+                timestamp: now
+            )
+
+            let sessionID = dependencies.sessionManager.currentSession?.sessionID ?? UUID()
+            let snapshot = PersistedSessionSnapshot(
+                sessionID: sessionID,
+                createdAt: dependencies.sessionManager.currentSession?.startedAt ?? now,
+                lastPersistedAt: now,
+                lastActivityAt: now,
+                currentWorld: nil,
+                financialRevision: history.count,
+                historyRevision: history.count,
+                executedDecisionIDs: history.map(\.decisionID),
+                status: .active
+            )
+            try await dependencies.sessionPersistence.saveSession(snapshot, now: now)
+            lastPersistedAt = now
+            lastRecoveryMessage = "Simulation saved safely."
+        } catch {
+            lastRecoveryMessage = "Unable to save simulation checkpoint right now."
+        }
+    }
+
+    /// Runs Module 13 validation and multi-level recovery on launch without overwriting corrupt data.
+    public func verifyAndRecoverPersistence() async {
+        let financialResult = await dependencies.financialPersistence.recoverState()
+        lastRecoveryLevel = financialResult.level
+        lastRecoveryMessage = financialResult.userMessage
+
+        if let recoveredRecord = financialResult.value {
+            let recoveredState = recoveredRecord.toFinancialState()
+            dependencies.financialStore.applyProfileUpdate { profile in
+                profile.financialState = recoveredState
+            }
+            let sessionResult = await dependencies.sessionPersistence.recoverSession(
+                expectedFinancialRevision: recoveredRecord.revision
+            )
+            if let session = sessionResult.value {
+                lastPersistedAt = session.lastPersistedAt
+            }
         }
     }
 
