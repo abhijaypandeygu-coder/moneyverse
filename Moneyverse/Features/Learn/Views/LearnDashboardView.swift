@@ -238,96 +238,142 @@ private struct MultiLayerLearnReelCard: View {
     let onReadFull: () -> Void
 
     @State private var activeBeat = 0
+    @State private var isAutoPlaying = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let lang = languageManager.selectedLanguage
 
         ZStack {
-            // Layer 1: Deep Cinematic World Gradient
+            // Layer 1: Deep Cinematic World Gradient (shifts subtly per scene!)
             LinearGradient(
                 colors: gradientColors(for: item.world),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
+                startPoint: activeBeat == 1 ? .topTrailing : .topLeading,
+                endPoint: activeBeat == 2 ? .bottomLeading : .bottomTrailing
             )
             .ignoresSafeArea()
+            .animation(.easeInOut(duration: 0.8), value: activeBeat)
 
             // Layer 2: Continuous Ambient Gold Stardust & Ripple Field
-            AmbientParticleFieldView(density: 22, accentColor: BrandColors.gold, showRipples: true)
+            AmbientParticleFieldView(density: 24, accentColor: activeBeat == 2 ? BrandColors.positiveGreen : BrandColors.gold, showRipples: true)
 
             HStack(alignment: .bottom, spacing: 14) {
                 VStack(alignment: .leading, spacing: 14) {
                     Spacer(minLength: 48)
 
+                    // Top Story Progress Bars (3 scenes like Instagram Reels!)
+                    HStack(spacing: 6) {
+                        ForEach(0..<3, id: \.self) { seg in
+                            Capsule()
+                                .fill(seg <= activeBeat ? BrandColors.gold : Color.white.opacity(0.22))
+                                .frame(height: 3.5)
+                                .animation(.spring(response: 0.4, dampingFraction: 0.8), value: activeBeat)
+                        }
+                    }
+
                     // Top Meta Badges
                     HStack {
                         StatusBadge("\(item.eyebrow) · \(index + 1)/\(total)", tone: .informational)
                         Spacer()
-                        Text(item.badge)
+                        Button {
+                            isAutoPlaying.toggle()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: isAutoPlaying ? "pause.fill" : "play.fill")
+                                Text(item.badge)
+                            }
                             .font(.caption.weight(.bold))
                             .foregroundStyle(BrandColors.gold)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 5)
-                            .background(Color.black.opacity(0.30))
+                            .background(Color.black.opacity(0.32))
                             .clipShape(Capsule())
+                        }
                     }
 
-                    // Layer 3: Unique Choreographed Vector Artwork
+                    // Layer 3: 3 DISTINCT Animated Vector Scenes inside EVERY Reel!
                     HStack {
                         Spacer()
-                        ReelVectorArtworkView(id: item.id, world: item.world, index: index)
-                            .moneyverseFloating(amplitude: 5, duration: 3.4)
+                        sceneArtwork
+                            .id(activeBeat)
+                            .transition(.asymmetric(
+                                insertion: .scale(scale: 0.84).combined(with: .opacity),
+                                removal: .scale(scale: 1.08).combined(with: .opacity)
+                            ))
                         Spacer()
                     }
-                    .padding(.vertical, 2)
+                    .frame(height: 224)
+                    .animation(MotionManager.animation(.spring(response: 0.45, dampingFraction: 0.78), reduceMotion: reduceMotion), value: activeBeat)
 
-                    // Layer 4: Animated 3-Beat Concept Timeline Strip
+                    // Layer 4: Interactive 3-Beat Concept Timeline Strip
                     HStack(spacing: 8) {
                         beatPill(step: 0, label: "1. CONCEPT")
                         beatPill(step: 1, label: "2. EXAMPLE")
                         beatPill(step: 2, label: "3. RULE")
                     }
 
-                    Text(item.title)
-                        .font(.system(size: 30, weight: .bold, design: .rounded))
-                        .foregroundStyle(BrandColors.ivory)
-                        .fixedSize(horizontal: false, vertical: true)
+                    // Dynamic Scene Content — ACTUALLY switches per beat!
+                    Group {
+                        if activeBeat == 0 {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(item.title)
+                                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                                    .foregroundStyle(BrandColors.ivory)
+                                    .fixedSize(horizontal: false, vertical: true)
 
-                    Text(item.primaryText)
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(BrandColors.ivory.opacity(0.92))
-                        .lineSpacing(4)
+                                Text(item.primaryText)
+                                    .font(.system(size: 17, weight: .medium))
+                                    .foregroundStyle(BrandColors.ivory.opacity(0.92))
+                                    .lineSpacing(5)
+                            }
+                        } else if activeBeat == 1 {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(item.visualStepTitle)
+                                    .font(.caption.weight(.bold))
+                                    .tracking(1.6)
+                                    .foregroundStyle(BrandColors.gold)
 
-                    // Visual Example / Safe Response Card with Subtle Shimmer
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(item.visualStepTitle)
-                            .font(.caption2.weight(.bold))
-                            .tracking(1.2)
-                            .foregroundStyle(BrandColors.gold)
-                        Text(item.visualStepBody)
-                            .font(.subheadline)
-                            .foregroundStyle(BrandColors.ivory.opacity(0.9))
+                                Text(item.visualStepBody)
+                                    .font(.system(size: 20, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(BrandColors.ivory)
+                                    .lineSpacing(5)
+                            }
+                            .padding(18)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.white.opacity(0.10))
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .moneyverseOrbitBorder(cornerRadius: 18, duration: 7, opacity: 0.5)
+                        } else {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "sparkles")
+                                        .foregroundStyle(BrandColors.gold)
+                                        .moneyverseBreathing(minScale: 0.9, maxScale: 1.2, duration: 1.4)
+                                    Text("GOLDEN RULE TO REMEMBER")
+                                        .font(.caption.weight(.bold))
+                                        .tracking(1.4)
+                                        .foregroundStyle(BrandColors.gold)
+                                }
+
+                                Text(item.takeaway)
+                                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                                    .foregroundStyle(BrandColors.ivory)
+                                    .lineSpacing(5)
+                            }
+                            .padding(18)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(BrandColors.gold.opacity(0.16))
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .moneyverseShimmer(duration: 2.8, opacity: 0.24)
+                        }
                     }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.white.opacity(0.09))
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .moneyverseOrbitBorder(cornerRadius: 16, duration: 10, opacity: 0.35)
-
-                    // Takeaway Pill with Continuous Shimmer
-                    HStack(spacing: 8) {
-                        Image(systemName: "sparkles")
-                            .foregroundStyle(BrandColors.gold)
-                            .moneyverseBreathing(minScale: 0.9, maxScale: 1.15, duration: 1.8)
-                        Text(item.takeaway)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(BrandColors.gold)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(BrandColors.gold.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .moneyverseShimmer(duration: 3.8, opacity: 0.16)
+                    .frame(minHeight: 145, alignment: .topLeading)
+                    .id("content.\(activeBeat)")
+                    .transition(.asymmetric(
+                        insertion: .move(edge: .trailing).combined(with: .opacity),
+                        removal: .move(edge: .leading).combined(with: .opacity)
+                    ))
+                    .animation(MotionManager.animation(.spring(response: 0.42, dampingFraction: 0.84), reduceMotion: reduceMotion), value: activeBeat)
 
                     // Swipe Hint
                     HStack(spacing: 6) {
@@ -390,26 +436,74 @@ private struct MultiLayerLearnReelCard: View {
             guard !reduceMotion else { return }
             Task {
                 while !Task.isCancelled {
-                    try? await Task.sleep(for: .milliseconds(1600))
-                    withAnimation(.easeInOut(duration: 0.45)) {
-                        activeBeat = (activeBeat + 1) % 3
+                    try? await Task.sleep(for: .milliseconds(3600))
+                    if isAutoPlaying {
+                        withAnimation(.spring(response: 0.45, dampingFraction: 0.82)) {
+                            activeBeat = (activeBeat + 1) % 3
+                        }
                     }
                 }
             }
         }
     }
 
+    @ViewBuilder
+    private var sceneArtwork: some View {
+        if activeBeat == 0 {
+            ReelVectorArtworkView(id: item.id, world: item.world, index: index)
+                .moneyverseFloating(amplitude: 5, duration: 3.0)
+        } else if activeBeat == 1 {
+            ZStack {
+                ForEach(0..<3, id: \.self) { ring in
+                    Circle()
+                        .stroke(BrandColors.gold.opacity(0.28 - Double(ring) * 0.07), lineWidth: 2)
+                        .frame(width: CGFloat(100 + ring * 44), height: CGFloat(100 + ring * 44))
+                        .moneyverseBreathing(minScale: 0.92, maxScale: 1.08, duration: 1.8 + Double(ring) * 0.35)
+                }
+                Circle()
+                    .fill(BrandColors.gold.opacity(0.18))
+                    .frame(width: 108, height: 108)
+                Image(systemName: "magnifyingglass.circle.fill")
+                    .font(.system(size: 62, weight: .semibold))
+                    .foregroundStyle(BrandColors.gold)
+                    .moneyverseFloating(amplitude: 4, duration: 2.1)
+            }
+        } else {
+            ZStack {
+                Circle()
+                    .stroke(BrandColors.positiveGreen.opacity(0.42), style: StrokeStyle(lineWidth: 3, dash: [10, 8]))
+                    .frame(width: 184, height: 184)
+                    .moneyverseOrbitBorder(cornerRadius: 999, duration: 5.5, opacity: 0.7)
+                Circle()
+                    .fill(BrandColors.positiveGreen.opacity(0.18))
+                    .frame(width: 126, height: 126)
+                    .moneyverseBreathing(minScale: 0.92, maxScale: 1.12, duration: 1.7)
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 66, weight: .semibold))
+                    .foregroundStyle(BrandColors.positiveGreen)
+                    .shadow(color: BrandColors.positiveGreen.opacity(0.55), radius: 14)
+            }
+        }
+    }
+
     private func beatPill(step: Int, label: String) -> some View {
         let isActive = activeBeat == step
-        return Text(label)
-            .font(.caption2.weight(.bold))
-            .tracking(0.8)
-            .foregroundStyle(isActive ? BrandColors.navy : BrandColors.ivory.opacity(0.65))
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(isActive ? BrandColors.gold : Color.white.opacity(0.08))
-            .clipShape(Capsule())
-            .scaleEffect(isActive ? 1.05 : 1.0)
+        return Button {
+            withAnimation(MotionManager.animation(.spring(response: 0.38, dampingFraction: 0.8), reduceMotion: reduceMotion)) {
+                activeBeat = step
+            }
+        } label: {
+            Text(label)
+                .font(.caption2.weight(.bold))
+                .tracking(0.8)
+                .foregroundStyle(isActive ? BrandColors.navy : BrandColors.ivory.opacity(0.75))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(isActive ? BrandColors.gold : Color.white.opacity(0.10))
+                .clipShape(Capsule())
+                .scaleEffect(isActive ? 1.06 : 1.0)
+        }
+        .buttonStyle(PressFeedbackButtonStyle())
     }
 
     private func railButton(
