@@ -118,7 +118,7 @@ public struct LearnDashboardView: View {
 
                     HStack {
                         Spacer()
-                        ReelVectorArtworkView(world: lesson.world)
+                        ReelVectorArtworkView(id: lesson.id, world: lesson.world, index: index)
                         Spacer()
                     }
                     .padding(.vertical, 4)

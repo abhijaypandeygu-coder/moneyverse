@@ -116,7 +116,7 @@ public struct ScenarioHubView: View {
 
                 HStack {
                     Spacer()
-                    ReelVectorArtworkView(world: scenario.world)
+                    ReelVectorArtworkView(id: scenario.id, world: scenario.world, index: index)
                     Spacer()
                 }
                 .padding(.vertical, 6)
