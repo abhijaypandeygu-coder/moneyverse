@@ -16,6 +16,7 @@ public struct JourneyIntroCardView: View {
     private let onComplete: (LocalUserIdentity) -> Void
 
     @State private var step: Step
+    @State private var profilePage: Int = 0
     @State private var nameText: String
     @State private var selectedJob: String
     @State private var customJob: String = ""
@@ -312,153 +313,252 @@ public struct JourneyIntroCardView: View {
         }
     }
 
-    // MARK: - Step 2: Local On-Device Profile Setup
+    // MARK: - Step 2: One-Question-Per-Card Swipeable Local Profile Setup
+
+    private let totalProfilePages = 5
 
     private var profileSetupContent: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 18) {
-                VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 16) {
+            // Header + progress dots
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
                     Text(isModalEdit ? "Your Local Profile" : "Tell Us About You")
-                        .font(.system(size: 26, weight: .bold, design: .rounded))
+                        .font(.system(size: 24, weight: .bold, design: .rounded))
                         .foregroundStyle(BrandColors.navy)
-                    Text("Saved only on this device. Anyone using their own device keeps their own separate info.")
-                        .font(.footnote)
-                        .foregroundStyle(BrandColors.navy.opacity(0.65))
+                    Spacer()
+                    Text("\(profilePage + 1) / \(totalProfilePages)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(BrandColors.gold)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(BrandColors.navy)
+                        .clipShape(Capsule())
                 }
 
-                // Avatar Picker
-                VStack(alignment: .leading, spacing: 8) {
-                    fieldLabel("Choose Avatar")
-                    HStack(spacing: 10) {
-                        ForEach(LocalUserIdentity.avatarOptions, id: \.self) { symbol in
-                            let active = selectedAvatar == symbol
-                            Button {
-                                soundManager?.play(.tap)
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                    selectedAvatar = symbol
-                                }
-                            } label: {
-                                ZStack {
-                                    Circle()
-                                        .fill(active ? BrandColors.navy : BrandColors.navy.opacity(0.06))
-                                        .frame(width: 44, height: 44)
-                                    Image(systemName: symbol)
-                                        .font(.body.weight(.semibold))
-                                        .foregroundStyle(active ? BrandColors.gold : BrandColors.navy.opacity(0.7))
-                                }
-                            }
-                            .buttonStyle(PressFeedbackButtonStyle())
-                            .accessibilityLabel(symbol)
+                // Animated horizontal progress bar
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule()
+                            .fill(BrandColors.navy.opacity(0.08))
+                        Capsule()
+                            .fill(BrandColors.gold)
+                            .frame(width: geo.size.width * CGFloat(profilePage + 1) / CGFloat(totalProfilePages))
+                            .animation(
+                                MotionManager.animation(.spring(response: 0.4, dampingFraction: 0.8), reduceMotion: reduceMotion),
+                                value: profilePage
+                            )
+                    }
+                }
+                .frame(height: 6)
+
+                Text("Fill one step & swipe → saved strictly on this device.")
+                    .font(.caption)
+                    .foregroundStyle(BrandColors.navy.opacity(0.6))
+            }
+
+            // Swipeable one-question-per-card pages
+            TabView(selection: $profilePage) {
+                nameAndAvatarPage.tag(0)
+                jobRolePage.tag(1)
+                ageGroupPage.tag(2)
+                primaryGoalPage.tag(3)
+                incomeAndFinishPage.tag(4)
+            }
+            #if os(iOS)
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            #endif
+            .frame(height: 250)
+            .animation(
+                MotionManager.animation(.spring(response: 0.42, dampingFraction: 0.84), reduceMotion: reduceMotion),
+                value: profilePage
+            )
+
+            // Back / Next or Save controls
+            HStack(spacing: 12) {
+                if profilePage > 0 {
+                    SecondaryButton("Back", systemImage: "chevron.left") {
+                        soundManager?.play(.tap)
+                        withAnimation(MotionManager.animation(.spring(response: 0.38, dampingFraction: 0.82), reduceMotion: reduceMotion)) {
+                            profilePage -= 1
                         }
                     }
-                }
-
-                // Name
-                VStack(alignment: .leading, spacing: 6) {
-                    fieldLabel("Your Name")
-                    TextField("Enter your name", text: $nameText)
-                        .textFieldStyle(.plain)
-                        .padding(14)
-                        .foregroundStyle(BrandColors.navy)
-                        .background(BrandColors.ivory)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(BrandColors.navy.opacity(0.14), lineWidth: 1)
-                        )
-                        .accessibilityLabel("Your name")
-                }
-
-                // Job / Role
-                VStack(alignment: .leading, spacing: 8) {
-                    fieldLabel("Job / Role")
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 112), spacing: 8)], spacing: 8) {
-                        ForEach(LocalUserIdentity.jobOptions, id: \.self) { job in
-                            chipButton(title: job, isSelected: selectedJob == job) {
-                                soundManager?.play(.tap)
-                                selectedJob = job
-                            }
-                        }
-                    }
-                    if selectedJob == "Other" {
-                        TextField("Specify your role", text: $customJob)
-                            .textFieldStyle(.plain)
-                            .padding(12)
-                            .foregroundStyle(BrandColors.navy)
-                            .background(BrandColors.ivory)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    }
-                }
-
-                // Age Group
-                VStack(alignment: .leading, spacing: 8) {
-                    fieldLabel("Age Group")
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(LocalUserIdentity.ageGroupOptions, id: \.self) { age in
-                                chipButton(title: age, isSelected: selectedAgeGroup == age) {
-                                    soundManager?.play(.tap)
-                                    selectedAgeGroup = age
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Primary Goal
-                VStack(alignment: .leading, spacing: 8) {
-                    fieldLabel("Primary Financial Goal")
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(LocalUserIdentity.goalOptions, id: \.self) { goal in
-                                chipButton(title: goal, isSelected: selectedGoal == goal) {
-                                    soundManager?.play(.tap)
-                                    selectedGoal = goal
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Optional Income Range
-                VStack(alignment: .leading, spacing: 8) {
-                    fieldLabel("Monthly Income (Optional)")
-                    Picker("Monthly Income", selection: $selectedIncome) {
-                        ForEach(LocalUserIdentity.incomeRangeOptions, id: \.self) { range in
-                            Text(range).tag(range)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .tint(BrandColors.navy)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(BrandColors.ivory)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-
-                PrimaryButton(
-                    isModalEdit ? "Save Profile Locally" : "Start My Journey",
-                    systemImage: "arrow.right",
-                    style: .goldOnDark,
-                    isEnabled: canSave
-                ) {
-                    saveAndContinue()
-                }
-                .padding(.top, 6)
-
-                if isModalEdit {
-                    Button("Cancel") {
+                    .frame(maxWidth: 130)
+                } else if isModalEdit {
+                    SecondaryButton("Cancel") {
                         dismiss()
                     }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(BrandColors.navy.opacity(0.6))
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .frame(maxWidth: 130)
+                }
+
+                if profilePage < totalProfilePages - 1 {
+                    PrimaryButton(
+                        "Next",
+                        systemImage: "arrow.right",
+                        style: .goldOnDark,
+                        isEnabled: canAdvance(from: profilePage)
+                    ) {
+                        soundManager?.play(.confirm)
+                        withAnimation(MotionManager.animation(.spring(response: 0.38, dampingFraction: 0.82), reduceMotion: reduceMotion)) {
+                            profilePage += 1
+                        }
+                    }
+                } else {
+                    PrimaryButton(
+                        isModalEdit ? "Save Profile" : "Start My Journey",
+                        systemImage: "checkmark",
+                        style: .goldOnDark,
+                        isEnabled: canSave
+                    ) {
+                        saveAndContinue()
+                    }
                 }
             }
-            .padding(.bottom, 8)
         }
-        .frame(maxHeight: 470)
+    }
+
+    private var nameAndAvatarPage: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 6) {
+                fieldLabel("Step 1 · Your Name")
+                TextField("What should we call you?", text: $nameText)
+                    .font(.system(size: 18, weight: .medium, design: .rounded))
+                    .textFieldStyle(.plain)
+                    .padding(16)
+                    .foregroundStyle(BrandColors.navy)
+                    .background(BrandColors.ivory)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .stroke(BrandColors.navy.opacity(0.14), lineWidth: 1)
+                    )
+                    .accessibilityLabel("Your name")
+            }
+
+            VStack(alignment: .leading, spacing: 10) {
+                fieldLabel("Choose Your Avatar")
+                HStack(spacing: 12) {
+                    ForEach(LocalUserIdentity.avatarOptions, id: \.self) { symbol in
+                        let active = selectedAvatar == symbol
+                        Button {
+                            soundManager?.play(.tap)
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.65)) {
+                                selectedAvatar = symbol
+                            }
+                        } label: {
+                            ZStack {
+                                Circle()
+                                    .fill(active ? BrandColors.navy : BrandColors.navy.opacity(0.06))
+                                    .frame(width: 48, height: 48)
+                                    .scaleEffect(active ? 1.08 : 1.0)
+                                Image(systemName: symbol)
+                                    .font(.title3.weight(.semibold))
+                                    .foregroundStyle(active ? BrandColors.gold : BrandColors.navy.opacity(0.7))
+                            }
+                        }
+                        .buttonStyle(PressFeedbackButtonStyle())
+                        .accessibilityLabel(symbol)
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 8)
+    }
+
+    private var jobRolePage: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            fieldLabel("Step 2 · What do you do?")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 126), spacing: 10)], spacing: 10) {
+                ForEach(LocalUserIdentity.jobOptions, id: \.self) { job in
+                    chipButton(title: job, isSelected: selectedJob == job) {
+                        soundManager?.play(.tap)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.72)) {
+                            selectedJob = job
+                        }
+                    }
+                }
+            }
+            if selectedJob == "Other" {
+                TextField("Specify your role", text: $customJob)
+                    .textFieldStyle(.plain)
+                    .padding(14)
+                    .foregroundStyle(BrandColors.navy)
+                    .background(BrandColors.ivory)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 8)
+    }
+
+    private var ageGroupPage: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            fieldLabel("Step 3 · Your Age Group")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 112), spacing: 10)], spacing: 10) {
+                ForEach(LocalUserIdentity.ageGroupOptions, id: \.self) { age in
+                    chipButton(title: age, isSelected: selectedAgeGroup == age) {
+                        soundManager?.play(.tap)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.72)) {
+                            selectedAgeGroup = age
+                        }
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 8)
+    }
+
+    private var primaryGoalPage: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            fieldLabel("Step 4 · Primary Financial Goal")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
+                ForEach(LocalUserIdentity.goalOptions, id: \.self) { goal in
+                    chipButton(title: goal, isSelected: selectedGoal == goal) {
+                        soundManager?.play(.tap)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.72)) {
+                            selectedGoal = goal
+                        }
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 8)
+    }
+
+    private var incomeAndFinishPage: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            fieldLabel("Step 5 · Monthly Income (Optional)")
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 10)], spacing: 10) {
+                ForEach(LocalUserIdentity.incomeRangeOptions, id: \.self) { range in
+                    chipButton(title: range, isSelected: selectedIncome == range) {
+                        soundManager?.play(.tap)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.72)) {
+                            selectedIncome = range
+                        }
+                    }
+                }
+            }
+            HStack(spacing: 6) {
+                Image(systemName: "lock.shield.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(BrandColors.positiveGreen)
+                Text("Private to this device · Person 2 gets their own profile.")
+                    .font(.caption)
+                    .foregroundStyle(BrandColors.navy.opacity(0.65))
+            }
+            .padding(.top, 4)
+            Spacer(minLength: 0)
+        }
+        .padding(.top, 8)
+    }
+
+    private func canAdvance(from page: Int) -> Bool {
+        if page == 0 {
+            return canSave
+        }
+        return true
     }
 
     private var canSave: Bool {
