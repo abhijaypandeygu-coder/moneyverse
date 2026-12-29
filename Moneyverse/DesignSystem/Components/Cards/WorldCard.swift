@@ -33,6 +33,7 @@ public struct WorldCard: View {
                         Image(systemName: systemImage)
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(SemanticColors.accent)
+                            .moneyverseBreathing(minScale: 0.94, maxScale: 1.08, duration: 2.8)
                             .accessibilityHidden(true)
 
                         Spacer()
@@ -40,6 +41,7 @@ public struct WorldCard: View {
                         Image(systemName: "chevron.right")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(SemanticColors.textSecondary)
+                            .moneyverseFloating(amplitude: 1.5, duration: 2.4)
                             .accessibilityHidden(true)
                     }
 

@@ -41,7 +41,9 @@ public struct DashboardView: View {
                 // Band 1: Financial Position
                 VStack(alignment: .leading, spacing: 14) {
                     CashBalanceCard(summary: viewModel.summary)
+                        .moneyverseShimmer(duration: 4.6, opacity: 0.14)
                     NetWorthCard(summary: viewModel.summary)
+                        .moneyverseOrbitBorder(duration: 14.0, opacity: 0.24)
                     SavingsDebtOverview(summary: viewModel.summary)
                 }
                 .moneyverseAppear(delay: 0.06)

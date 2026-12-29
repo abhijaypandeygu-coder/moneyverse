@@ -57,6 +57,7 @@
 		A4CAEFBB62306572E596C913 /* AnimationPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B57300DF3BBD0DAC3A2E1307 /* AnimationPresets.swift */; };
 		226D877B4701E32C256B9159 /* AnimationTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E20398D0D4165174D41B82B /* AnimationTokens.swift */; };
 		7FB31D11442BC705D1D2944B /* AppAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C148451BA691FCDD7C2F76 /* AppAnimations.swift */; };
+		1CAF20E41D77148BA1F76641 /* ContinuousAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA4FC7F968A113E487ADAC7 /* ContinuousAnimations.swift */; };
 		4BCD923A80F83A7B37325602 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A4063FAA58D611E864A081 /* MotionManager.swift */; };
 		E4861D8D96F79DC1CAB0EA3F /* MotionModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749C3D6E562C3AEBEC1674B1 /* MotionModifiers.swift */; };
 		AD355F1776811F360235BA0A /* RippleAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C9F066EF332BB43978672A0 /* RippleAnimation.swift */; };
@@ -373,6 +374,7 @@
 		B57300DF3BBD0DAC3A2E1307 /* AnimationPresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnimationPresets.swift"; path = "Moneyverse/DesignSystem/Animations/AnimationPresets.swift"; sourceTree = "<group>"; };
 		6E20398D0D4165174D41B82B /* AnimationTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AnimationTokens.swift"; path = "Moneyverse/DesignSystem/Animations/AnimationTokens.swift"; sourceTree = "<group>"; };
 		35C148451BA691FCDD7C2F76 /* AppAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppAnimations.swift"; path = "Moneyverse/DesignSystem/Animations/AppAnimations.swift"; sourceTree = "<group>"; };
+		CBA4FC7F968A113E487ADAC7 /* ContinuousAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContinuousAnimations.swift"; path = "Moneyverse/DesignSystem/Animations/ContinuousAnimations.swift"; sourceTree = "<group>"; };
 		F5A4063FAA58D611E864A081 /* MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MotionManager.swift"; path = "Moneyverse/DesignSystem/Animations/MotionManager.swift"; sourceTree = "<group>"; };
 		749C3D6E562C3AEBEC1674B1 /* MotionModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MotionModifiers.swift"; path = "Moneyverse/DesignSystem/Animations/MotionModifiers.swift"; sourceTree = "<group>"; };
 		5C9F066EF332BB43978672A0 /* RippleAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleAnimation.swift"; path = "Moneyverse/DesignSystem/Animations/RippleAnimation.swift"; sourceTree = "<group>"; };
@@ -875,6 +877,7 @@
 				B57300DF3BBD0DAC3A2E1307 /* AnimationPresets.swift */,
 				6E20398D0D4165174D41B82B /* AnimationTokens.swift */,
 				35C148451BA691FCDD7C2F76 /* AppAnimations.swift */,
+				CBA4FC7F968A113E487ADAC7 /* ContinuousAnimations.swift */,
 				F5A4063FAA58D611E864A081 /* MotionManager.swift */,
 				749C3D6E562C3AEBEC1674B1 /* MotionModifiers.swift */,
 				5C9F066EF332BB43978672A0 /* RippleAnimation.swift */,
@@ -1868,6 +1871,7 @@
 				A4CAEFBB62306572E596C913 /* AnimationPresets.swift in Sources */,
 				226D877B4701E32C256B9159 /* AnimationTokens.swift in Sources */,
 				7FB31D11442BC705D1D2944B /* AppAnimations.swift in Sources */,
+				1CAF20E41D77148BA1F76641 /* ContinuousAnimations.swift in Sources */,
 				4BCD923A80F83A7B37325602 /* MotionManager.swift in Sources */,
 				E4861D8D96F79DC1CAB0EA3F /* MotionModifiers.swift in Sources */,
 				AD355F1776811F360235BA0A /* RippleAnimation.swift in Sources */,

@@ -18,12 +18,15 @@ public struct OrbitalLogo: View {
     private let isExpanded: Bool
     private let isBreathing: Bool
 
+    @State private var orbitAngle: Double = 0
+    @State private var counterOrbitAngle: Double = 0
+    @State private var corePulse = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(
         size: CGFloat = 180,
         isExpanded: Bool = true,
-        isBreathing: Bool = false
+        isBreathing: Bool = true
     ) {
         self.size = size
         self.isExpanded = isExpanded
@@ -46,6 +49,7 @@ public struct OrbitalLogo: View {
                 )
                 .frame(width: size, height: size)
                 .scaleEffect(ringScale)
+                .rotationEffect(.degrees(reduceMotion ? 0 : orbitAngle))
 
             Circle()
                 .stroke(
@@ -54,6 +58,7 @@ public struct OrbitalLogo: View {
                 )
                 .frame(width: size * Metrics.middleDiameterRatio, height: size * Metrics.middleDiameterRatio)
                 .scaleEffect(isExpanded ? 1.0 : 0.82)
+                .rotationEffect(.degrees(reduceMotion ? 0 : counterOrbitAngle))
 
             Circle()
                 .stroke(
@@ -61,19 +66,34 @@ public struct OrbitalLogo: View {
                     lineWidth: 1.6
                 )
                 .frame(width: size * 0.38, height: size * 0.38)
+                .scaleEffect(reduceMotion ? 1.0 : (corePulse ? 1.06 : 0.96))
 
             Circle()
                 .fill(BrandColors.gold)
                 .frame(width: size * Metrics.coreDiameterRatio, height: size * Metrics.coreDiameterRatio)
-                .shadow(color: BrandColors.gold.opacity(0.32), radius: 12)
+                .shadow(color: BrandColors.gold.opacity(corePulse ? 0.55 : 0.28), radius: corePulse ? 18 : 10)
+                .scaleEffect(reduceMotion ? 1.0 : (corePulse ? 1.08 : 0.96))
 
             Circle()
                 .fill(BrandColors.gold)
                 .frame(width: Metrics.satelliteSize, height: Metrics.satelliteSize)
+                .shadow(color: BrandColors.gold.opacity(0.7), radius: 5)
                 .offset(x: size * Metrics.middleDiameterRatio * 0.5)
-                .rotationEffect(.degrees(isExpanded ? -28 : -90))
+                .rotationEffect(.degrees((isExpanded ? -28 : -90) + (reduceMotion ? 0 : orbitAngle)))
         }
         .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: 18).repeatForever(autoreverses: false)) {
+                orbitAngle = 360
+            }
+            withAnimation(.linear(duration: 28).repeatForever(autoreverses: false)) {
+                counterOrbitAngle = -360
+            }
+            withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) {
+                corePulse = true
+            }
+        }
     }
 
     private var ringScale: CGFloat {

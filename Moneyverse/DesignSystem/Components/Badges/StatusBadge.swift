@@ -58,6 +58,7 @@ public struct StatusBadge: View {
         .padding(.vertical, 5)
         .background(tone.tint.opacity(0.14))
         .clipShape(Capsule())
+        .moneyverseBreathing(minScale: 0.985, maxScale: 1.02, duration: 3.0)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
     }

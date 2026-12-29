@@ -56,6 +56,7 @@ public struct PrimaryButton: View {
             .frame(maxWidth: .infinity, minHeight: AccessibilityConstants.primaryButtonMinHeight)
             .background(backgroundColor)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .moneyverseShimmer(duration: 3.4, opacity: isEnabled && !isLoading ? 0.22 : 0.0)
         }
         .buttonStyle(PressFeedbackButtonStyle())
         .disabled(!isEnabled || isLoading)

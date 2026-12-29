@@ -12,6 +12,8 @@ public enum BackgroundStyle: Equatable, Sendable {
 /// Adaptive background view that respects Light/Dark appearance and avoids visual clutter.
 public struct AdaptiveBackground: View {
     private let style: BackgroundStyle
+    @State private var glowExpanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(_ style: BackgroundStyle = .dashboard) {
         self.style = style
@@ -30,12 +32,27 @@ public struct AdaptiveBackground: View {
                     ],
                     center: radialCenter,
                     startRadius: 16,
-                    endRadius: 460
+                    endRadius: glowExpanded ? 540 : 420
+                )
+                .ignoresSafeArea()
+            }
+
+            if style != .simulation {
+                AmbientParticleFieldView(
+                    density: style == .welcome ? 26 : 16,
+                    accentColor: style == .results ? BrandColors.positiveGreen : BrandColors.gold,
+                    showRipples: style == .welcome || style == .dashboard || style == .worldIntroduction
                 )
                 .ignoresSafeArea()
             }
         }
         .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 5.5).repeatForever(autoreverses: true)) {
+                glowExpanded = true
+            }
+        }
     }
 
     private var baseColor: Color {

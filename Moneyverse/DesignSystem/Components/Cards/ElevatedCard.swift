@@ -21,6 +21,7 @@ public struct ElevatedCard<Content: View>: View {
         ) {
             content
         }
+        .moneyverseOrbitBorder(duration: 12.0, opacity: 0.28)
         .shadow(color: BrandColors.navy.opacity(0.08), radius: 12, x: 0, y: 4)
     }
 }
