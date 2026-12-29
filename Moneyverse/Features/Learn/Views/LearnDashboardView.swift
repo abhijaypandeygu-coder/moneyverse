@@ -137,7 +137,7 @@ public struct LearnDashboardView: View {
                                 languageManager: languageManager,
                                 onToggleLike: {
                                     soundManager.play(.tap)
-                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) {
+                                    withAnimation(MotionManager.animation(.spring(response: 0.3, dampingFraction: 0.55), reduceMotion: reduceMotion)) {
                                         if likedIDs.contains(item.id) { likedIDs.remove(item.id) } else { likedIDs.insert(item.id) }
                                     }
                                 },
@@ -282,7 +282,7 @@ private struct MultiLayerLearnReelCard: View {
                 endPoint: activeBeat == 2 ? .bottomLeading : .bottomTrailing
             )
             .ignoresSafeArea()
-            .animation(.easeInOut(duration: 0.7), value: activeBeat)
+            .animation(MotionManager.animation(.easeInOut(duration: 0.7), reduceMotion: reduceMotion), value: activeBeat)
 
             // Layer 2: Subtle Ambient Stardust Field
             AmbientParticleFieldView(
@@ -302,7 +302,7 @@ private struct MultiLayerLearnReelCard: View {
                             Capsule()
                                 .fill(seg <= activeBeat ? BrandColors.gold : Color.white.opacity(0.20))
                                 .frame(height: 3.5)
-                                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: activeBeat)
+                                .animation(MotionManager.animation(.spring(response: 0.35, dampingFraction: 0.8), reduceMotion: reduceMotion), value: activeBeat)
                         }
                     }
 
@@ -488,17 +488,16 @@ private struct MultiLayerLearnReelCard: View {
             }
             .frame(maxWidth: 760)
         }
-        .onAppear {
-            guard !reduceMotion else { return }
-            Task {
-                while !Task.isCancelled {
-                    try? await Task.sleep(for: .milliseconds(4000))
-                    if isAutoPlaying {
-                        withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
-                            activeBeat = (activeBeat + 1) % 3
-                        }
-                    }
+        .task(id: "\(isAutoPlaying)-\(activeBeat)-\(reduceMotion)") {
+            guard !reduceMotion && isAutoPlaying else { return }
+            do {
+                try await Task.sleep(for: .milliseconds(4000))
+                guard !Task.isCancelled, !reduceMotion, isAutoPlaying else { return }
+                withAnimation(MotionManager.animation(.spring(response: 0.42, dampingFraction: 0.84), reduceMotion: reduceMotion)) {
+                    activeBeat = (activeBeat + 1) % 3
                 }
+            } catch {
+                // Cancelled when activeBeat changes, paused, scrolled off-screen, or Reduce Motion toggles
             }
         }
     }
@@ -509,36 +508,9 @@ private struct MultiLayerLearnReelCard: View {
             ReelVectorArtworkView(id: item.id, world: item.world, index: index)
                 .moneyverseFloating(amplitude: 4, duration: 3.0)
         } else if activeBeat == 1 {
-            ZStack {
-                ForEach(0..<3, id: \.self) { ring in
-                    Circle()
-                        .stroke(BrandColors.gold.opacity(0.28 - Double(ring) * 0.07), lineWidth: 2)
-                        .frame(width: CGFloat(92 + ring * 44), height: CGFloat(92 + ring * 44))
-                        .moneyverseBreathing(minScale: 0.92, maxScale: 1.07, duration: 1.8 + Double(ring) * 0.35)
-                }
-                Circle()
-                    .fill(BrandColors.gold.opacity(0.18))
-                    .frame(width: 98, height: 98)
-                Image(systemName: "magnifyingglass.circle.fill")
-                    .font(.system(size: 56, weight: .semibold))
-                    .foregroundStyle(BrandColors.gold)
-                    .moneyverseFloating(amplitude: 3, duration: 2.1)
-            }
+            LearnReelExampleBeatView(itemID: item.id, world: item.world)
         } else {
-            ZStack {
-                Circle()
-                    .stroke(BrandColors.positiveGreen.opacity(0.45), style: StrokeStyle(lineWidth: 2.5, dash: [8, 7]))
-                    .frame(width: 176, height: 176)
-                    .moneyverseOrbitBorder(cornerRadius: 999, duration: 6.0, opacity: 0.65)
-                Circle()
-                    .fill(BrandColors.positiveGreen.opacity(0.16))
-                    .frame(width: 118, height: 118)
-                    .moneyverseBreathing(minScale: 0.92, maxScale: 1.10, duration: 1.8)
-                Image(systemName: "checkmark.seal.fill")
-                    .font(.system(size: 60, weight: .semibold))
-                    .foregroundStyle(BrandColors.positiveGreen)
-                    .shadow(color: BrandColors.positiveGreen.opacity(0.5), radius: 12)
-            }
+            LearnReelRuleBeatView(itemID: item.id, world: item.world)
         }
     }
 
@@ -572,7 +544,7 @@ private struct MultiLayerLearnReelCard: View {
                 Image(systemName: icon)
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(tint)
-                    .symbolEffect(.pulse, isActive: pulseActive)
+                    .symbolEffect(.pulse, isActive: pulseActive && !reduceMotion)
                 Text(label)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(BrandColors.ivory.opacity(0.88))
