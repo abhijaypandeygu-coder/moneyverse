@@ -36,6 +36,7 @@ public struct LearnDashboardView: View {
     @State private var likedIDs: Set<String> = []
     @State private var completedConceptIDs: Set<String> = []
     @State private var narrator = ReelSpeechNarrator()
+    @State private var isAudioEnabledByDefault = true
 
     private let soundManager: SoundManager
     private let languageManager: LanguageManager
@@ -149,9 +150,17 @@ public struct LearnDashboardView: View {
                                 },
                                 onToggleAudio: {
                                     soundManager.play(.confirm)
-                                    let script = "\(item.title). \(item.primaryText). \(item.visualStepTitle): \(item.visualStepBody). \(item.takeaway)"
-                                    narrator.toggle(cardID: item.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
+                                    let currentlySpeaking = narrator.activeCardID == item.id && narrator.isSpeaking
+                                    if currentlySpeaking {
+                                        isAudioEnabledByDefault = false
+                                        narrator.stop()
+                                    } else {
+                                        isAudioEnabledByDefault = true
+                                        let script = "\(item.title). \(item.primaryText). \(item.visualStepTitle): \(item.visualStepBody). \(item.takeaway)"
+                                        narrator.toggle(cardID: item.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
+                                    }
                                 },
+                                autoPlayAudio: isAudioEnabledByDefault,
                                 onReadFull: {
                                     soundManager.play(.tap)
                                     if let lesson = item.sourceLesson {
@@ -232,6 +241,7 @@ private struct MultiLayerLearnReelCard: View {
     let isCompleted: Bool
     let isNarrating: Bool
     let languageManager: LanguageManager
+    let autoPlayAudio: Bool
     let onToggleLike: () -> Void
     let onToggleComplete: () -> Void
     let onToggleAudio: () -> Void
@@ -433,6 +443,9 @@ private struct MultiLayerLearnReelCard: View {
             .frame(maxWidth: 920)
         }
         .onAppear {
+            if autoPlayAudio && !isNarrating {
+                onToggleAudio()
+            }
             guard !reduceMotion else { return }
             Task {
                 while !Task.isCancelled {
