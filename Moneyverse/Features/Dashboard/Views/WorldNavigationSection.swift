@@ -15,12 +15,16 @@ public struct WorldNavigationSection: View {
         self.onSelectWorld = onSelectWorld
     }
 
+    private var visibleWorlds: [WorldProgress] {
+        worldProgress.filter { $0.world != .survive }
+    }
+
     public var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeader("Explore the Universe", eyebrow: "4 Interconnected Worlds")
+            SectionHeader("Explore the Universe", eyebrow: "\(visibleWorlds.count) Interconnected Worlds")
 
             LazyVGrid(columns: gridColumns, spacing: 16) {
-                ForEach(worldProgress) { progress in
+                ForEach(visibleWorlds) { progress in
                     WorldProgressCard(progress: progress) {
                         onSelectWorld(progress.world)
                     }
@@ -32,6 +36,7 @@ public struct WorldNavigationSection: View {
     private var gridColumns: [GridItem] {
         if horizontalSizeClass == .regular {
             return [
+                GridItem(.flexible(), spacing: 16),
                 GridItem(.flexible(), spacing: 16),
                 GridItem(.flexible(), spacing: 16)
             ]
