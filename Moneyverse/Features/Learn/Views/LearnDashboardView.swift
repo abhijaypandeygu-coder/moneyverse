@@ -37,6 +37,7 @@ public struct LearnDashboardView: View {
     @State private var completedConceptIDs: Set<String> = []
     @State private var narrator = ReelSpeechNarrator()
     @State private var isAudioEnabledByDefault = true
+    @State private var visibleReelID: String?
 
     private let soundManager: SoundManager
     private let languageManager: LanguageManager
@@ -156,11 +157,9 @@ public struct LearnDashboardView: View {
                                         narrator.stop()
                                     } else {
                                         isAudioEnabledByDefault = true
-                                        let script = "\(item.title). \(item.primaryText). \(item.visualStepTitle): \(item.visualStepBody). \(item.takeaway)"
-                                        narrator.toggle(cardID: item.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
+                                        speak(item)
                                     }
                                 },
-                                autoPlayAudio: isAudioEnabledByDefault,
                                 onReadFull: {
                                     soundManager.play(.tap)
                                     if let lesson = item.sourceLesson {
@@ -170,12 +169,29 @@ public struct LearnDashboardView: View {
                             )
                             .frame(width: geo.size.width, height: geo.size.height)
                             .containerRelativeFrame(.vertical)
+                            .id(item.id)
                         }
                     }
                     .scrollTargetLayout()
                 }
                 .scrollTargetBehavior(.paging)
+                .scrollPosition(id: $visibleReelID)
                 .id(selectedTopic)
+                .onAppear {
+                    let first = filteredReels.first
+                    visibleReelID = first?.id
+                    if isAudioEnabledByDefault, let first {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            speak(first)
+                        }
+                    }
+                }
+                .onChange(of: visibleReelID) { _, newID in
+                    guard isAudioEnabledByDefault,
+                          let id = newID,
+                          let item = filteredReels.first(where: { $0.id == id }) else { return }
+                    speak(item)
+                }
             }
 
             // Floating Sub-Topic Filter Strip
@@ -223,6 +239,11 @@ public struct LearnDashboardView: View {
         }
     }
 
+    private func speak(_ item: LearnReelItem) {
+        let script = "\(item.title). \(item.primaryText). \(item.visualStepTitle): \(item.visualStepBody). \(item.takeaway)"
+        narrator.toggle(cardID: item.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
+    }
+
     private func isItemCompleted(_ item: LearnReelItem) -> Bool {
         if let lesson = item.sourceLesson {
             return viewModel.status(for: lesson) == .completed
@@ -241,7 +262,6 @@ private struct MultiLayerLearnReelCard: View {
     let isCompleted: Bool
     let isNarrating: Bool
     let languageManager: LanguageManager
-    let autoPlayAudio: Bool
     let onToggleLike: () -> Void
     let onToggleComplete: () -> Void
     let onToggleAudio: () -> Void
@@ -443,9 +463,6 @@ private struct MultiLayerLearnReelCard: View {
             .frame(maxWidth: 920)
         }
         .onAppear {
-            if autoPlayAudio && !isNarrating {
-                onToggleAudio()
-            }
             guard !reduceMotion else { return }
             Task {
                 while !Task.isCancelled {
