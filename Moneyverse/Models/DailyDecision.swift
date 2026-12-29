@@ -28,12 +28,14 @@ public struct DailyDecision: Identifiable, Codable, Equatable, Sendable {
         self.isIllustrative = isIllustrative
     }
 
-    public static let sampleSurvivePrompt = DailyDecision(
-        id: "daily.survive.unexpected_expense",
-        situation: "You have ₹2,000 left this month. An unexpected expense appears.",
-        prompt: "What should you prioritize?",
-        world: .survive,
-        actionTitle: "Explore in SURVIVE",
+    public static let sampleDetectPrompt = DailyDecision(
+        id: "daily.detect.suspicious_message",
+        situation: "You receive an urgent SMS claiming your account will be blocked in 2 hours unless you verify a link.",
+        prompt: "How should you respond safely?",
+        world: .detect,
+        actionTitle: "Explore in DETECT",
         isIllustrative: true
     )
+
+    public static let sampleSurvivePrompt: DailyDecision = sampleDetectPrompt
 }

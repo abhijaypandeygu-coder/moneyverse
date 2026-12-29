@@ -12,7 +12,7 @@ public final class DashboardViewModel {
     private let store: FinancialSimulationStore
     private let coordinator: AppCoordinator
 
-    public var dailyDecision: DailyDecision = .sampleSurvivePrompt
+    public var dailyDecision: DailyDecision = .sampleDetectPrompt
     public var isShowingStabilityExplanation = false
 
     public init(store: FinancialSimulationStore, coordinator: AppCoordinator) {

@@ -37,13 +37,7 @@ public struct FinancialMilestone: Identifiable, Codable, Equatable, Sendable {
                 id: "milestone.emergency_reserve",
                 title: "Emergency Buffer Established",
                 description: "Reach your ₹5,000 emergency reserve target.",
-                associatedWorld: .survive
-            ),
-            FinancialMilestone(
-                id: "milestone.first_scenario",
-                title: "First Scenario Completed",
-                description: "Complete your first financial simulation scenario.",
-                associatedWorld: .survive
+                associatedWorld: .grow
             ),
             FinancialMilestone(
                 id: "milestone.first_scam",

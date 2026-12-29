@@ -17,7 +17,7 @@ public struct NavigationDestinationView: View {
     public var body: some View {
         switch route {
         case .worldSurvive:
-            SurviveWorldView(coordinator: coordinator)
+            PersonalBudgetView(coordinator: coordinator)
 
         case .worldDetect:
             DetectWorldView(coordinator: coordinator)

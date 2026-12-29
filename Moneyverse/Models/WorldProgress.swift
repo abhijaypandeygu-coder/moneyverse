@@ -96,6 +96,8 @@ public struct WorldProgress: Identifiable, Codable, Equatable, Sendable {
     }
 
     public static func initialWorlds() -> [WorldProgress] {
-        WorldIdentifier.allCases.map { WorldProgress(world: $0, completedScenarios: 0, totalScenarios: 3, decisionsMade: 0) }
+        [WorldIdentifier.detect, .grow, .ripple].map {
+            WorldProgress(world: $0, completedScenarios: 0, totalScenarios: 3, decisionsMade: 0)
+        }
     }
 }

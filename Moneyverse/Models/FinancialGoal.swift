@@ -76,22 +76,11 @@ public struct FinancialGoal: Identifiable, Codable, Equatable, Sendable {
                 title: "Build an Emergency Reserve",
                 description: "Accumulate ₹5,000 in dedicated savings to absorb unexpected shocks.",
                 category: .financial,
-                associatedWorld: .survive,
+                associatedWorld: .grow,
                 targetValue: configuration.emergencyReserveTarget.minorUnits,
                 currentValue: 0,
                 unit: .currency,
                 learningOutcome: "An emergency buffer prevents high-interest debt during crises."
-            ),
-            FinancialGoal(
-                id: "goal.survive_intro",
-                title: "Complete the SURVIVE Introduction",
-                description: "Finish your first budgeting and unexpected-expense scenario.",
-                category: .simulation,
-                associatedWorld: .survive,
-                targetValue: 1,
-                currentValue: 0,
-                unit: .count,
-                learningOutcome: "Prioritizing essentials protects cash flow under pressure."
             ),
             FinancialGoal(
                 id: "goal.detect_scam",
