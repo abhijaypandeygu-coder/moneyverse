@@ -83,6 +83,14 @@ public struct DashboardView: View {
                         soundManager.play(.confirm)
                         viewModel.openPerformance()
                     }
+
+                    WorldNavigationCard(
+                        route: .scenarioHub,
+                        statusText: "Branching Narratives"
+                    ) {
+                        soundManager.play(.confirm)
+                        viewModel.openStories()
+                    }
                 }
                 .moneyverseAppear(delay: 0.21)
 

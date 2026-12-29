@@ -86,6 +86,10 @@ public final class DashboardViewModel {
         coordinator.openRoute(.performance)
     }
 
+    public func openStories() {
+        coordinator.openRoute(.scenarioHub)
+    }
+
     public func toggleAppearance(currentColorScheme: ColorScheme) {
         let target: ThemeMode = currentColorScheme == .dark ? .light : .dark
         coordinator.dependencies.appearanceManager.setThemeMode(target)

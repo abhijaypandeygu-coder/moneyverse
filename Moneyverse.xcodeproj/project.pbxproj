@@ -223,6 +223,12 @@
 		F2A9135E19E197131BCF7345 /* RippleIntroductionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7C2FE650734A470DE6E494 /* RippleIntroductionView.swift */; };
 		D3B2FA57696948E214366296 /* RippleVisualizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92AC7DE8B4B345A30DD4031 /* RippleVisualizationView.swift */; };
 		73BF51F7635C18E723B9F0A5 /* RippleWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF63246100310780E81280C /* RippleWorldView.swift */; };
+		FB009EEA2282B4D188374F46 /* ScenarioCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD1A29C24BA849BB87E7A404 /* ScenarioCatalog.swift */; };
+		4814F5B5E71BF06C6E84F06C /* ScenarioValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 934E6F50D4B7321FFD50B90F /* ScenarioValidator.swift */; };
+		E3115F679430EFBD650F2D68 /* ScenarioEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07B776ED7097C69C497B359 /* ScenarioEngines.swift */; };
+		8737B372CD38DE52E4269111 /* ScenarioModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A754A74A0A3E940FE2C98D22 /* ScenarioModels.swift */; };
+		83FB6FBF1980B9BEBE28D269 /* ScenarioHubViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D073F0F2DE411A019CBE6CC /* ScenarioHubViewModel.swift */; };
+		78A36BA131D6623742DBADB1 /* ScenarioHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F23F7898A636527965C725 /* ScenarioHubView.swift */; };
 		5B6769722AC6DA85FF68A717 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA1EB0723D2A4C505E64731 /* SettingsView.swift */; };
 		DE1035CD9999F0B796DD3DB9 /* SurviveEventData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */; };
 		71E87C77BA3FE8D4BC78D9EF /* SurviveScenarioData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */; };
@@ -280,6 +286,7 @@
 		12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */; };
 		97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E46E650D23925DB3DCE383A /* PerformanceTests.swift */; };
 		A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */; };
+		B40275B67D10A16787350E46 /* ScenarioEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C145239C92809D9175A52BD7 /* ScenarioEngineTests.swift */; };
 		9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */; };
 		1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */; };
 /* End PBXBuildFile section */
@@ -513,6 +520,12 @@
 		FA7C2FE650734A470DE6E494 /* RippleIntroductionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleIntroductionView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleIntroductionView.swift"; sourceTree = "<group>"; };
 		B92AC7DE8B4B345A30DD4031 /* RippleVisualizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleVisualizationView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleVisualizationView.swift"; sourceTree = "<group>"; };
 		3FF63246100310780E81280C /* RippleWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleWorldView.swift"; path = "Moneyverse/Features/Ripple/Views/RippleWorldView.swift"; sourceTree = "<group>"; };
+		FD1A29C24BA849BB87E7A404 /* ScenarioCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioCatalog.swift"; path = "Moneyverse/Features/ScenarioEngine/Database/ScenarioCatalog.swift"; sourceTree = "<group>"; };
+		934E6F50D4B7321FFD50B90F /* ScenarioValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioValidator.swift"; path = "Moneyverse/Features/ScenarioEngine/Database/ScenarioValidator.swift"; sourceTree = "<group>"; };
+		A07B776ED7097C69C497B359 /* ScenarioEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioEngines.swift"; path = "Moneyverse/Features/ScenarioEngine/Engines/ScenarioEngines.swift"; sourceTree = "<group>"; };
+		A754A74A0A3E940FE2C98D22 /* ScenarioModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioModels.swift"; path = "Moneyverse/Features/ScenarioEngine/Models/ScenarioModels.swift"; sourceTree = "<group>"; };
+		9D073F0F2DE411A019CBE6CC /* ScenarioHubViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioHubViewModel.swift"; path = "Moneyverse/Features/ScenarioEngine/ViewModels/ScenarioHubViewModel.swift"; sourceTree = "<group>"; };
+		A3F23F7898A636527965C725 /* ScenarioHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioHubView.swift"; path = "Moneyverse/Features/ScenarioEngine/Views/ScenarioHubView.swift"; sourceTree = "<group>"; };
 		0DA1EB0723D2A4C505E64731 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "Moneyverse/Features/Settings/SettingsView.swift"; sourceTree = "<group>"; };
 		6F5BF28BF0A43C0BE720EB00 /* SurviveEventData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveEventData.swift"; path = "Moneyverse/Features/Survive/Data/SurviveEventData.swift"; sourceTree = "<group>"; };
 		9E6802B6FE551965EDD4D4BA /* SurviveScenarioData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveScenarioData.swift"; path = "Moneyverse/Features/Survive/Data/SurviveScenarioData.swift"; sourceTree = "<group>"; };
@@ -570,6 +583,7 @@
 		E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingTests.swift"; path = "Moneyverse/MoneyverseTests/OnboardingTests.swift"; sourceTree = "<group>"; };
 		6E46E650D23925DB3DCE383A /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PerformanceTests.swift"; path = "Moneyverse/MoneyverseTests/PerformanceTests.swift"; sourceTree = "<group>"; };
 		7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RippleTests.swift"; path = "Moneyverse/MoneyverseTests/RippleTests.swift"; sourceTree = "<group>"; };
+		C145239C92809D9175A52BD7 /* ScenarioEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScenarioEngineTests.swift"; path = "Moneyverse/MoneyverseTests/ScenarioEngineTests.swift"; sourceTree = "<group>"; };
 		840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionManagerTests.swift"; path = "Moneyverse/MoneyverseTests/SessionManagerTests.swift"; sourceTree = "<group>"; };
 		523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SurviveTests.swift"; path = "Moneyverse/MoneyverseTests/SurviveTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -925,6 +939,7 @@
 				BF41B1DD53B63941B5537FCD /* Onboarding */,
 				4B0C1690A562E8F9212FE691 /* Performance */,
 				27EC5EC3FF74C3B34D89F863 /* Ripple */,
+				3F8C7A640795CAEE98263F67 /* ScenarioEngine */,
 				CF776DD30828E17B8FCC80BB /* Settings */,
 				6C3E9F718D367BA2CA9D7A75 /* Survive */,
 				E186580DF58F688354FC3AEB /* Welcome */,
@@ -1374,6 +1389,59 @@
 			name = "Views";
 			sourceTree = "<group>";
 		};
+		3F8C7A640795CAEE98263F67 /* ScenarioEngine */ = {
+			isa = PBXGroup;
+			children = (
+				CC51A09A1EFDCA9FB8F6876A /* Database */,
+				72A9E036F505D65934692475 /* Engines */,
+				6EAD31B89B4FFAF18F3F83B7 /* Models */,
+				E7619686218813A3E5639C5D /* ViewModels */,
+				FB44E3901CC13C1277661EB0 /* Views */,
+			);
+			name = "ScenarioEngine";
+			sourceTree = "<group>";
+		};
+		CC51A09A1EFDCA9FB8F6876A /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				FD1A29C24BA849BB87E7A404 /* ScenarioCatalog.swift */,
+				934E6F50D4B7321FFD50B90F /* ScenarioValidator.swift */,
+			);
+			name = "Database";
+			sourceTree = "<group>";
+		};
+		72A9E036F505D65934692475 /* Engines */ = {
+			isa = PBXGroup;
+			children = (
+				A07B776ED7097C69C497B359 /* ScenarioEngines.swift */,
+			);
+			name = "Engines";
+			sourceTree = "<group>";
+		};
+		6EAD31B89B4FFAF18F3F83B7 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A754A74A0A3E940FE2C98D22 /* ScenarioModels.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		E7619686218813A3E5639C5D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				9D073F0F2DE411A019CBE6CC /* ScenarioHubViewModel.swift */,
+			);
+			name = "ViewModels";
+			sourceTree = "<group>";
+		};
+		FB44E3901CC13C1277661EB0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A3F23F7898A636527965C725 /* ScenarioHubView.swift */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
 		CF776DD30828E17B8FCC80BB /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -1504,6 +1572,7 @@
 				E20FB7D4191E02F4A894D033 /* OnboardingTests.swift */,
 				6E46E650D23925DB3DCE383A /* PerformanceTests.swift */,
 				7D1A8E8EB30CA3E147304E5C /* RippleTests.swift */,
+				C145239C92809D9175A52BD7 /* ScenarioEngineTests.swift */,
 				840913A78D0A1F1356CA6EF3 /* SessionManagerTests.swift */,
 				523B25C47E1D3CB6353E14E7 /* SurviveTests.swift */,
 			);
@@ -1828,6 +1897,12 @@
 				F2A9135E19E197131BCF7345 /* RippleIntroductionView.swift in Sources */,
 				D3B2FA57696948E214366296 /* RippleVisualizationView.swift in Sources */,
 				73BF51F7635C18E723B9F0A5 /* RippleWorldView.swift in Sources */,
+				FB009EEA2282B4D188374F46 /* ScenarioCatalog.swift in Sources */,
+				4814F5B5E71BF06C6E84F06C /* ScenarioValidator.swift in Sources */,
+				E3115F679430EFBD650F2D68 /* ScenarioEngines.swift in Sources */,
+				8737B372CD38DE52E4269111 /* ScenarioModels.swift in Sources */,
+				83FB6FBF1980B9BEBE28D269 /* ScenarioHubViewModel.swift in Sources */,
+				78A36BA131D6623742DBADB1 /* ScenarioHubView.swift in Sources */,
 				5B6769722AC6DA85FF68A717 /* SettingsView.swift in Sources */,
 				DE1035CD9999F0B796DD3DB9 /* SurviveEventData.swift in Sources */,
 				71E87C77BA3FE8D4BC78D9EF /* SurviveScenarioData.swift in Sources */,
@@ -1892,6 +1967,7 @@
 				12A09E69424F76A0546B35C4 /* OnboardingTests.swift in Sources */,
 				97B5C0809C44D525A03205A7 /* PerformanceTests.swift in Sources */,
 				A5A1FDE24579D7FA87B4CAD5 /* RippleTests.swift in Sources */,
+				B40275B67D10A16787350E46 /* ScenarioEngineTests.swift in Sources */,
 				9AB5CAC0A611A3CFD396A2D6 /* SessionManagerTests.swift in Sources */,
 				1D31C7AEB59A215042D7DA20 /* SurviveTests.swift in Sources */,
 			);
