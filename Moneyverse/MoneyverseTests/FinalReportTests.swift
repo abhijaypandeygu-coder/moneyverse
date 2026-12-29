@@ -61,9 +61,11 @@ final class FinalReportTests: XCTestCase {
             score: score,
             previousScore: nil,
             category: thresholds.category(for: score),
+            trend: .initial,
+            history: [score],
             positiveFactors: [],
             negativeFactors: [],
-            recommendedFocus: []
+            recommendations: []
         )
     }
 
