@@ -61,7 +61,7 @@ public final class FinalReportViewModel {
         let stability = financialService.calculateStability(for: currentState)
         let history = financialService.retrieveDecisionHistory(.all)
         let branches = branchService.loadBranches()
-        let completedWorlds = store.profile.worldProgress.filter { $0.isCompleted }.count
+        let completedWorlds = store.profile.worldProgress.filter { $0.status == .completed }.count
         let sessionID = coordinator.sessionManager.currentSession?.sessionID.uuidString ?? "session.active"
 
         let built = builderService.buildReport(
