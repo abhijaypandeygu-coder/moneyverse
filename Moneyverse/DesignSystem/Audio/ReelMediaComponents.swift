@@ -19,7 +19,7 @@ public final class ReelSpeechNarrator: NSObject {
         synthesizer.delegate = self
     }
 
-    public func toggle(cardID: String, text: String) {
+    public func toggle(cardID: String, text: String, speechLocale: String = "en-IN") {
         if activeCardID == cardID && isSpeaking {
             stop()
             return
@@ -27,7 +27,8 @@ public final class ReelSpeechNarrator: NSObject {
         stop()
 
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-IN")
+        utterance.voice = AVSpeechSynthesisVoice(language: speechLocale)
+            ?? AVSpeechSynthesisVoice(language: "en-IN")
             ?? AVSpeechSynthesisVoice(language: "en-US")
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.96
         utterance.pitchMultiplier = 1.02

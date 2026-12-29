@@ -32,7 +32,8 @@ struct RootCoordinatorView: View {
             case .welcome:
                 JourneyIntroCardView(
                     existingIdentity: coordinator.localIdentity,
-                    soundManager: coordinator.dependencies.soundManager
+                    soundManager: coordinator.dependencies.soundManager,
+                    languageManager: coordinator.dependencies.languageManager
                 ) { identity in
                     coordinator.saveLocalIdentity(identity)
                     coordinator.enterUniverse()
@@ -61,6 +62,7 @@ struct RootCoordinatorView: View {
             }
         }
         .moneyverseTheme(coordinator.dependencies.appearanceManager)
+        .environment(\.layoutDirection, coordinator.dependencies.languageManager.selectedLanguage.layoutDirection)
         .animation(
             MotionManager.animation(AnimationPresets.editorialEaseOut, reduceMotion: reduceMotion),
             value: coordinator.appState

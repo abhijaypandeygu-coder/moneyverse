@@ -13,10 +13,12 @@ public struct JourneyIntroCardView: View {
     private let existingIdentity: LocalUserIdentity?
     private let isModalEdit: Bool
     private let soundManager: SoundManager?
+    private let languageManager: LanguageManager?
     private let onComplete: (LocalUserIdentity) -> Void
 
     @State private var step: Step
     @State private var profilePage: Int = 0
+    @State private var isShowingLanguagePicker = false
     @State private var nameText: String
     @State private var selectedJob: String
     @State private var customJob: String = ""
@@ -37,11 +39,13 @@ public struct JourneyIntroCardView: View {
         existingIdentity: LocalUserIdentity? = nil,
         isModalEdit: Bool = false,
         soundManager: SoundManager? = nil,
+        languageManager: LanguageManager? = nil,
         onComplete: @escaping (LocalUserIdentity) -> Void
     ) {
         self.existingIdentity = existingIdentity
         self.isModalEdit = isModalEdit
         self.soundManager = soundManager
+        self.languageManager = languageManager
         self.onComplete = onComplete
 
         _step = State(initialValue: isModalEdit ? .profileSetup : .intro)
@@ -67,7 +71,31 @@ public struct JourneyIntroCardView: View {
 
             VStack(spacing: 0) {
                 if step == .intro {
-                    Spacer(minLength: 24)
+                    Spacer(minLength: 16)
+
+                    if let languageManager {
+                        Button {
+                            soundManager?.play(.tap)
+                            isShowingLanguagePicker = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "globe")
+                                    .foregroundStyle(BrandColors.gold)
+                                Text(languageManager.selectedLanguage.nativeName)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BrandColors.navy)
+                                Image(systemName: "chevron.down")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(BrandColors.navy.opacity(0.6))
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(Color.white)
+                            .clipShape(Capsule())
+                            .shadow(color: BrandColors.navy.opacity(0.08), radius: 8, y: 2)
+                        }
+                        .padding(.bottom, 10)
+                    }
 
                     Text("MONEYVERSE")
                         .font(.caption.weight(.bold))
@@ -94,6 +122,11 @@ public struct JourneyIntroCardView: View {
             .padding(.horizontal, 24)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .sheet(isPresented: $isShowingLanguagePicker) {
+            if let languageManager {
+                LanguagePickerSheet(languageManager: languageManager)
+            }
         }
         .onAppear {
             withAnimation(MotionManager.animation(.spring(response: 0.65, dampingFraction: 0.78), reduceMotion: reduceMotion)) {
@@ -203,8 +236,9 @@ public struct JourneyIntroCardView: View {
     // MARK: - Step 1: Thrilled to Join Your Learning Journey!
 
     private var introContent: some View {
-        VStack(spacing: 18) {
-            Text("Thrilled to Join\nYour Learning\nJourney!")
+        let copy = languageManager?.copy ?? LocalizedCopy(.english)
+        return VStack(spacing: 18) {
+            Text(copy.welcomeTitle)
                 .font(.system(size: 34, weight: .bold, design: .rounded))
                 .foregroundStyle(BrandColors.navy)
                 .multilineTextAlignment(.center)
@@ -222,7 +256,7 @@ public struct JourneyIntroCardView: View {
                 Image(systemName: "lock.shield.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(BrandColors.positiveGreen)
-                Text("Private to this device · Saved locally")
+                Text(copy.privateBadge)
                     .font(.caption.weight(.medium))
                     .foregroundStyle(BrandColors.navy.opacity(0.65))
             }
@@ -246,7 +280,7 @@ public struct JourneyIntroCardView: View {
                     .frame(width: min(geo.size.width, 72 + dragOffset))
 
                 ZStack {
-                    Text("Continue")
+                    Text((languageManager?.copy ?? LocalizedCopy(.english)).continueButton)
                         .font(.system(size: 16, weight: .semibold, design: .rounded))
                         .foregroundStyle(BrandColors.navy)
 

@@ -7,6 +7,7 @@ public struct SettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShowingFullResetConfirmation = false
     @State private var isShowingEditLocalProfile = false
+    @State private var isShowingLanguagePicker = false
 
     public init(coordinator: AppCoordinator) {
         self.coordinator = coordinator
@@ -16,6 +17,7 @@ public struct SettingsView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 24) {
                 localProfileSection
+                languageSection
                 appearanceSection
                 soundAndHapticsSection
                 accessibilitySection
@@ -48,9 +50,37 @@ public struct SettingsView: View {
             JourneyIntroCardView(
                 existingIdentity: coordinator.localIdentity,
                 isModalEdit: true,
-                soundManager: coordinator.dependencies.soundManager
+                soundManager: coordinator.dependencies.soundManager,
+                languageManager: coordinator.dependencies.languageManager
             ) { identity in
                 coordinator.saveLocalIdentity(identity)
+            }
+        }
+        .sheet(isPresented: $isShowingLanguagePicker) {
+            LanguagePickerSheet(languageManager: coordinator.dependencies.languageManager)
+        }
+    }
+
+    private var languageSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("Language / भाषा", eyebrow: "22 Indian Constitutional Languages")
+
+            StandardCard {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(coordinator.dependencies.languageManager.selectedLanguage.nativeName)
+                            .moneyverseTypography(.cardTitle)
+                            .foregroundStyle(SemanticColors.textPrimary)
+                        Text(coordinator.dependencies.languageManager.selectedLanguage.englishName)
+                            .moneyverseTypography(.caption)
+                            .foregroundStyle(SemanticColors.textSecondary)
+                    }
+                    Spacer()
+                    SecondaryButton("Change", systemImage: "globe") {
+                        isShowingLanguagePicker = true
+                    }
+                    .frame(maxWidth: 140)
+                }
             }
         }
     }

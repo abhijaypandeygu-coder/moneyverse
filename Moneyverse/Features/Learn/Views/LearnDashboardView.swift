@@ -8,12 +8,14 @@ public struct LearnDashboardView: View {
     @State private var likedLessonIDs: Set<String> = []
     @State private var narrator = ReelSpeechNarrator()
     private let soundManager: SoundManager
+    private let languageManager: LanguageManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(coordinator: AppCoordinator) {
         let vm = LearnViewModel(financialStateService: coordinator.financialStateService)
         self._viewModel = State(initialValue: vm)
         self.soundManager = coordinator.dependencies.soundManager
+        self.languageManager = coordinator.dependencies.languageManager
     }
 
     public var body: some View {
@@ -164,7 +166,7 @@ public struct LearnDashboardView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(BrandColors.ivory.opacity(0.55))
                             .moneyverseFloating(amplitude: 3, duration: 1.6)
-                        Text(index < total - 1 ? "Swipe up for next lesson" : "End of Learn Reels")
+                        Text(index < total - 1 ? languageManager.copy.swipeNext : "End of Learn Reels")
                             .font(.caption.weight(.medium))
                             .foregroundStyle(BrandColors.ivory.opacity(0.6))
                     }
@@ -180,14 +182,14 @@ public struct LearnDashboardView: View {
                     Button {
                         soundManager.play(.tap)
                         let script = "\(lesson.title). \(lesson.shortExplanation) Example: \(lesson.example) Key takeaway: \(lesson.keyTakeaway)"
-                        narrator.toggle(cardID: lesson.id, text: script)
+                        narrator.toggle(cardID: lesson.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2")
                                 .font(.title2.weight(.semibold))
                                 .foregroundStyle(isNarrating ? BrandColors.gold : BrandColors.ivory)
                                 .symbolEffect(.pulse, isActive: isNarrating)
-                            Text(isNarrating ? "Stop" : "Listen")
+                            Text(isNarrating ? languageManager.copy.stop : languageManager.copy.listen)
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(BrandColors.ivory.opacity(0.85))
                         }

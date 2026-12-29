@@ -7,12 +7,14 @@ public struct ScenarioHubView: View {
     @State private var isReelsMode = true
     @State private var narrator = ReelSpeechNarrator()
     private let soundManager: SoundManager
+    private let languageManager: LanguageManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(coordinator: AppCoordinator) {
         let vm = ScenarioHubViewModel(financialStateService: coordinator.financialStateService)
         self._viewModel = State(initialValue: vm)
         self.soundManager = coordinator.dependencies.soundManager
+        self.languageManager = coordinator.dependencies.languageManager
     }
 
     public var body: some View {
@@ -152,12 +154,12 @@ public struct ScenarioHubView: View {
                     Button {
                         soundManager.play(.tap)
                         let script = "\(scenario.title). \(scenario.summary)"
-                        narrator.toggle(cardID: scenario.id, text: script)
+                        narrator.toggle(cardID: scenario.id, text: script, speechLocale: languageManager.selectedLanguage.speechLocale)
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: isNarrating ? "speaker.wave.3.fill" : "speaker.wave.2.fill")
                                 .symbolEffect(.pulse, isActive: isNarrating)
-                            Text(isNarrating ? "Stop" : "Listen")
+                            Text(isNarrating ? languageManager.copy.stop : languageManager.copy.listen)
                                 .font(.subheadline.weight(.semibold))
                         }
                         .foregroundStyle(isNarrating ? BrandColors.navy : BrandColors.gold)
@@ -175,7 +177,7 @@ public struct ScenarioHubView: View {
                         .font(.caption.weight(.bold))
                         .foregroundStyle(BrandColors.ivory.opacity(0.55))
                         .moneyverseFloating(amplitude: 3, duration: 1.6)
-                    Text(index < total - 1 ? "Swipe up for next story" : "End of Story Reels")
+                    Text(index < total - 1 ? languageManager.copy.swipeNext : "End of Story Reels")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(BrandColors.ivory.opacity(0.6))
                 }

@@ -120,7 +120,7 @@ public struct PersonalBudgetView: View {
     private var greetingHeader: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Hi, \(userName) 👋")
+                Text(coordinator.dependencies.languageManager.copy.greeting(name: userName))
                     .font(.system(size: 26, weight: .bold, design: .rounded))
                     .foregroundStyle(SemanticColors.textPrimary)
                 Text(snapshot.isOverBudget ? "Heads up — you're over budget." : "You're doing great this month!")

@@ -12,6 +12,7 @@ public final class AppDependencies {
     public let navigationManager: NavigationManager
     public let appearanceManager: AppearanceManager
     public let soundManager: SoundManager
+    public let languageManager: LanguageManager
     public let financialStore: FinancialSimulationStore
     public let financialStateService: FinancialStateService
     public let filePersistenceStore: ActorFilePersistenceStore
@@ -26,6 +27,7 @@ public final class AppDependencies {
         navigationManager: NavigationManager,
         appearanceManager: AppearanceManager? = nil,
         soundManager: SoundManager? = nil,
+        languageManager: LanguageManager? = nil,
         financialStore: FinancialSimulationStore? = nil,
         financialStateService: FinancialStateService? = nil,
         filePersistenceStore: ActorFilePersistenceStore? = nil
@@ -38,6 +40,7 @@ public final class AppDependencies {
         self.navigationManager = navigationManager
         self.appearanceManager = appearanceManager ?? AppearanceManager(storage: storageManager)
         self.soundManager = soundManager ?? SoundManager(storage: storageManager)
+        self.languageManager = languageManager ?? LanguageManager()
         self.financialStore = resolvedStore
         self.financialStateService = financialStateService ?? FinancialStateService(store: resolvedStore)
         self.filePersistenceStore = resolvedFileStore
