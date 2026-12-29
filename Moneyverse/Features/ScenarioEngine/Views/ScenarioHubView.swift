@@ -4,6 +4,7 @@ import SwiftUI
 /// character dialogue, conditional transitions, and Module 4 financial execution.
 public struct ScenarioHubView: View {
     @State private var viewModel: ScenarioHubViewModel
+    @State private var isReelsMode = true
     private let soundManager: SoundManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -14,40 +15,150 @@ public struct ScenarioHubView: View {
     }
 
     public var body: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 20) {
-                if let errorMessage = viewModel.errorMessage {
-                    StandardCard(borderColor: SemanticColors.negative.opacity(0.6)) {
-                        HStack(spacing: 10) {
-                            RiskBadge("Notice")
-                            Text(errorMessage)
-                                .moneyverseTypography(.bodySecondary)
-                                .foregroundStyle(SemanticColors.textPrimary)
+        Group {
+            if viewModel.activeScenario != nil {
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 20) {
+                        if let errorMessage = viewModel.errorMessage {
+                            StandardCard(borderColor: SemanticColors.negative.opacity(0.6)) {
+                                HStack(spacing: 10) {
+                                    RiskBadge("Notice")
+                                    Text(errorMessage)
+                                        .moneyverseTypography(.bodySecondary)
+                                        .foregroundStyle(SemanticColors.textPrimary)
+                                }
+                            }
                         }
+                        activeStoryView
+                            .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
                     }
+                    .padding(20)
+                    .frame(maxWidth: 860)
+                    .frame(maxWidth: .infinity)
                 }
-
-                if viewModel.activeScenario != nil {
-                    activeStoryView
-                        .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
-                } else {
-                    catalogView
-                        .transition(AnimationPresets.screenTransition(reduceMotion: reduceMotion))
+            } else if isReelsMode {
+                storyReelsFeed
+            } else {
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 20) {
+                        catalogView
+                    }
+                    .padding(20)
+                    .frame(maxWidth: 860)
+                    .frame(maxWidth: .infinity)
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 860)
-            .frame(maxWidth: .infinity)
-            .animation(
-                MotionManager.animation(AnimationPresets.editorialEaseOut, reduceMotion: reduceMotion),
-                value: viewModel.activeScenario?.id
-            )
         }
         .moneyverseBackground(.simulation)
         .navigationTitle("STORIES")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .toolbar {
+            if viewModel.activeScenario == nil {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        soundManager.play(.tap)
+                        withAnimation(MotionManager.animation(.spring(response: 0.35, dampingFraction: 0.8), reduceMotion: reduceMotion)) {
+                            isReelsMode.toggle()
+                        }
+                    } label: {
+                        Label(isReelsMode ? "Library" : "Reels", systemImage: isReelsMode ? "list.bullet.rectangle" : "play.rectangle.fill")
+                            .font(.caption.weight(.semibold))
+                    }
+                }
+            }
+        }
+    }
+
+    private var storyReelsFeed: some View {
+        let stories = viewModel.filteredScenarios
+        return GeometryReader { geo in
+            ScrollView(.vertical, showsIndicators: false) {
+                LazyVStack(spacing: 0) {
+                    ForEach(Array(stories.enumerated()), id: \.element.id) { index, scenario in
+                        storyReelCard(scenario: scenario, index: index, total: stories.count)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .containerRelativeFrame(.vertical)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.paging)
+        }
+    }
+
+    private func storyReelCard(scenario: NarrativeScenario, index: Int, total: Int) -> some View {
+        let status = viewModel.status(for: scenario)
+
+        return ZStack {
+            LinearGradient(
+                colors: storyGradient(for: scenario.world),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+
+            AmbientParticleFieldView(density: 20, accentColor: BrandColors.gold, showRipples: true)
+
+            VStack(alignment: .leading, spacing: 18) {
+                HStack {
+                    StatusBadge("\(scenario.world.title) · \(index + 1)/\(total)", tone: .informational)
+                    Spacer()
+                    statusBadge(for: status)
+                }
+
+                Spacer()
+
+                Text(scenario.difficulty.rawValue.uppercased())
+                    .font(.caption.weight(.bold))
+                    .tracking(2.0)
+                    .foregroundStyle(BrandColors.gold)
+
+                Text(scenario.title)
+                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                    .foregroundStyle(BrandColors.ivory)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(scenario.summary)
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundStyle(BrandColors.ivory.opacity(0.9))
+                    .lineSpacing(5)
+
+                PrimaryButton(
+                    status == .inProgress ? "Resume Story" : "Play Interactive Story",
+                    systemImage: "play.fill",
+                    style: .goldOnDark
+                ) {
+                    soundManager.play(status == .locked ? .warning : .confirm)
+                    viewModel.startOrResumeScenario(scenario)
+                }
+                .frame(maxWidth: 320)
+                .padding(.top, 6)
+
+                HStack {
+                    Image(systemName: "chevron.up")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(BrandColors.ivory.opacity(0.55))
+                        .moneyverseFloating(amplitude: 3, duration: 1.6)
+                    Text(index < total - 1 ? "Swipe up for next story" : "End of Story Reels")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(BrandColors.ivory.opacity(0.6))
+                }
+                .padding(.top, 4)
+            }
+            .padding(28)
+            .frame(maxWidth: 760, alignment: .leading)
+        }
+    }
+
+    private func storyGradient(for world: WorldIdentifier) -> [Color] {
+        switch world {
+        case .detect: return [Color(hex: "1C152B"), Color(hex: "2F2240"), Color(hex: "101C30")]
+        case .grow: return [Color(hex: "0D2426"), Color(hex: "1A3E36"), Color(hex: "101C30")]
+        case .ripple: return [Color(hex: "101C30"), Color(hex: "1D3557"), Color(hex: "111D30")]
+        case .survive: return [BrandColors.navy, BrandColors.navyElevated]
+        }
     }
 
     private var catalogView: some View {

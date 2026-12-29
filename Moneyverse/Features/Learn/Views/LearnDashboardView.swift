@@ -4,6 +4,8 @@ import SwiftUI
 /// scam safety education, contextual feedback, and evidence-based reflection.
 public struct LearnDashboardView: View {
     @State private var viewModel: LearnViewModel
+    @State private var isReelsMode = true
+    @State private var likedLessonIDs: Set<String> = []
     private let soundManager: SoundManager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -14,6 +16,224 @@ public struct LearnDashboardView: View {
     }
 
     public var body: some View {
+        Group {
+            if isReelsMode {
+                learnReelsFeed
+            } else {
+                classicLearnScrollView
+            }
+        }
+        .moneyverseBackground(.dashboard)
+        .navigationTitle("LEARN")
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    soundManager.play(.tap)
+                    withAnimation(MotionManager.animation(.spring(response: 0.35, dampingFraction: 0.8), reduceMotion: reduceMotion)) {
+                        isReelsMode.toggle()
+                    }
+                } label: {
+                    Label(isReelsMode ? "Library" : "Reels", systemImage: isReelsMode ? "list.bullet.rectangle" : "play.rectangle.fill")
+                        .font(.caption.weight(.semibold))
+                }
+            }
+        }
+        .sheet(item: $viewModel.activeLesson) { lesson in
+            LessonDetailView(
+                lesson: lesson,
+                status: viewModel.status(for: lesson)
+            ) {
+                soundManager.play(.success)
+                viewModel.completeLesson(lesson)
+            }
+        }
+        .sheet(item: $viewModel.activeConcept) { concept in
+            ConceptDetailView(
+                concept: concept,
+                relatedConcepts: viewModel.relatedConcepts(for: concept)
+            ) { related in
+                soundManager.play(.tap)
+                viewModel.openConcept(related)
+            }
+        }
+    }
+
+    private var reelLessons: [Lesson] {
+        LessonLibrary.allLessons.filter { $0.world != .survive }
+    }
+
+    private var learnReelsFeed: some View {
+        GeometryReader { geo in
+            ScrollView(.vertical, showsIndicators: false) {
+                LazyVStack(spacing: 0) {
+                    ForEach(Array(reelLessons.enumerated()), id: \.element.id) { index, lesson in
+                        learnReelCard(lesson: lesson, index: index, total: reelLessons.count)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .containerRelativeFrame(.vertical)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.paging)
+        }
+    }
+
+    private func learnReelCard(lesson: Lesson, index: Int, total: Int) -> some View {
+        let isCompleted = viewModel.status(for: lesson) == .completed
+        let isLiked = likedLessonIDs.contains(lesson.id)
+
+        return ZStack {
+            LinearGradient(
+                colors: reelGradient(for: lesson.world),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+
+            AmbientParticleFieldView(density: 18, accentColor: BrandColors.gold, showRipples: true)
+
+            HStack(alignment: .bottom, spacing: 16) {
+                // Main Reel Story Content
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack {
+                        StatusBadge("\(lesson.world.title) · \(index + 1)/\(total)", tone: .informational)
+                        Spacer()
+                        Text(lesson.duration.rawValue)
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(BrandColors.gold)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Color.black.opacity(0.28))
+                            .clipShape(Capsule())
+                    }
+
+                    Spacer()
+
+                    Text(lesson.title)
+                        .font(.system(size: 34, weight: .bold, design: .rounded))
+                        .foregroundStyle(BrandColors.ivory)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text(lesson.shortExplanation)
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundStyle(BrandColors.ivory.opacity(0.92))
+                        .lineSpacing(5)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("REAL EXAMPLE")
+                            .font(.caption2.weight(.bold))
+                            .tracking(1.2)
+                            .foregroundStyle(BrandColors.gold)
+                        Text(lesson.example)
+                            .font(.subheadline)
+                            .foregroundStyle(BrandColors.ivory.opacity(0.88))
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.white.opacity(0.09))
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .stroke(BrandColors.gold.opacity(0.32), lineWidth: 1)
+                    )
+
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(BrandColors.gold)
+                        Text(lesson.keyTakeaway)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(BrandColors.gold)
+                    }
+
+                    HStack {
+                        Image(systemName: "chevron.up")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(BrandColors.ivory.opacity(0.55))
+                            .moneyverseFloating(amplitude: 3, duration: 1.6)
+                        Text(index < total - 1 ? "Swipe up for next lesson" : "End of Learn Reels")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(BrandColors.ivory.opacity(0.6))
+                    }
+                    .padding(.top, 4)
+                }
+                .padding(.vertical, 28)
+                .padding(.leading, 24)
+                .frame(maxWidth: 680, alignment: .leading)
+
+                // Right-side Reels Action Rail
+                VStack(spacing: 22) {
+                    Button {
+                        soundManager.play(.tap)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) {
+                            if isLiked {
+                                likedLessonIDs.remove(lesson.id)
+                            } else {
+                                likedLessonIDs.insert(lesson.id)
+                            }
+                        }
+                    } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: isLiked ? "heart.fill" : "heart")
+                                .font(.title2.weight(.semibold))
+                                .foregroundStyle(isLiked ? BrandColors.riskCoral : BrandColors.ivory)
+                                .scaleEffect(isLiked ? 1.18 : 1.0)
+                            Text(isLiked ? "Saved" : "Save")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BrandColors.ivory.opacity(0.85))
+                        }
+                    }
+                    .accessibilityLabel(isLiked ? "Remove from saved" : "Save lesson")
+
+                    Button {
+                        soundManager.play(.success)
+                        viewModel.completeLesson(lesson)
+                    } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: isCompleted ? "checkmark.circle.fill" : "checkmark.circle")
+                                .font(.title2.weight(.semibold))
+                                .foregroundStyle(isCompleted ? BrandColors.positiveGreen : BrandColors.ivory)
+                            Text(isCompleted ? "Done" : "Mark")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BrandColors.ivory.opacity(0.85))
+                        }
+                    }
+                    .accessibilityLabel(isCompleted ? "Lesson completed" : "Mark lesson complete")
+
+                    Button {
+                        soundManager.play(.confirm)
+                        viewModel.openLesson(lesson)
+                    } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: "book.fill")
+                                .font(.title2.weight(.semibold))
+                                .foregroundStyle(BrandColors.gold)
+                            Text("Read")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BrandColors.ivory.opacity(0.85))
+                        }
+                    }
+                    .accessibilityLabel("Open full lesson details")
+                }
+                .padding(.trailing, 20)
+                .padding(.bottom, 42)
+            }
+            .frame(maxWidth: 820)
+        }
+    }
+
+    private func reelGradient(for world: WorldIdentifier) -> [Color] {
+        switch world {
+        case .detect: return [Color(hex: "101C30"), Color(hex: "2B2038"), Color(hex: "131F33")]
+        case .grow: return [Color(hex: "0F242B"), Color(hex: "183A35"), Color(hex: "101C30")]
+        case .ripple: return [Color(hex: "101C30"), Color(hex: "26334D"), Color(hex: "1E2538")]
+        case .survive: return [BrandColors.navy, BrandColors.navyElevated]
+        }
+    }
+
+    private var classicLearnScrollView: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
                 WorldStepStrip(
@@ -37,29 +257,6 @@ public struct LearnDashboardView: View {
                 MotionManager.animation(AnimationPresets.editorialEaseOut, reduceMotion: reduceMotion),
                 value: viewModel.selectedTab
             )
-        }
-        .moneyverseBackground(.dashboard)
-        .navigationTitle("LEARN")
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        #endif
-        .sheet(item: $viewModel.activeLesson) { lesson in
-            LessonDetailView(
-                lesson: lesson,
-                status: viewModel.status(for: lesson)
-            ) {
-                soundManager.play(.success)
-                viewModel.completeLesson(lesson)
-            }
-        }
-        .sheet(item: $viewModel.activeConcept) { concept in
-            ConceptDetailView(
-                concept: concept,
-                relatedConcepts: viewModel.relatedConcepts(for: concept)
-            ) { related in
-                soundManager.play(.tap)
-                viewModel.openConcept(related)
-            }
         }
     }
 
